@@ -539,3 +539,225 @@ public interface UserComponent {
 <a name="2.4.7"></a>
 ####2.4.7 MVP总结
 * 以后每个业务逻辑都重复构造这些类,只是换个名字而已,值得注意的是MVP刚开始用时确实会觉得多了很多类,非常繁琐麻烦,但是等页面越来大时,你会发现其中的好处,逻辑清晰,解耦,团队协作,测试容易,错误好定位,之前的直播项目,直播间的代码都已经超过一万行了,每个功能都抽成库,这样才比较好开发一点
+
+
+<a name="3"></a>
+##3 功能使用
+
+<a name="3.1"></a>
+###3.1 全局捕捉Http响应结果
+> 继承**BaseApplication**时重写**getHttpResultHandler**方法,
+
+```
+ /**
+     * 这里可以提供一个全局处理http响应结果的处理类,
+     * 这里可以比客户端提前一步拿到服务器返回的结果,可以做一些操作,比如token超时,重新获取
+     * 默认不实现,如果有需求可以重写此方法
+     *
+     * @return
+     */
+    @Override
+    public GlobeHttpResultHandler getHttpResultHandler() {
+        return new GlobeHttpResultHandler() {
+            @Override
+            public Response onHttpResultResponse(String httpResult, Interceptor.Chain chain, Response response) {
+                //这里可以先客户端一步拿到每一次http请求的结果,可以解析成json,做一些操作,如检测到token过期后
+                //重新请求token,并重新执行请求
+                try {
+                    JSONObject object = new JSONObject(httpResult);
+                    String code = object.getString("code");
+    
+       		if(code.equals(TOKEN_EXPIRE))
+                //这里如果发现token过期,可以先请求最新的token,然后在拿新的token去重新请求之前的http请求
+                // create a new request and modify it accordingly using the new token
+                Request newRequest = chain.request().newBuilder().header("token", newToken)
+                        .build();
+
+                // retry the request
+
+                originalResponse.body().close();
+                return chain.proceed(newRequest);
+                //如果需要返回新的结果,则直接把response参数返回出去
+                
+                 } catch (JSONException e) {
+                    e.printStackTrace();
+                    //如果不做其它请求则返回参数中过的response
+					return response;
+                }
+
+            }
+        };
+    }
+```
+<a name="3.2"></a>
+###3.2 全局错误处理及发生错误时重新执行
+> 如果需要使用**Rxjava**的全局错误处理,需要在继承**BaseApplication**时,重写**getResponseErroListener**,并在每次用**Rxjava**调用**subscribe**时,默认使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此Subscribe,默认实现**OnError**方法,如想自定义可以重写**OnErroe**方法
+
+```
+ @Override
+    protected ResponseErroListener getResponseErroListener() {
+        return new ResponseErroListener() {
+            @Override
+            public void handleResponseError(Context context, Exception e) {
+                Timber.tag(TAG).w("------------>" + e.getMessage());
+                UiUtils.SnackbarText("net error");
+            }
+        };
+    }
+```
+* 在**Rxjava**中使用
+
+```			
+			Observable
+				.just(1)
+				.retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
+                .subscribe(new ErrorHandleSubscriber<Integer>(mErrorHandler) {
+            @Override
+            public void onNext(Integer Integer) {
+ 
+            }
+        });
+```
+<a name="3.3"></a>
+###3.3 为Okhttp添加自定义的Intercepter
+> 继承**BaseApplication**时,重写**getInterceptors**及可为**Okhttp**提供多**Intercepter**
+
+```
+protected Interceptor[] getInterceptors(){
+		Intercepter[] intercepters = new Intercepter[1];
+		intercepters[0] = new Interceptor();
+		return intercepters;
+}
+```
+
+<a name="3.4"></a>
+###3.4 切换图片请求框架 
+> 本框架默认使用`Glide`实现图片加载功能,使用**ImagerLoader**提供统一的接口,**ImagerLoader**使用策略模式和建造者模式,可以动态切换图片框架(比如说切换成`Picasso`),并且传入的参数也可以随意扩展
+
+* 使用ImageLoader必须传入一个实现了**BaseImageLoaderStrategy**接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy**,实现时必须指定一个继承自**ImageConfig**的实现类,使用建造者模式,可以储存一些信息,比如**URL**,
+**ImageView**,**Placeholder**等,可以不断的扩展,供图片加载框架使用
+
+```
+public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<PicassoImageConfig> {
+	 @Override
+    public void loadImage(Context ctx, PicassoImageConfig config) {
+    Picasso.with(ctx)
+    			.load(config.getUrl())
+    			.into(config.getImageView());
+    ｝
+}
+```
+
+* 实现**ImageCofig**
+
+```
+public class PicassoImageConfig extends ImageConfig{
+
+    private PicassoImageConfig(Buidler builder) {
+        this.url = builder.url;
+        this.imageView = builder.imageView;
+        this.placeholder = builder.placeholder;
+        this.errorPic = builder.errorPic;
+    }
+
+    public static Buidler builder() {
+        return new Buidler();
+    }
+
+
+    public static final class Buidler {
+        private String url;
+        private ImageView imageView;
+        private int placeholder;
+        protected int errorPic;
+
+        private Buidler() {
+        }
+
+        public Buidler url(String url) {
+            this.url = url;
+            return this;
+        }
+
+        public Buidler placeholder(int placeholder) {
+            this.placeholder = placeholder;
+            return this;
+        }
+
+        public Buidler errorPic(int errorPic){
+            this.errorPic = errorPic;
+            return this;
+        }
+
+        public Buidler imagerView(ImageView imageView) {
+            this.imageView = imageView;
+            return this;
+        }
+
+        public PicassoImageConfig build() {
+            if (url == null) throw new IllegalStateException("url is required");
+            if (imageView == null) throw new IllegalStateException("imageview is required");
+            return new PicassoImageConfig(this);
+        }
+    }
+}
+```
+
+* 在**ImageLoader**构造时可以传入**PicassoImageLoaderStrategy**(),也可以通过**AppComponent**拿到**ImageLoader**对象后,**setLoadImgStrategy(new PicassoImageLoaderStrategy)**
+
+```
+方法一 在ImageModule中返回PicassoImageLoaderStrategy
+@Module
+public class ImageModule {
+
+    @Singleton
+    @Provides
+    public BaseImageLoaderStrategy provideImageLoaderStrategy() {
+        return new PicassoImageLoaderStrategy();
+    }
+
+    @Singleton
+    @Provides
+    public ImageLoader provideImageLoader(BaseImageLoaderStrategy strategy) {
+        return new ImageLoader(strategy);
+    }
+}
+
+方法2 拿到AppComponent中的 ImagerLoader
+mApplication
+	.getAppComponent()
+	.imageLoader()
+	.setLoadImgStrategy(new PicassoImageLoaderStrategy());
+
+
+使用方法
+
+mApplication
+	.getAppComponent()
+	.imageLoader()
+	.loadImage(mApplication, GlideImageConfig
+                .builder()
+                .url(data.getAvatarUrl())
+                .imagerView(mAvater)
+                .build());
+
+```
+
+<a name="3.5"></a>
+###3.5 AndroidEventBus Tag
+>本框架使用`AndroidEventBus`实现事件总线,此框架使用注解标记目标方法,统一将Tag的常量写到**EventBusTag**接口中,便于管理
+
+<a name="3.6"></a>
+###3.6 AutoLayout组件
+>本框架使用**AutoLayout**框架,实现控件自适应,此框架想让组建自适应,必须让它的父控件,重绘,和重写**LayoutParams**,而官方只默认提供了三个**ViewGroup**,**AutoRelativeLayout**,**AutoLinearLayout**,**AutoFrameLayout**,为了方便开发者使用,作者提供了一些常用的**AutoLayout**组件,在框架的**widget**包下的**autolauout**包中,引用就可以使子组件自适应
+
+<a name="3.7"></a>
+###3.7 自定义PopupWindow
+> 框架提供一个建造者模式的自定义**PopupWindow**组件**CustomPopupWindow**,自己实现布局后就可以直接使用这个实现**PopupWindow**,使用建造者模式,随意扩展参数
+
+<a name="3.8"></a>
+### 3.8 快速实现RecycleView
+> 本框架提供**DefaultAdapter**和**BaseHolder**基类快速实现Recycleview的填充.
+
+* **BaseHolder**默认初始化了**EventBus**,**ButterKnife**和**AutoLayout**,继承后不仅可以注入**View**,使用**EventBus**还可以自适应
+* **RecycleView**默认是不提供**Item**的点击事件的,**DefaultAdapter**调用**setOnItemClickListener**可以实现**Item**的点击事件
