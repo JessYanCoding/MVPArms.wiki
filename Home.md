@@ -10,13 +10,13 @@
 * 全部`UI`自适应
 * 图片加载类**ImageLoader**使用策略模式和建造者模式,轻松切换图片加载框架和扩展
 * Model层提供Retrofit API和缓存,是否使用缓存自行选择
-* 全局`http` **Request**(**Params** **headers**) **Response**(**Params** **耗时**)信息监听,可解析json后根据状态码做相应操作
-* 全局Rxjava错误处理,http请求错误重连
+* 全局`http` **Request**(**Params**,**headers**) **Response**(**Params**,**耗时**)信息监听,可解析json后根据状态码做相应操作
+* 全局`Rxjava`错误处理,错误后自动重试
 
 
 ##开发须知
 * 开发者需要具有一定的`Android`开发能力
-* 开发者必须有使用Dagger2,Rxjava,Retrofit的经验,没使用过也必须了解,不然很难使用
+* 开发者必须有使用`Dagger2`,`Rxjava`,`Retrofit`的经验,没使用过也必须了解,不然很难使用
 
 ##Libraries简介
 1. [`Mvp`Google官方出品的`Mvp`架构项目，含有多个不同的架构分支(此为Dagger分支).](https://github.com/googlesamples/android-architecture/tree/todo-mvp-dagger/)
@@ -33,7 +33,7 @@
 12. [`Butterknife`JakeWharton大神出品的view注入框架.](https://github.com/JakeWharton/butterknife)
 13. [`Androideventbus`一个轻量级使用注解的Eventbus.](https://github.com/hehonghui/AndroidEventBus)
 14. [`Timber`JakeWharton大神出品Log框架，内部代码极少，但是思想非常不错.](https://github.com/JakeWharton/timber)
-15. [`Glide`此库为本框架默认封装图片加载库，可参照着列子更改为其他的库，Api和`Picasso`差不多,缓存机制比`Picasso`复杂,速度快，适合处理大型图片流，支持gfit，`Fresco`太大了！，在5.0一下优势很大，5.0以上系统默认使用的内存管理和`Fresco`类似.](https://github.com/bumptech/glide)
+15. [`Glide`此库为本框架默认封装图片加载库，可参照着例子更改为其他的库，Api和`Picasso`差不多,缓存机制比`Picasso`复杂,速度快，适合处理大型图片流，支持gfit，`Fresco`太大了！，在5.0一下优势很大，5.0以上系统默认使用的内存管理和`Fresco`类似.](https://github.com/bumptech/glide)
 16. [`Realm`速度和跨平台性使它成为如今最火的数据库,美中不足的就是so库太大](https://realm.io/docs/java/latest/#getting-started)
 17. [`LeakCanary`Square出品的专门用来检测`Android`和`Java`的内存泄漏,通过通知栏提示内存泄漏信息](https://github.com/square/leakcanary)
 
@@ -123,7 +123,7 @@ android {
 
 <a name="1.3"></a>
 ###1.3 依赖Dagger2
-> 本框架全部使用Dagger2管理所以必须依赖Dagger2,找到app的**build.gradle**,加入如下代码
+> 本框架全部使用Dagger2管理,所以必须依赖Dagger2,找到app的**build.gradle**,加入如下代码
 
 ```
 apply plugin: 'com.android.application'
@@ -160,10 +160,10 @@ dependencies {
 
 <a name="1.4.2"></a>
 ####1.4.2 配置Autolayout Meta
-> 使用Autolayout 自适应框架必须配置**Meta**属性及设计图的宽高,详情查看[Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout)
+> 使用Autolayout 自适应框架必须配置**Meta**属性及设计图的宽高,详情参考[Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout)
 
 ```
-//将设计图的宽高配置后,配合AutoLauout控件使用,在设计图尺寸以外的其它尺寸手机上,也能达到和设计图一样的效果
+//将设计图的宽高配置后,配合AutoLauout控件使用,在设计图尺寸以外的其它尺寸手机上,也能达到和设计图一样的显示效果
         <meta-data
             android:name="design_width"
             android:value="1080"/>
@@ -173,7 +173,7 @@ dependencies {
 ```
 <a name="1.4.3"></a>
 ####1.4.3 引用Glide自定义属性
-> 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可轻松替换图片加载框架,本框架默认提供`Glide`的自定义缓存配置信息,使用它之前先引用它
+> 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可轻松替换图片加载框架,本框架默认提供`Glide`的自定义缓存配置信息,使用它之前先引用它的自定义配置信息
 
 ```
  <!--glide配置-->
@@ -260,9 +260,9 @@ public interface AppComponent {
  
 <a name="2.1.2"></a>
 ####2.1.2 ServiceModule
-> **ServiceModule**提供**Retrofit**Api对应的**Service**,这些**Service**在**AppComponent**中注入**ServiceManager**统一管理
+> **ServiceModule**提供**Retrofit**Api对应的**Service**,这些**Service**对象在**AppComponent**中注入**ServiceManager**(需继承**BaseServiceManager**)中统一管理
 
-* 自行定义**Retrofit Service**如下,熟练**Retrofit**请忽略
+* 自行定义**Retrofit Service**如下,熟练[**Retrofit**](https://github.com/square/retrofit)请忽略
 
 ```
 public interface CommonService {
@@ -274,7 +274,7 @@ public interface CommonService {
     Observable<List<User>> getUsers(@Query("since") int lastIdQueried, @Query("per_page") int perPage);
 }
 ```
-* 定义**ServiceModule**,这里使用**Retrofit**对象(**ClientModule**提供),提供所有**Service**
+* 定义**ServiceModule**,这里使用**Retrofit**对象(**ClientModule**提供)实例化**Service**接口,提供所有**Service**对象
 
 ```
 @Module
@@ -288,7 +288,7 @@ public class ServiceModule {
 
 }
 ```
-* **AppComponent**将所有的**Service**注入到**ServiceManager**中,所有**Model**层都可以拿到此对象,意味着可以请求所有Api
+* **AppComponent**将所有的**Service**注入到**ServiceManager**中,所有**Model**层都可以拿到此对象,意味着每个**Model**都可以请求任意Api
 
 ```
 @Singleton
@@ -310,9 +310,9 @@ public class ServiceManager extends BaseServiceManager {
 
 <a name="2.1.3"></a>
 ####2.1.3 CacheModule
-> Cache层默认使用`RxCache`提供,做法和上面类似
+> Cache层默认使用`RxCache`,**CacheModule**提供**Retrofit**Api对应的**Cache**对象,这些**Cache**对象在**AppComponent**中注入**CacheManager**(需继承**BaseCacheManager**)中统一管理
 
-* 自行定义**RxCache Provider**如下,熟练**RxCache**请忽略
+* 自行定义**RxCache Provider**如下,熟练[**RxCache**](https://github.com/VictorAlbertos/RxCache)请忽略
 
 ```
 public interface CommonCache {
@@ -324,7 +324,7 @@ public interface CommonCache {
 
 ```
 
-* 定义**CacheModule**,这里使用**RxCache**对象(**ClientModule**提供),提供所有**Cache**
+* 定义**CacheModule**,这里使用**RxCache**对象(**ClientModule**提供)实例化所有**Cache**接口,提供所有**Cache**对象
 
 ```
 @Module
@@ -340,7 +340,7 @@ public class CacheModule {
 }
 ```
 
-* **AppComponent**将所有的**Cache**注入到**CacheManager**中,所有**Model**层都可以拿到此对象
+* **AppComponent**将所有的**Cache**注入到**CacheManager**中,所有**Model**层都可以拿到所有的**Cache**对象
 
 ```
 @Singleton
@@ -362,7 +362,7 @@ public class CacheManager extends BaseCacheManager{
 
 <a name="2.2"></a>
 ###2.2 继承BaseActivity
-> 让项目的基类**Activity**继承**BaseActivity**,**BaseActivity**默认注入**Presenter**,所以要使用**Presenter**必须指定对应的范型,并且提供注入**Presenter**需要的**Component**
+> 让项目的基类**Activity**继承**BaseActivity**,**BaseActivity**默认注入**Presenter**,所以如果要使用**Presenter**必须指定对应的范型,并且提供注入[**Presenter**](#2.4.4)所需要的[**Component**](#2.4.6)
 
 ```
 public abstract class WEActivity<P extends BasePresenter> extends BaseActivity<P> {
@@ -380,7 +380,8 @@ public abstract class WEActivity<P extends BasePresenter> extends BaseActivity<P
 
 <a name="2.3"></a>
 ###2.3 继承BaseFragment
-> 让项目的基类**Fragment**继承** BaseFragment**,** BaseFragment**默认注入**Presenter**,所以要使用**Presenter**必须指定对应的范型,并且提供注入**Presenter**需要的**Component**
+> 让项目的基类**Fragment**继承**BaseFragment**,**BaseFragment**默认注入**Presenter**,所以如果要使用**Presenter**必须指定对应的范型,并且提供注入[**Presenter**](#2.4.4)所需要的[**Component**](#2.4.6)
+
 
 ```
 public abstract class WEFragment<P extends BasePresenter> extends BaseFragment<P> {
@@ -399,11 +400,11 @@ public abstract class WEFragment<P extends BasePresenter> extends BaseFragment<P
 
 <a name="2.4"></a>
 ###2.4 MVP实战
-> 定义业务逻辑**MVP**,继承**MVP**各自的基类即可,这里可以稍微粗力度的定义**MVP**类,及无需每个**Fragment**和**Activity**都定义**MVP**类,可以按照相同的业务逻辑使用一个**MVP**类
+> 定义业务逻辑**MVP**,继承**MVP**各自的基类即可,这里可以稍微粗力度的定义**MVP**类,即无需每个**Fragment**和**Activity**(每个页面)都定义不同的**MVP**类,可以按照相同的业务逻辑使用一组**MVP**类
 
 <a name="2.4.1"></a>
 ####2.4.1 Contract
-> 这里根据`Google`官方的**MVP**项目,可以定义**MVP**的接口,便于管理,此框架无需定义**Presenter**接口,所以**Contract**只定义**Model**和**View**的接口
+> 这里根据`Google`官方的**MVP**项目,可以在**Contract**中定义**MVP**的接口,便于管理,此框架无需定义**Presenter**接口,所以**Contract**只定义**Model**和**View**的接口
 
 ```
 public interface UserContract {
@@ -422,7 +423,7 @@ public interface UserContract {
 ```
 <a name="2.4.2"></a>
 ####2.4.2 View
-> 一般让**Activity**实现**Contract**中定义的**View**接口,供**Presenter**调用操作**UI**,**BaseActivity**默认注入**Presenter**,想使用**Presenter**,必须指定**Presenter的范型**,和实现**setupActivityComponent**提供**Presenter**需要的**Component**,UserModule的定义[2.4.5](#2.4.5)和UserComponent的定义[2.4.6](#2.4.6)
+> 一般让**Activity**或**Fragment**实现**Contract**中定义的**View**接口,供**Presenter**调用操作**UI**,**BaseActivity**默认注入**Presenter**,如想使用**Presenter**,必须指定**Presenter的范型**,和实现**setupActivityComponent**来提供**Presenter**需要的[**Component**](#2.4.6)和[**Module**](#2.4.5)
 
 ```
 public class UserActivity extends WEActivity<UserPresenter> implements UserContract.View {
@@ -445,14 +446,13 @@ public class UserActivity extends WEActivity<UserPresenter> implements UserContr
 
     @Override
     protected void initData() {
-        mPresenter.requestUsers(true);//打开app时自动加载列表
-    }
+       }
 }
 ```
 
 <a name="2.4.3"></a>
 ####2.4.3 Model
-> **Model**实现**Contract**的**Model**接口,并且继承**BaseModel**,指定范型为上面定义的**ServiceManager**和**CacheManager**,然后通过两个**Manager**拿到需要的**Service**和**Cache**
+> **Model**实现**Contract**的**Model**接口,并且继承**BaseModel**,指定范型为,上面定义的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),然后通过两个**Manager**拿到需要的**Service**和**Cache**为**Presenter**提供需要的数据(是否使用缓存请自行选择)
 
 ```
 public class UserModel extends BaseModel<ServiceManager,CacheManager> implements UserContract.Model{
@@ -476,7 +476,7 @@ public class UserModel extends BaseModel<ServiceManager,CacheManager> implements
 
 <a name="2.4.4"></a>
 ####2.4.4 Presenter
-> **Presenter**在**MVP**中的作用为通过从**Model**层接口获取数据,在调用**View**层接口显示数据,首先实现**BasePresenter**,指定**Model**和**View**的范型,注意一定要指定**Contract**中的接口,**Presenter**需要的**Model**和**View**,都使用**Dagger2**注入,这样方便测试,[怎么注入?](#2.4.2)
+> **Presenter**在**MVP**中的大部分的作用为通过从**Model**层接口获取数据,在调用**View**层接口显示数据,首先实现**BasePresenter**,指定**Model**和**View**的范型,注意一定要指定**Contract**中定义的接口,**Presenter**需要的**Model**和**View**,都使用**Dagger2**注入,这样方便测试,[怎么注入?](#2.4.2)
 
 ```
 @ActivityScope
@@ -494,7 +494,7 @@ public class UserPresenter extends BasePresenter<UserContract.Model, UserContrac
 
 <a name="2.4.5"></a>
 ####2.4.5 MVP Module
-> 这里的Module提供当前业务逻辑对应的**View**和**Model**实现类,**Model**需要[**AppComponent**](#2.1.1)中提供的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),实现网络请求和缓存,需要通过[**Component**](#2.4.6)依赖**AppComponent**
+> 这里的**Module**提供当前业务逻辑对应的**View**和**Model**接口([**Contract**](#2.4.1)中定义的接口)的实现类,**Model**需要[**AppComponent**](#2.1.1)中提供的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3)来实现网络请求和缓存,所以需要通过[**Component**](#2.4.6)依赖**AppComponent**拿到这两个**Manager**
 
 ```
 @Module
@@ -526,7 +526,7 @@ public class UserModule {
 
 <a name="2.4.6"></a>
 ####2.4.6 MVP Component
-> 这里需要注意的是此Component必须依赖[**AppComponent**](#2.1.1),这样才能提供**Model**需要的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),提供inject()方法就能将[Module](2.4.5)提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
+> 这里需要注意的是此**Component**必须依赖[**AppComponent**](#2.1.1),这样才能提供**Model**需要的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),提供inject()方法就能将[**Module**](2.4.5)及[**AppComponent**](#2.1.1)中提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
 
 ```
 @ActivityScope
@@ -536,9 +536,15 @@ public interface UserComponent {
 }
 
 ```
+
 <a name="2.4.7"></a>
-####2.4.7 MVP总结
-* 以后每个业务逻辑都重复构造这些类,只是换个名字而已,值得注意的是MVP刚开始用时确实会觉得多了很多类,非常繁琐麻烦,但是等页面越来大时,你会发现其中的好处,逻辑清晰,解耦,团队协作,测试容易,错误好定位,之前的直播项目,直播间的代码都已经超过一万行了,每个功能都抽成库,这样才比较好开发一点
+####2.4.7 Dagger Scope
+>在上面的代码中**ActivityScope**大量出现在**Module**和**Component**中,**Dagger2**使用**Scope**限制每个**Module**中提供的对象的生命,**Dagger2**默认只提供一个`@Singleton`**Scope**即单例,本框架提供**@ActvityScope**和**@FragmentScope**,如需有需求要自行实现,**Module**和**Component**定义相同的**Scope**后**Module**中提供的对象的生命周期会和**Component**中一样
+
+
+<a name="2.4.8"></a>
+####2.4.8 MVP总结
+* 以后每个业务逻辑都重复构造这些类,只是换个名字而已,值得注意的是MVP刚开始用时确实会觉得平白无故多了很多类,非常繁琐麻烦,但是等页面代码逻辑越来多时,你会发现其中的好处,逻辑清晰,解耦,便于团队协作,测试容易,错误好定位,之前的直播项目,直播间的代码都已经超过一万行了,每个功能都抽成库,这样才比较好开发一点
 
 
 <a name="3"></a>
@@ -581,7 +587,7 @@ public interface UserComponent {
                 
                  } catch (JSONException e) {
                     e.printStackTrace();
-                    //如果不做其它请求则返回参数中过的response
+                    //如果不做其它请求则返回参数中的response
 					return response;
                 }
 
@@ -589,9 +595,10 @@ public interface UserComponent {
         };
     }
 ```
+
 <a name="3.2"></a>
 ###3.2 全局错误处理及发生错误时重新执行
-> 如果需要使用**Rxjava**的全局错误处理,需要在继承**BaseApplication**时,重写**getResponseErroListener**,并在每次用**Rxjava**调用**subscribe**时,默认使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此Subscribe,默认实现**OnError**方法,如想自定义可以重写**OnErroe**方法
+> 如果需要使用**Rxjava**的全局错误处理,需要在继承**BaseApplication**时,重写**getResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
 
 ```
  @Override
@@ -620,7 +627,7 @@ public interface UserComponent {
 ```
 <a name="3.3"></a>
 ###3.3 为Okhttp添加自定义的Intercepter
-> 继承**BaseApplication**时,重写**getInterceptors**及可为**Okhttp**提供多**Intercepter**
+> 继承**BaseApplication**时,重写**getInterceptors**即可为**Okhttp**提供多个**Intercepter**
 
 ```
 protected Interceptor[] getInterceptors(){
@@ -632,9 +639,9 @@ protected Interceptor[] getInterceptors(){
 
 <a name="3.4"></a>
 ###3.4 切换图片请求框架 
-> 本框架默认使用`Glide`实现图片加载功能,使用**ImagerLoader**提供统一的接口,**ImagerLoader**使用策略模式和建造者模式,可以动态切换图片框架(比如说切换成`Picasso`),并且传入的参数也可以随意扩展
+> 本框架默认使用`Glide`实现图片加载功能,使用**ImagerLoader**提供统一的接口,**ImagerLoader**使用策略模式和建造者模式,可以动态切换图片框架(比如说切换成`Picasso`),并且加载图片时传入的参数也可以随意扩展
 
-* 使用ImageLoader必须传入一个实现了**BaseImageLoaderStrategy**接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy**,实现时必须指定一个继承自**ImageConfig**的实现类,使用建造者模式,可以储存一些信息,比如**URL**,
+* 使用**ImageLoader**必须传入一个实现了**BaseImageLoaderStrategy**接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy**,实现时必须指定一个继承自**ImageConfig**的实现类,使用建造者模式,可以储存一些信息,比如**URL**,
 **ImageView**,**Placeholder**等,可以不断的扩展,供图片加载框架使用
 
 ```
@@ -648,7 +655,7 @@ public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<Picas
 }
 ```
 
-* 实现**ImageCofig**
+* 实现**ImageCofig**使用建造者模式
 
 ```
 public class PicassoImageConfig extends ImageConfig{
@@ -703,7 +710,7 @@ public class PicassoImageConfig extends ImageConfig{
 }
 ```
 
-* 在**ImageLoader**构造时可以传入**PicassoImageLoaderStrategy**(),也可以通过**AppComponent**拿到**ImageLoader**对象后,**setLoadImgStrategy(new PicassoImageLoaderStrategy)**
+* 在**ImageLoader**构造时可以传入**PicassoImageLoaderStrategy**(),也可以通过**AppComponent**拿到**ImageLoader**对象后,**setLoadImgStrategy(new PicassoImageLoaderStrategy)**替换之前的实现(默认使用`Glide`)
 
 ```
 方法一 在ImageModule中返回PicassoImageLoaderStrategy
@@ -749,15 +756,15 @@ mApplication
 
 <a name="3.6"></a>
 ###3.6 AutoLayout组件
->本框架使用**AutoLayout**框架,实现控件自适应,此框架想让组建自适应,必须让它的父控件,重绘,和重写**LayoutParams**,而官方只默认提供了三个**ViewGroup**,**AutoRelativeLayout**,**AutoLinearLayout**,**AutoFrameLayout**,为了方便开发者使用,作者提供了一些常用的**AutoLayout**组件,在框架的**widget**包下的**autolauout**包中,引用就可以使子组件自适应
+>本框架使用**AutoLayout**框架,实现控件自适应,此框架要让组件自适应,必须让它的父控件,重绘,和重写**LayoutParams**,而官方只默认提供了三个**ViewGroup**,**AutoRelativeLayout**,**AutoLinearLayout**,**AutoFrameLayout**实现了这些操作,为了方便开发者使用,作者提供了一些常用的**AutoLayout**组件,在框架的**widget**包下的**autolauout**包中,引用即可使子组件自适应
 
 <a name="3.7"></a>
 ###3.7 自定义PopupWindow
-> 框架提供一个建造者模式的自定义**PopupWindow**组件**CustomPopupWindow**,自己实现布局后就可以直接使用这个实现**PopupWindow**,使用建造者模式,随意扩展参数
+> 框架提供一个建造者模式的自定义**PopupWindow**组件**CustomPopupWindow**,自己实现布局后就可以直接使用这个实现**PopupWindow**,使用建造者模式,随意扩展自定义参数
 
 <a name="3.8"></a>
 ### 3.8 快速实现RecycleView
-> 本框架提供**DefaultAdapter**和**BaseHolder**基类快速实现Recycleview的填充.
+> 本框架提供**DefaultAdapter**和**BaseHolder**基类快速实现**Recycleview**的填充.
 
 * **BaseHolder**默认初始化了**EventBus**,**ButterKnife**和**AutoLayout**,继承后不仅可以注入**View**,使用**EventBus**还可以自适应
 * **RecycleView**默认是不提供**Item**的点击事件的,**DefaultAdapter**调用**setOnItemClickListener**可以实现**Item**的点击事件
