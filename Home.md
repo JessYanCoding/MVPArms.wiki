@@ -1,1 +1,568 @@
-Welcome to the MVPArms wiki!
+#MVPArms
+##概述
+**MVPArms**是一个整合了大量主流开源项目的Android Mvp快速搭建框架,其中包含`Dagger2``Retrofit`,`Rxjava`以及`Rxbinding`,`RxCache`等`Rx`系三方库,并且提供`UI`自适应方案,本框架将它们联系起来,并全部使用`Dagger2`管理并提供给开发者
+
+##特性
+* 支持大型项目的开发方便扩展,Demo的包结构直接可以拿来用
+* 全部使用`Dagger2`管理
+* 大量使用`Rxjava`
+* 提供`Mvp`基类,快速接入
+* 全部`UI`自适应
+* 图片加载类**ImageLoader**使用策略模式和建造者模式,轻松切换图片加载框架和扩展
+* Model层提供Retrofit API和缓存,是否使用缓存自行选择
+* 全局`http` **Request**(**Params** **headers**) **Response**(**Params** **耗时**)信息监听,可解析json后根据状态码做相应操作
+* 全局Rxjava错误处理,http请求错误重连
+
+
+##开发须知
+* 开发者需要具有一定的`Android`开发能力
+* 开发者必须有使用Dagger2,Rxjava,Retrofit的经验,没使用过也必须了解,不然很难使用
+
+##Libraries简介
+1. [`Mvp`Google官方出品的`Mvp`架构项目，含有多个不同的架构分支(此为Dagger分支).](https://github.com/googlesamples/android-architecture/tree/todo-mvp-dagger/)
+2. [`Dagger2`Google根据Square的Dagger1出品的依赖注入框架，通过apt动态生成代码，性能优于用反射技术依赖注入的框架.](https://github.com/google/dagger)
+3. [`Rxjava`提供优雅的响应式Api解决异步请求.](https://github.com/ReactiveX/RxJava)
+4. [`RxAndroid`为Android提供响应式Api.](https://github.com/ReactiveX/RxAndroid)
+5. [`Rxlifecycle`在Android上使用rxjava都知道的一个坑，就是生命周期的解除订阅，这个框架通过绑定activity和fragment的生命周期完美解决.](https://github.com/trello/RxLifecycle)
+6. [`Rxbinding`JakeWharton大神的View绑定框架，优雅的处理View的响应事件.](https://github.com/JakeWharton/RxBinding)
+7. [`RxCache`是使用注解为Retrofit加入二级缓存(内存,磁盘)的缓存库](https://github.com/VictorAlbertos/RxCache)
+8. [`Retrofit`Square出品的网络请求库，极大的减少了http请求的代码和步骤.](https://github.com/square/retrofit)
+9. [`Okhttp`同样Square出品，不多介绍，做Android都应该知道.](https://github.com/square/okhttp)
+10. [`Autolayout`鸿洋大神的Android全尺寸适配框架.](https://github.com/hongyangAndroid/AndroidAutoLayout)
+11. [`Gson`Google官方的Json Convert框架.](https://github.com/google/gson)
+12. [`Butterknife`JakeWharton大神出品的view注入框架.](https://github.com/JakeWharton/butterknife)
+13. [`Androideventbus`一个轻量级使用注解的Eventbus.](https://github.com/hehonghui/AndroidEventBus)
+14. [`Timber`JakeWharton大神出品Log框架，内部代码极少，但是思想非常不错.](https://github.com/JakeWharton/timber)
+15. [`Glide`此库为本框架默认封装图片加载库，可参照着列子更改为其他的库，Api和`Picasso`差不多,缓存机制比`Picasso`复杂,速度快，适合处理大型图片流，支持gfit，`Fresco`太大了！，在5.0一下优势很大，5.0以上系统默认使用的内存管理和`Fresco`类似.](https://github.com/bumptech/glide)
+16. [`Realm`速度和跨平台性使它成为如今最火的数据库,美中不足的就是so库太大](https://realm.io/docs/java/latest/#getting-started)
+17. [`LeakCanary`Square出品的专门用来检测`Android`和`Java`的内存泄漏,通过通知栏提示内存泄漏信息](https://github.com/square/leakcanary)
+
+##内容摘要
+- 1 [开发准备](#1)
+   - 1.1 [导入框架](#1.1)
+   - 1.2 [引用config.build](#1.2)
+       - 1.2.1 [使用config.build](#1.2.1)
+   - 1.3 [依赖Dagger2](#1.3)
+   - 1.4 [配置AndroidManifest](#1.4)
+      - 1.4.1 [添加权限](#1.4.1)
+      - 1.4.2 [配置Autolayout Meta](#1.4.2)
+      - 1.4.3 [引用Glide自定义属性](#1.4.3)
+   - 1.5 [混淆](#1.5)
+- 2 [快速开始](#2)
+   - 2.1 [继承BaseApplication](#2.1)
+       - 2.1.1 [AppComponent](#2.1.1)
+       - 2.1.2 [ServiceModule](#2.1.2)
+       - 2.1.3 [CacheModule](#2.1.3)
+   - 2.2 [继承BaseActivity](#2.2)
+   - 2.3 [继承BaseFragment](#2.3)
+   - 2.4 [MVP实战](#2.4)
+     - 2.4.1 [Contract](#2.4.1)
+     - 2.4.2 [View](#2.4.2)
+     - 2.4.3 [Model](#2.4.3)
+     - 2.4.4 [Presenter](#2.4.4)
+     - 2.4.5 [MVP Module](#2.4.5)
+     - 2.4.6 [MVP Component](#2.4.6)
+     - 2.4.7 [MVP总结](#2.4.7)
+
+
+<a name="1"></a>
+##1 开发准备
+> 此框架适合自己做定制修改,所有暂时不上传至`Jcenter`或`Maven`,请自行下载或**clone**
+
+<a name="1.1"></a>
+###1.1 导入框架
+```
+compile project(':arms')
+```
+
+<a name="1.2"></a>
+###1.2 引用config.build
+> 本框架提供一个引用大量第三方库的**config.gradle**文件,用于第三方库版本管理,将**config.gradle**复制进根目录,并在项目的顶级**build.gradle**中引用它
+
+
+
+```
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+apply from: "config.gradle" //这里表示引用config.gradle文件
+buildscript {
+    repositories {
+        jcenter()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:2.1.2'
+ the individual module build.gradle files
+    }
+}
+
+allprojects {
+    repositories {
+        jcenter()
+        maven { url "https://jitpack.io" }//这里要使用rxcahche指定的仓库
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+
+```
+<a name="1.2.1"></a>
+####1.2.1 使用config.build
+> 因为在顶级**build.gradle**中引用了它,所以在整个项目的所有**build.gradle**中都可以使用**rootProject.xxx**来使用它里面的内容
+
+```
+dependencies {
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    testCompile rootProject.ext.dependencies["junit"]
+    compile rootProject.ext.dependencies["support-v4"]
+    compile rootProject.ext.dependencies["gson"]
+    compile rootProject.ext.dependencies["appcompat-v7"]
+    compile rootProject.ext.dependencies["cardview-v7"]
+    compile rootProject.ext.dependencies["autolayout"]
+    compile rootProject.ext.dependencies["butterknife"]
+    compile rootProject.ext.dependencies["androideventbus"]
+    }
+
+```
+>也可以使用它来管理一些项目的信息,这样有多个module也可以直接使用一个信息
+
+```
+android {
+    compileSdkVersion rootProject.ext.android["compileSdkVersion"]
+    buildToolsVersion rootProject.ext.android["buildToolsVersion"]
+    useLibrary 'org.apache.http.legacy'
+
+    defaultConfig {
+        minSdkVersion rootProject.ext.android["minSdkVersion"]
+        targetSdkVersion rootProject.ext.android["targetSdkVersion"]
+        versionCode rootProject.ext.android["versionCode"]
+        versionName rootProject.ext.android["versionName"]
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+```
+
+<a name="1.3"></a>
+###1.3 依赖Dagger2
+> 本框架全部使用Dagger2管理所以必须依赖Dagger2,找到app的**build.gradle**,加入如下代码
+
+```
+apply plugin: 'com.android.application'
+apply plugin: 'com.neenbedankt.android-apt'／／使用apt插件
+
+buildscript {
+    repositories {
+        jcenter()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.neenbedankt.gradle.plugins:android-apt:1.8'／／使用apt
+    }
+}
+
+
+dependencies {
+      apt rootProject.ext.dependencies["dagger2-apt-compiler"]//依赖apt插件
+    provided rootProject.ext.dependencies["javax.annotation"]//dagger2必须依赖jsr250 annotation
+}
+
+```
+<a name="1.4"></a>
+###1.4 配置AndroidManifest
+
+<a name="1.4.1"></a>
+####1.4.1 添加权限
+```
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    
+```
+
+<a name="1.4.2"></a>
+####1.4.2 配置Autolayout Meta
+> 使用Autolayout 自适应框架必须配置**Meta**属性及设计图的宽高,详情查看[Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout)
+
+```
+//将设计图的宽高配置后,配合AutoLauout控件使用,在设计图尺寸以外的其它尺寸手机上,也能达到和设计图一样的效果
+        <meta-data
+            android:name="design_width"
+            android:value="1080"/>
+        <meta-data
+            android:name="design_height"
+            android:value="1920"/>
+```
+<a name="1.4.3"></a>
+####1.4.3 引用Glide自定义属性
+> 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可轻松替换图片加载框架,本框架默认提供`Glide`的自定义缓存配置信息,使用它之前先引用它
+
+```
+ <!--glide配置-->
+        <meta-data
+            android:name="com.jess.arms.widget.imageloader.glide.GlideConfiguration"
+            android:value="GlideModule"/>
+```
+
+<a name="1.5"></a>
+###1.5 混淆
+由于本框架依赖大量三方库,所以已经在proguard-rules.pro提供了所有规则,如果想使用它,请复制它替换`App Module`中的proguard-rules.pro
+
+<a name="2"></a>
+##2 快速开始
+
+<a name="2.1"></a>
+###2.1 继承BaseApplication
+> 新建项目的**Application**继承自`BaseApplication`,并在**AndroidManifest**中声明
+
+
+```
+	//BaseApplication为抽象类,必须实现getBaseUrl,这里返回Retrofit需要的baseurl
+  @Override
+    public String getBaseUrl() {
+        return Api.APP_DOMAIN;
+    }
+```
+
+
+<a name="2.1.1"></a>
+####2.1.1 AppComponent
+
+> **Application**生命周期是和**App**是一样的,所以是适合提供一些单例对象,本框架使用`Dagger2`管理,所以使用**AppComponent**来提供全局所有的单例对象   
+
+* 创建**AppComponent**接口
+
+```
+@Singleton
+@Component(modules = {AppModule.class, ClientModule.class, ServiceModule.class, ImageModule.class, CacheModule.class})
+public interface AppComponent {
+    Application Application();
+
+    //服务管理器,retrofitApi
+    ServiceManager serviceManager();
+
+    //缓存管理器
+    CacheManager cacheManager();
+
+    //Rxjava错误处理管理类
+    RxErrorHandler rxErrorHandler();
+
+    OkHttpClient okHttpClient();
+
+    //图片管理器,用于加载图片的管理类,默认使用glide,使用策略模式,可替换框架
+    ImageLoader imageLoader();
+
+    //gson
+    Gson gson();
+}
+
+```
+* 构造**AppComponent**对象
+
+```
+@Override
+    public void onCreate() {
+        super.onCreate();
+ mAppComponent = DaggerAppComponent
+                .builder()
+                .appModule(getAppModule())//baseApplication提供
+                .clientModule(getClientModule())//baseApplication提供
+                .imageModule(getImageModule())//baseApplication提供
+                .serviceModule(new ServiceModule())//需自行创建
+                .cacheModule(new CacheModule())//需自行创建
+                .build();
+ ｝
+ //将AppComponent返回出去,供其它地方使用, AppComponent接口中声明的方法返回的实例, 在getAppComponent()拿到对象后都可以直接使用
+  public AppComponent getAppComponent() {
+        return mAppComponent;
+    }
+```
+
+* **ServiceModule**(提供`Retrofit`Api)和**CacheModule**(提供缓存)都需自行创建,详情[ServiceModule(2.1.2)](#2.1.2) ，[CacheModule(2.1.3)](#2.1.3)
+ 
+<a name="2.1.2"></a>
+####2.1.2 ServiceModule
+> **ServiceModule**提供**Retrofit**Api对应的**Service**,这些**Service**在**AppComponent**中注入**ServiceManager**统一管理
+
+* 自行定义**Retrofit Service**如下,熟练**Retrofit**请忽略
+
+```
+public interface CommonService {
+
+    String HEADER_API_VERSION = "Accept: application/vnd.github.v3+json";
+
+    @Headers({HEADER_API_VERSION})
+    @GET("/users")
+    Observable<List<User>> getUsers(@Query("since") int lastIdQueried, @Query("per_page") int perPage);
+}
+```
+* 定义**ServiceModule**,这里使用**Retrofit**对象(**ClientModule**提供),提供所有**Service**
+
+```
+@Module
+public class ServiceModule {
+
+    @Singleton
+    @Provides
+    CommonService provideCommonService(Retrofit retrofit) {
+        return retrofit.create(CommonService.class);
+    }
+
+}
+```
+* **AppComponent**将所有的**Service**注入到**ServiceManager**中,所有**Model**层都可以拿到此对象,意味着可以请求所有Api
+
+```
+@Singleton
+public class ServiceManager extends BaseServiceManager {
+    private CommonService mCommonService;
+    
+／／如果需要添加service只需在构造方法中添加对应的service,
+在提供get方法返回出去,只要在ServiceModule提供了该service Dagger2会自行注入
+    @Inject public ServiceManager(CommonService commonService){
+        this.mCommonService = commonService;
+    }
+
+    public CommonService getCommonService() {
+        return mCommonService;
+    }
+}
+
+```
+
+<a name="2.1.3"></a>
+####2.1.3 CacheModule
+> Cache层默认使用`RxCache`提供,做法和上面类似
+
+* 自行定义**RxCache Provider**如下,熟练**RxCache**请忽略
+
+```
+public interface CommonCache {
+
+    @LifeCache(duration = 2, timeUnit = TimeUnit.MINUTES)
+    Observable<Reply<List<User>>> getUsers(Observable<List<User>> oUsers, DynamicKey idLastUserQueried, EvictProvider evictProvider);
+
+}
+
+```
+
+* 定义**CacheModule**,这里使用**RxCache**对象(**ClientModule**提供),提供所有**Cache**
+
+```
+@Module
+public class CacheModule {
+
+    @Singleton
+    @Provides
+    CommonCache provideCommonService(RxCache rxCache) {
+        return rxCache.using(CommonCache.class);
+    }
+
+
+}
+```
+
+* **AppComponent**将所有的**Cache**注入到**CacheManager**中,所有**Model**层都可以拿到此对象
+
+```
+@Singleton
+public class CacheManager extends BaseCacheManager{
+    private CommonCache mCommonCache;
+
+／／如果需要添加Cache只需在构造方法中添加对应的Cache,
+在提供get方法返回出去,只要在CacheModule提供了该Cache Dagger2会自行注入
+    @Inject public CacheManager(CommonCache commonCache) {
+        this.mCommonCache = commonCache;
+    }
+
+    public CommonCache getCommonCache() {
+        return mCommonCache;
+    }
+}
+
+```
+
+<a name="2.2"></a>
+###2.2 继承BaseActivity
+> 让项目的基类**Activity**继承**BaseActivity**,**BaseActivity**默认注入**Presenter**,所以要使用**Presenter**必须指定对应的范型,并且提供注入**Presenter**需要的**Component**
+
+```
+public abstract class WEActivity<P extends BasePresenter> extends BaseActivity<P> {
+    protected WEApplication mWeApplication;
+    @Override
+    protected void ComponentInject() {
+        mWeApplication = (WEApplication) getApplication();
+        setupActivityComponent(mWeApplication.getAppComponent());
+    }
+	//提供AppComponent(提供所有的单例对象)给子类，进行Component依赖
+    protected abstract void setupActivityComponent(AppComponent appComponent);
+}
+
+```
+
+<a name="2.3"></a>
+###2.3 继承BaseFragment
+> 让项目的基类**Fragment**继承** BaseFragment**,** BaseFragment**默认注入**Presenter**,所以要使用**Presenter**必须指定对应的范型,并且提供注入**Presenter**需要的**Component**
+
+```
+public abstract class WEFragment<P extends BasePresenter> extends BaseFragment<P> {
+    protected WEApplication mWeApplication;
+    @Override
+    protected void ComponentInject() {
+        mWeApplication = (WEApplication)mActivity.getApplication();
+        setupFragmentComponent(mWeApplication.getAppComponent());
+    }
+
+    //提供AppComponent(提供所有的单例对象)给子类，进行Component依赖
+    protected abstract void setupFragmentComponent(AppComponent appComponent);
+}
+
+```
+
+<a name="2.4"></a>
+###2.4 MVP实战
+> 定义业务逻辑**MVP**,继承**MVP**各自的基类即可,这里可以稍微粗力度的定义**MVP**类,及无需每个**Fragment**和**Activity**都定义**MVP**类,可以按照相同的业务逻辑使用一个**MVP**类
+
+<a name="2.4.1"></a>
+####2.4.1 Contract
+> 这里根据`Google`官方的**MVP**项目,可以定义**MVP**的接口,便于管理,此框架无需定义**Presenter**接口,所以**Contract**只定义**Model**和**View**的接口
+
+```
+public interface UserContract {
+	//对于经常使用的关于UI的方法可以定义到BaseView中,如显示隐藏进度条,和显示文字消息
+    interface View extends BaseView {
+        void setAdapter(DefaultAdapter adapter);
+        void startLoadMore();
+        void endLoadMore();
+    }
+	//Model层定义接口,外部只需关心model返回的数据,无需关心内部细节,及是否使用缓存
+    interface Model {
+        Observable<List<User>> getUsers(int lastIdQueried, boolean update);
+    }
+}
+
+```
+<a name="2.4.2"></a>
+####2.4.2 View
+> 一般让**Activity**实现**Contract**中定义的**View**接口,供**Presenter**调用操作**UI**,**BaseActivity**默认注入**Presenter**,想使用**Presenter**,必须指定**Presenter的范型**,和实现**setupActivityComponent**提供**Presenter**需要的**Component**,UserModule的定义[2.4.5](#2.4.5)和UserComponent的定义[2.4.6](#2.4.6)
+
+```
+public class UserActivity extends WEActivity<UserPresenter> implements UserContract.View {
+
+    @Override
+    protected void setupActivityComponent(AppComponent appComponent) {
+        DaggerUserComponent
+                .builder()
+                .appComponent(appComponent)
+                .userModule(new UserModule(this))
+                .build()
+                .inject(this);
+
+    }
+
+    @Override
+    protected View initView() {
+        return LayoutInflater.from(this).inflate(R.layout.activity_user, null, false);
+    }
+
+    @Override
+    protected void initData() {
+        mPresenter.requestUsers(true);//打开app时自动加载列表
+    }
+}
+```
+
+<a name="2.4.3"></a>
+####2.4.3 Model
+> **Model**实现**Contract**的**Model**接口,并且继承**BaseModel**,指定范型为上面定义的**ServiceManager**和**CacheManager**,然后通过两个**Manager**拿到需要的**Service**和**Cache**
+
+```
+public class UserModel extends BaseModel<ServiceManager,CacheManager> implements UserContract.Model{
+    private CommonService mCommonService;
+    private CommonCache mCommonCache;
+
+    public UserModel(ServiceManager serviceManager, CacheManager cacheManager) {
+        super(serviceManager, cacheManager);
+        this.mCommonService = mServiceManager.getCommonService();
+        this.mCommonCache = mCacheManager.getCommonCache();
+    }
+    
+    @Override
+    public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
+    
+    }
+  
+}
+
+```
+
+<a name="2.4.4"></a>
+####2.4.4 Presenter
+> **Presenter**在**MVP**中的作用为通过从**Model**层接口获取数据,在调用**View**层接口显示数据,首先实现**BasePresenter**,指定**Model**和**View**的范型,注意一定要指定**Contract**中的接口,**Presenter**需要的**Model**和**View**,都使用**Dagger2**注入,这样方便测试,[怎么注入?](#2.4.2)
+
+```
+@ActivityScope
+public class UserPresenter extends BasePresenter<UserContract.Model, UserContract.View> {
+
+    @Inject
+    public UserPresenter(UserContract.Model model, UserContract.View rootView) {
+        super(model, rootView);
+    }
+    //这里定义业务方法,相应用户的交互
+    public void requestUsers(final boolean pullToRefresh) {
+    ｝
+}
+```
+
+<a name="2.4.5"></a>
+####2.4.5 MVP Module
+> 这里的Module提供当前业务逻辑对应的**View**和**Model**实现类,**Model**需要[**AppComponent**](#2.1.1)中提供的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),实现网络请求和缓存,需要通过[**Component**](#2.4.6)依赖**AppComponent**
+
+```
+@Module
+public class UserModule {
+    private UserContract.View view;
+
+	//构建UserModule时,将View的实现类传进来,这样就可以提供View的实现类给presenter
+    public UserModule(UserContract.View view) {
+        this.view = view;
+    }
+
+   
+    @ActivityScope
+    @Provides
+    UserContract.View provideUserView(){
+        return this.view;
+    }
+
+    @ActivityScope
+    @Provides
+    UserContract.Model provideUserModel(ServiceManager serviceManager, CacheManager cacheManager){
+        return new UserModel(serviceManager,cacheManager);
+    }
+}
+
+```
+
+
+
+<a name="2.4.6"></a>
+####2.4.6 MVP Component
+> 这里需要注意的是此Component必须依赖[**AppComponent**](#2.1.1),这样才能提供**Model**需要的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),提供inject()方法就能将[Module](2.4.5)提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
+
+```
+@ActivityScope
+@Component(modules = UserModule.class,dependencies = AppComponent.class)
+public interface UserComponent {
+    void inject(UserActivity activity);
+}
+
+```
+<a name="2.4.7"></a>
+####2.4.7 MVP总结
+* 以后每个业务逻辑都重复构造这些类,只是换个名字而已,值得注意的是MVP刚开始用时确实会觉得多了很多类,非常繁琐麻烦,但是等页面越来大时,你会发现其中的好处,逻辑清晰,解耦,团队协作,测试容易,错误好定位,之前的直播项目,直播间的代码都已经超过一万行了,每个功能都抽成库,这样才比较好开发一点
