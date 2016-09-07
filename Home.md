@@ -14,7 +14,7 @@
 * 全局`Rxjava`错误处理,错误后自动重试
 
 ##包结构
-![package](package.png)
+![package](https://github.com/JessYanCoding/MVPArms/raw/master/image/package.png)
 
 ##开发须知
 * 开发者需要具有一定的`Android`开发能力
