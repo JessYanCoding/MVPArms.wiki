@@ -425,7 +425,7 @@ public interface UserContract {
 ```
 <a name="2.4.2"></a>
 ####2.4.2 View
-> 一般让**Activity**或**Fragment**实现**Contract**中定义的**View**接口,供**Presenter**调用操作**UI**,**BaseActivity**默认注入**Presenter**,如想使用**Presenter**,必须指定**Presenter的范型**,和实现**setupActivityComponent**来提供**Presenter**需要的[**Component**](#2.4.6)和[**Module**](#2.4.5)
+> 一般让**Activity**或**Fragment**实现**Contract**中定义的**View**接口,供**Presenter**调用对应方法操作**UI**,**BaseActivity**默认注入**Presenter**,如想使用**Presenter**,必须指定**Presenter的范型**,和实现**setupActivityComponent**来提供**Presenter**需要的[**Component**](#2.4.6)和[**Module**](#2.4.5)
 
 ```
 public class UserActivity extends WEActivity<UserPresenter> implements UserContract.View {
@@ -478,7 +478,7 @@ public class UserModel extends BaseModel<ServiceManager,CacheManager> implements
 
 <a name="2.4.4"></a>
 ####2.4.4 Presenter
-> **Presenter**在**MVP**中的大部分的作用为通过从**Model**层接口获取数据,在调用**View**层接口显示数据,首先实现**BasePresenter**,指定**Model**和**View**的范型,注意一定要指定**Contract**中定义的接口,**Presenter**需要的**Model**和**View**,都使用**Dagger2**注入,这样方便测试,[怎么注入?](#2.4.2)
+> **Presenter**在**MVP**中的大部分的作用为通过从**Model**层接口获取数据,在调用**View**层接口显示数据,首先实现**BasePresenter**,指定**Model**和**View**的范型,注意一定要指定**Contract**中定义的接口,**Presenter**需要的**Model**和**View**,都使用**Dagger2**注入,这样即解藕又方便测试,[怎么注入?](#2.4.2)
 
 ```
 @ActivityScope
