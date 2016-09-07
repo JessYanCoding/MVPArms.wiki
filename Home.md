@@ -13,6 +13,8 @@
 * 全局`http` **Request**(**Params**,**headers**) **Response**(**Params**,**耗时**)信息监听,可解析json后根据状态码做相应操作
 * 全局`Rxjava`错误处理,错误后自动重试
 
+##包结构
+![package](package.png)
 
 ##开发须知
 * 开发者需要具有一定的`Android`开发能力
