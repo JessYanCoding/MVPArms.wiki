@@ -553,20 +553,21 @@ public interface UserComponent {
 ##3 功能使用
 
 <a name="3.1"></a>
-###3.1 全局捕捉Http响应结果
+###3.1 全局捕捉Http请求和响应
 > 继承**BaseApplication**时重写**getHttpResultHandler**方法,
 
 ```
  /**
-     * 这里可以提供一个全局处理http响应结果的处理类,
+     * 这里可以提供一个全局处理http请求和响应的处理类,
+     * 这里可以在请求服务器之前可以拿到request,做一些操作比如给request统一添加token或者header
      * 这里可以比客户端提前一步拿到服务器返回的结果,可以做一些操作,比如token超时,重新获取
      * 默认不实现,如果有需求可以重写此方法
      *
      * @return
      */
     @Override
-    public GlobeHttpResultHandler getHttpResultHandler() {
-        return new GlobeHttpResultHandler() {
+    public GlobeHttpHandler getHttpHandler() {
+        return new GlobeHttpHandler() {
             @Override
             public Response onHttpResultResponse(String httpResult, Interceptor.Chain chain, Response response) {
                 //这里可以先客户端一步拿到每一次http请求的结果,可以解析成json,做一些操作,如检测到token过期后
@@ -594,6 +595,16 @@ public interface UserComponent {
                 }
 
             }
+            
+            @Override
+            public Request onHttpRequestBefore(Interceptor.Chain chain, Request request) {
+                //如果需要再请求服务器之前做一些操作,则重新返回一个做过操作的的requeat如增加header,不做操作则返回request
+
+                //return chain.request().newBuilder().header("token", tokenId)
+//                .build();
+                return request;
+            }
+            
         };
     }
 ```
