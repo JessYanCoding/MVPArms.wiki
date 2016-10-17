@@ -33,3 +33,4 @@
    - 3.6 [AutoLayout组件](#3.6)
    - 3.7 [自定义PopupWindow](#3.7)
    - 3.8 [快速实现RecycleView](#3.8)
+   - 3.9 [权限管理(适配Android6.0权限管理)](#3.9)
