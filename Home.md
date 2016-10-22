@@ -794,3 +794,51 @@ PermissionUtil.launchCamera(new RequestPermission() {
             }
         }, mRxPermissions, mRootView, mErrorHandler);
 ```
+
+<a name="3.10"></a>
+### 3.10 Gradle配置启动DeBug模式
+> 在主项目(app)的build.gradle中配置是否开启打印**Log**或则是否使用`LeakCanary`,等调试工具
+
+* 在build.gradle中配置
+
+
+```
+android {
+
+    buildTypes {
+
+        debug {
+        //这两个变量是自定义的,自己也可以自定义字段,他会默认配置到BuildConfig中,app中可以根据这些字段执行一些操作
+            buildConfigField "boolean", "LOG_DEBUG", "true"
+            buildConfigField "boolean", "USE_CANARY", "true"
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+
+        release {
+            buildConfigField "boolean", "LOG_DEBUG", "false"
+            buildConfigField "boolean", "USE_CANARY", "false"
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    
+```
+
+*  在代码中使用(比如在application中做一些初始化设置)
+
+```
+public class WEApplication extends BaseApplication {
+
+@Override
+    public void onCreate() {
+		if (BuildConfig.LOG_DEBUG) {//Timber日志打印
+		            Timber.plant(new Timber.DebugTree());
+		        }
+		if (BuildConfig.USE_CANARY) {//leakCanary内存泄露检查
+		            LeakCanary.install(this);
+		        }
+     } 
+}
+
+```
