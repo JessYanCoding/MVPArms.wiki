@@ -777,10 +777,10 @@ mApplication
 
 <a name="3.8"></a>
 ### 3.8 快速实现RecycleView
-> 本框架提供**DefaultAdapter**和**BaseHolder**基类快速实现**Recycleview**的填充.
+> 本框架提供**DefaultAdapter**和**BaseHolder**基类快速实现**Recycleview**.
 
-* **BaseHolder**默认初始化了**EventBus**,**ButterKnife**和**AutoLayout**,继承后不仅可以注入**View**,使用**EventBus**还可以自适应
-* **RecycleView**默认是不提供**Item**的点击事件的,**DefaultAdapter**调用**setOnItemClickListener**可以实现**Item**的点击事件
+* **BaseHolder**默认初始化了**ButterKnife**和**AutoLayout**,继承后不仅可以直接注入**View**,布局还可以自适应屏幕
+* **RecycleView**默认是不提供**Item**的点击事件的,使用**DefaultAdapter**调用**setOnItemClickListener**可以实现**Item**的点击事件
 
 <a name="3.9"></a>
 ### 3.9 权限管理(适配Android6.0权限管理)
