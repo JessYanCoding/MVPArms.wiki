@@ -187,7 +187,7 @@ dependencies {
 
 <a name="1.5"></a>
 ###1.5 混淆
-由于本框架依赖大量三方库,所以已经在proguard-rules.pro提供了所有规则,如果想使用它,请复制它替换`App Module`中的proguard-rules.pro
+由于本框架依赖大量三方库,所以已经在`arms Module`下的**proguard-rules.pro**中提供了所有规则,如果想使用它,请复制它替换`app Module`中的proguard-rules.pro,混淆时可以根据自己的需求修改或添加规则,混淆前务必注意将**Java Bean**,**自定义组件**添加进规则
 
 <a name="2"></a>
 ##2 快速开始
