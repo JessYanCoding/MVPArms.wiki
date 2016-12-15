@@ -843,3 +843,6 @@ public class WEApplication extends BaseApplication {
 }
 
 ```
+<a name="3.11"></a>
+### 3.11 AppManager(管理所有的Activity)
+> **AppManager**用于管理所有的Activity,内部持有一个含有所有存活的Activity(未调用onDestroy)的List,和一个当前在最前端的Activity(未调用onPause),**AppManager**封装有多种方法,可以很方便的对它们进行操作,也可以在未持有**AppManager**的情况下,通过`EventBus`远程遥控它的所有方法,这样我们可以在整个**app**任何地方对任何Activity进行全局操作,比如在**app**请求网络超时时让最前端的Activity显示连接超时的交互页面
