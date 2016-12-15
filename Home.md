@@ -845,4 +845,30 @@ public class WEApplication extends BaseApplication {
 ```
 <a name="3.11"></a>
 ### 3.11 AppManager(管理所有的Activity)
-> **AppManager**用于管理所有的Activity,内部持有一个含有所有存活的Activity(未调用onDestroy)的List,和一个当前在最前端的Activity(未调用onPause),**AppManager**封装有多种方法,可以很方便的对它们进行操作,也可以在未持有**AppManager**的情况下,通过`EventBus`远程遥控它的所有方法,这样我们可以在整个**app**任何地方对任何Activity进行全局操作,比如在**app**请求网络超时时让最前端的Activity显示连接超时的交互页面
+> **AppManager**用于管理所有的Activity,内部持有一个含有所有存活的Activity(未调用onDestroy)的List,和一个当前在最前端的Activity(未调用onPause),**AppManager**封装有多种方法,可以很方便的对它们进行操作,也可以在未持有**AppManager**的情况下,通过`EventBus`远程遥控它的所有方法,这样我们可以在整个**app**的任何地方对任何Activity进行全局操作,比如在**app**请求网络超时时让最前端的Activity显示连接超时的交互页面(这个逻辑不用写到当前请求的Activity里,可以在一个单例类里做全局的统一操作,因为可以随时通过**AppManager**拿到当前的Activity)
+
+
+* 远程遥控通过`EventBus`post **Message**实现,通过不同的what区分不同的方法和**Handler**同理,可以根据自己的需求适当的在**AppManager**中添加对应的方法
+
+```
+   /**
+     * 通过eventbus post事件,远程遥控执行对应方法
+     */
+    @Subscriber(tag = APPMANAGER_MESSAGE, mode = ThreadMode.MAIN)
+    public void onReceive(Message message) {
+        switch (message.what) {
+            case START_ACTIVITY:
+                dispatchStart(message);
+                break;
+            case SHOW_SNACKBAR:
+                showSnackbar((String) message.obj, message.arg1 == 0 ? false : true);
+                break;
+            case KILL_ALL:
+                killAll();
+                break;
+            case APP_EXIT:
+                AppExit();
+                break;
+        }
+    }
+```
