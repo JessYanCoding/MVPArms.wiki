@@ -10,9 +10,9 @@
 * 提供`Mvp`基类,快速接入
 * 全部`UI`自适应
 * 图片加载类**ImageLoader**使用策略模式和建造者模式,轻松切换图片加载框架和扩展
-* Model层提供Retrofit API和缓存,是否使用缓存自行选择
-* 全局`http` **Request**(**Params**,**headers**) **Response**(**Params**,**耗时**)信息监听,可解析json后根据状态码做相应操作
-* 全局`Rxjava`错误处理,错误后自动重试
+* Model层提供Retrofit API和RxCache,是否使用缓存自行选择
+* 全局`http` **Request**(**Params**,**headers**) **Response**(**Params**,**耗时**)信息监听,可解析json后根据状态码做相应d的全局操作
+* 全局`Rxjava`错误处理,错误后自动重试,捕捉整个应用的所有错误
 
 ##包结构
 <img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/package.png" width="50%" height="50%">
