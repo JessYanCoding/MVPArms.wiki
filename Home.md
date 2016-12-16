@@ -1,6 +1,6 @@
 #MVPArms
 ##概述
-**MVPArms**是一个整合了大量主流开源项目的Android Mvp快速搭建框架,其中包含`Dagger2``Retrofit`,`Rxjava`以及`Rxbinding`,`RxCache`等`Rx`系三方库,并且提供`UI`自适应方案,本框架将它们结合起来,并全部使用`Dagger2`管理并提供给开发者使用,使用本框架开发你的app就意味着你可以以**MVP**+**Dagger2**+**Retrofit**+**Rxjava**app的名义去拿**star**了,还不赶快行动?
+**MVPArms**是一个整合了大量主流开源项目的Android Mvp快速搭建框架,其中包含`Dagger2``Retrofit`,`Rxjava`以及`Rxbinding`,`RxCache`等`Rx`系三方库,并且提供`UI`自适应方案,本框架将它们结合起来,并全部使用`Dagger2`管理并提供给开发者使用,使用本框架开发你的app就意味着你已经拥有一个**MVP**+**Dagger2**+**Retrofit**+**Rxjava** app,可以轻轻松松的拿**star**,还不赶快行动?
 
 ##特性
 * [自动生成MVP,Dagger2相关类](http://www.jianshu.com/p/56cf17ab896d)
