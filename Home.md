@@ -277,7 +277,7 @@ public interface CommonService {
     Observable<List<User>> getUsers(@Query("since") int lastIdQueried, @Query("per_page") int perPage);
 }
 ```
-* 定义**ServiceModule**,这里使用**Retrofit**对象(**ClientModule**提供)实例化**Service**接口,提供所有**Service**对象
+* 定义**ServiceModule**,这里使用**Retrofit**对象(**ClientModule**提供)实例化**Service**接口,提供所有**Service**对象(可以根据不同的逻辑划分多个**Service**接口)
 
 ```
 @Module
@@ -295,7 +295,7 @@ public class ServiceModule {
 
 ```
 @Singleton
-public class ServiceManager extends BaseServiceManager {
+public class ServiceManager implements BaseServiceManager {
     private CommonService mCommonService;
     
 ／／如果需要添加service只需在构造方法中添加对应的service,
@@ -347,7 +347,7 @@ public class CacheModule {
 
 ```
 @Singleton
-public class CacheManager extends BaseCacheManager{
+public class CacheManager implements BaseCacheManager{
     private CommonCache mCommonCache;
 
 ／／如果需要添加Cache只需在构造方法中添加对应的Cache,
@@ -418,7 +418,7 @@ public interface UserContract {
         void endLoadMore();
     }
 	//Model层定义接口,外部只需关心model返回的数据,无需关心内部细节,及是否使用缓存
-    interface Model {
+    interface Model extends IModel{
         Observable<List<User>> getUsers(int lastIdQueried, boolean update);
     }
 }
