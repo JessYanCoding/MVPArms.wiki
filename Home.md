@@ -5,13 +5,13 @@
 ##特性
 * [自动生成MVP,Dagger2相关类](http://www.jianshu.com/p/56cf17ab896d)
 * 支持大型项目的开发方便扩展,Demo的包结构直接可以拿来用
-* 全部使用`Dagger2`管理
+* 全部使用`Dagger2`管理(将所有模块使用`Dagger`连接起来)
 * 大量使用`Rxjava`
-* 提供`Mvp`基类,快速接入
+* 修改包名后就可以直接使用,快速接入
 * 全部`UI`自适应
 * 图片加载类**ImageLoader**使用策略模式和建造者模式,轻松切换图片加载框架和扩展
 * Model层提供Retrofit API和RxCache,是否使用缓存自行选择
-* 全局`http` **Request**(**Params**,**headers**) **Response**(**Params**,**耗时**)信息监听,可解析json后根据状态码做相应d的全局操作
+* 全局`http` **Request**(**请求参数**,**headers**) **Response**(**服务器返回的结果**,**headers**,**耗时**)信息监听,可解析json后根据状态码做相应的全局操作
 * 全局`Rxjava`错误处理,错误后自动重试,捕捉整个应用的所有错误
 
 ##包结构
