@@ -765,7 +765,7 @@ mApplication
 
 <a name="3.5"></a>
 ###3.5 AndroidEventBus Tag
->本框架使用`AndroidEventBus`实现事件总线,此框架使用注解标记目标方法,统一将Tag的常量写到**EventBusTag**接口中,便于管理,如果要在当前对象中使用`AndroidEventBus`请在需要使用的**Activity**,**Fragment**,**Presenter**中重写`useEventBus()`,返回**true**代表使用,默认返回**false**不使用
+>本框架使用`AndroidEventBus`实现事件总线,此框架使用注解标记目标方法,统一将Tag的常量写到**EventBusTag**接口中,便于管理,如果要在当前对象中使用`AndroidEventBus`请在需要使用的**Activity**,**Fragment**,**Presenter**中重写`useEventBus()`,返回**true**代表使用,默认返回**true**
 
 <a name="3.6"></a>
 ###3.6 AutoLayout组件
