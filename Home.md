@@ -652,7 +652,7 @@ protected Interceptor[] getInterceptors(){
 
 <a name="3.4"></a>
 ###3.4 切换图片请求框架 
-> 本框架默认使用`Glide`实现图片加载功能,使用**ImagerLoader**提供统一的接口,**ImagerLoader**使用策略模式和建造者模式,可以动态切换图片框架(比如说切换成`Picasso`),并且加载图片时传入的参数也可以随意扩展
+> 本框架默认使用`Glide`实现图片加载功能,使用**ImagerLoader**提供统一的接口,**ImagerLoader**使用策略模式和建造者模式,可以动态切换图片框架(比如说切换成`Picasso`),并且加载图片时传入的参数也可以随意扩展(loadImage方法在需要扩展参数时,也不需要改动,全部通过Builder扩展,比如你想让内部的图片加载框架,清除缓存你只需要定义个boolean字段,内部根据这个字段if|else,其他操作同理)
 
 * 使用**ImageLoader**必须传入一个实现了**BaseImageLoaderStrategy**接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy**,实现时必须指定一个继承自**ImageConfig**的实现类,使用建造者模式,可以储存一些信息,比如**URL**,
 **ImageView**,**Placeholder**等,可以不断的扩展,供图片加载框架使用
