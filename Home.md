@@ -14,7 +14,7 @@
 * 全局`http` **Request**(**请求参数**,**headers**) **Response**(**服务器返回的结果**,**headers**,**耗时**)信息监听,可解析json后根据状态码做相应的全局操作
 * 全局`Rxjava`错误处理,错误后自动重试,捕捉整个应用的所有错误
 
-###框架结构
+##框架结构
 <img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/Architecture.png" >
 
 ##包结构
