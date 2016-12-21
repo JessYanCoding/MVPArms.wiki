@@ -15,7 +15,8 @@
 * 全局`Rxjava`错误处理,错误后自动重试,捕捉整个应用的所有错误
 
 ###框架结构
-<img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/Architecture" >
+<img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/Architecture.png" >
+
 ##包结构
 <img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/package.png" width="50%" height="50%">
 
