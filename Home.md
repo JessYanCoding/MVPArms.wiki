@@ -772,7 +772,7 @@ mApplication
 
 <a name="3.6"></a>
 ###3.6 AutoLayout组件
->本框架使用**AutoLayout**框架,实现控件自适应,此框架要让组件自适应,必须让它的父控件,重新测量,和重写**LayoutParams**,而官方只默认提供了三个**ViewGroup**,**AutoRelativeLayout**,**AutoLinearLayout**,**AutoFrameLayout**实现了这些操作,为了方便开发者使用,作者提供了一些常用的**AutoLayout**组件,在框架的**widget**包下的**autolauout**包中,在`xml`中引用即可使子控件自适应,并且还提供一个
+>本框架使用**AutoLayout**框架,实现控件自适应,此框架要让组件自适应,必须让它的父控件,重新测量,和重写**LayoutParams**,而官方只默认提供了三个**ViewGroup**,**AutoRelativeLayout**,**AutoLinearLayout**,**AutoFrameLayout**实现了这些操作,为了方便开发者使用,本框架提供了一些常用的**AutoLayout**组件,在框架的**widget**包下的**autolayout**包中,在`xml`中引用即可使子控件自适应,并且还提供一个
 [Template(在最后面)](https://github.com/JessYanCoding/MVPArms/blob/master/MVP_generator_solution)用于生成自适应所需要的的Auto系列View,如需要使ScrollView的子控件自适应,使用此Template输入ScrollView,即可生成AutoScrollView,在`xml`中引用即可
 
 <a name="3.7"></a>
