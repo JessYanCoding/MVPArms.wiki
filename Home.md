@@ -461,10 +461,12 @@ public class UserActivity extends WEActivity<UserPresenter> implements UserContr
 > **Model**实现**Contract**的**Model**接口,并且继承**BaseModel**,指定范型为,上面定义的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),然后通过两个**Manager**拿到需要的**Service**和**Cache**为**Presenter**提供需要的数据(是否使用缓存请自行选择)
 
 ```
+@ActivityScope
 public class UserModel extends BaseModel<ServiceManager,CacheManager> implements UserContract.Model{
     private CommonService mCommonService;
     private CommonCache mCommonCache;
 
+    @Inject
     public UserModel(ServiceManager serviceManager, CacheManager cacheManager) {
         super(serviceManager, cacheManager);
         this.mCommonService = mServiceManager.getCommonService();
@@ -521,8 +523,8 @@ public class UserModule {
 
     @ActivityScope
     @Provides
-    UserContract.Model provideUserModel(ServiceManager serviceManager, CacheManager cacheManager){
-        return new UserModel(serviceManager,cacheManager);
+    UserContract.Model provideUserModel(UserModel model){
+        return model;
     }
 }
 
