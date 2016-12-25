@@ -200,11 +200,14 @@ dependencies {
 > 新建项目的**Application**继承自`BaseApplication`,并在**AndroidManifest**中声明
 
 
-```
-	//BaseApplication为抽象类,必须实现getBaseUrl,这里返回Retrofit需要的baseurl
-  @Override
-    public String getBaseUrl() {
-        return Api.APP_DOMAIN;
+```  
+  	//BaseApplication为抽象类,必须实现getGlobeConfigModule,这里返回整个应用需要的配置信息(将app的全局配置信息封装进module,使用Dagger注入到需要配置信息的地方)
+    @Override
+    protected GlobeConfigModule getGlobeConfigModule() {
+    return GlobeConfigModule
+                .buidler()
+                .baseurl(Api.APP_DOMAIN)//必须提供baseurl
+                .build();
     }
 ```
 
@@ -218,7 +221,7 @@ dependencies {
 
 ```
 @Singleton
-@Component(modules = {AppModule.class, ClientModule.class, ServiceModule.class, ImageModule.class, CacheModule.class})
+@Component(modules = {AppModule.class, ClientModule.class, ServiceModule.class, ImageModule.class, CacheModule.class, GlobeConfigModule.class})
 public interface AppComponent {
     Application Application();
 
@@ -238,6 +241,9 @@ public interface AppComponent {
 
     //gson
     Gson gson();
+    
+    //用于管理所有activity
+    AppManager appManager();
 }
 
 ```
@@ -251,6 +257,7 @@ public interface AppComponent {
                 .builder()
                 .appModule(getAppModule())//baseApplication提供
                 .clientModule(getClientModule())//baseApplication提供
+                .globeConfigModule(getGlobeConfigModule())//全局配置
                 .imageModule(getImageModule())//baseApplication提供
                 .serviceModule(new ServiceModule())//需自行创建
                 .cacheModule(new CacheModule())//需自行创建
@@ -547,7 +554,7 @@ public interface UserComponent {
 
 <a name="2.4.7"></a>
 ####2.4.7 Dagger Scope
->在上面的代码中**ActivityScope**大量出现在**Module**和**Component**中,**Dagger2**使用**Scope**限制每个**Module**中提供的对象的生命,**Dagger2**默认只提供一个`@Singleton`**Scope**即单例,本框架提供**@ActvityScope**和**@FragmentScope**,如需有需求要自行实现,**Module**和**Component**定义相同的**Scope**后**Module**中提供的对象的生命周期会和**Component**中一样
+>在上面的代码中**ActivityScope**大量出现在**Module**和**Component**中,**Dagger2**使用**Scope**限制每个**Module**中提供的对象的生命,**Dagger2**默认只提供一个`@Singleton`**Scope**即单例,本框架提供**@ActvityScope**和**@FragmentScope**,如有其他需求请自行实现,**Module**和**Component**定义相同的**Scope**后**Module**中提供的对象的生命周期会和**Component**中一样(即在**Component**生命周期内,如需使用到**Moudle**中提供的对象,只会调用一次@Provide注解的方法得到此对象)
 
 
 <a name="2.4.8"></a>
@@ -558,77 +565,137 @@ public interface UserComponent {
 ##3 功能使用
 
 <a name="3.1"></a>
-###3.1 全局捕捉Http请求和响应
-> 继承**BaseApplication**时重写**getHttpResultHandler**方法,
+###3.1 App全局配置信息(使用Dagger注入)
+> **GlobeConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**InterCeptor**等,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
 
 ```
- /**
-     * 这里可以提供一个全局处理http请求和响应的处理类,
-     * 这里可以在请求服务器之前可以拿到request,做一些操作比如给request统一添加token或者header
-     * 这里可以比客户端提前一步拿到服务器返回的结果,可以做一些操作,比如token超时,重新获取
-     * 默认不实现,如果有需求可以重写此方法
-     *
-     * @return
-     */
-    @Override
-    public GlobeHttpHandler getHttpHandler() {
-        return new GlobeHttpHandler() {
-            @Override
-            public Response onHttpResultResponse(String httpResult, Interceptor.Chain chain, Response response) {
-                //这里可以先客户端一步拿到每一次http请求的结果,可以解析成json,做一些操作,如检测到token过期后
-                //重新请求token,并重新执行请求
-                try {
-                    JSONObject object = new JSONObject(httpResult);
-                    String code = object.getString("code");
-    
-       		if(code.equals(TOKEN_EXPIRE))
-                //这里如果发现token过期,可以先请求最新的token,然后在拿新的token去重新请求之前的http请求
-                // create a new request and modify it accordingly using the new token
-                Request newRequest = chain.request().newBuilder().header("token", newToken)
-                        .build();
 
-                // retry the request
+	//如需添加个Boolean字段提供给Log工具类,来判断是否打印Log
+	@Module
+	public class GlobeConfigModule {
+		private Boolean isLog;
+		
+		private GlobeConfigModule(Buidler buidler) {
+			this.isLog = builder.isLog
+		}
+	
+		public static Buidler buidler() {
+        return new Buidler();
+       }
+       
+		public static final class Buidler {
+			private Boolean isLog;
+		
+			private Buidler() {}
+			
+			//1.给Builder中添加个方法接受isLog字段
+			public Buidler isLog(Boolean isLog) {
+	          this.isLog = isLog;
+	          return this;
+	       }
+			
+			public GlobeConfigModule build() {
+	           return new GlobeConfigModule(this);
+	       }
+		
+	    }
+	
+		//2.使用@Provides,将isLog返回出去,供Dagger注入到Log工具类
+	   	@Singleton
+	   	@Provides
+	   	Boolean provideIsLog() {
+	        return isLog;
+	    }
+		 
+	
+	}
 
-                originalResponse.body().close();
-                return chain.proceed(newRequest);
-                //如果需要返回新的结果,则直接把response参数返回出去
-                
-                 } catch (JSONException e) {
-                    e.printStackTrace();
-                    //如果不做其它请求则返回参数中的response
-					return response;
-                }
-
-            }
-            
-            @Override
-            public Request onHttpRequestBefore(Interceptor.Chain chain, Request request) {
-                //如果需要再请求服务器之前做一些操作,则重新返回一个做过操作的的requeat如增加header,不做操作则返回request
-
-                //return chain.request().newBuilder().header("token", tokenId)
-//                .build();
-                return request;
-            }
-            
-        };
-    }
 ```
 
 <a name="3.2"></a>
-###3.2 全局错误处理及发生错误时重新执行
-> 如果需要使用**Rxjava**的全局错误处理,需要在继承**BaseApplication**时,重写**getResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
+###3.2 全局捕捉Http请求和响应
+> 通过[**GlobeConfigModule**](#3.1).globeHttpHandler()方法传入**GlobeHttpHandler**
 
 ```
- @Override
-    protected ResponseErroListener getResponseErroListener() {
-        return new ResponseErroListener() {
-            @Override
-            public void handleResponseError(Context context, Exception e) {
-                Timber.tag(TAG).w("------------>" + e.getMessage());
-                UiUtils.SnackbarText("net error");
-            }
-        };
+@Override
+    protected GlobeConfigModule getGlobeConfigModule() {
+        return GlobeConfigModule
+                .buidler()
+                .baseurl(Api.APP_DOMAIN)
+                .globeHttpHandler(new GlobeHttpHandler() {// 这里可以提供一个全局处理http响应结果的处理类,
+                    // 这里可以比客户端提前一步拿到服务器返回的结果,可以做一些操作,比如token超时,重新获取
+                    @Override
+                    public Response onHttpResultResponse(String httpResult, Interceptor.Chain chain, Response response) {
+                        //这里可以先客户端一步拿到每一次http请求的结果,可以解析成json,做一些操作,如检测到token过期后
+                        //重新请求token,并重新执行请求
+                        try {
+                            if (!TextUtils.isEmpty(httpResult)) {
+                                JSONArray array = new JSONArray(httpResult);
+                                JSONObject object = (JSONObject) array.get(0);
+                                String login = object.getString("login");
+                                String avatar_url = object.getString("avatar_url");
+                                Timber.tag(TAG).w("result ------>" + login + "    ||   avatar_url------>" + avatar_url);
+                            }
+
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                            return response;
+                        }
+
+
+                        //这里如果发现token过期,可以先请求最新的token,然后在拿新的token放入request里去重新请求
+                        //注意在这个回调之前已经调用过proceed,所以这里必须自己去建立网络请求,如使用okhttp使用新的request去请求
+                        // create a new request and modify it accordingly using the new token
+//                    Request newRequest = chain.request().newBuilder().header("token", newToken)
+//                            .build();
+
+//                    // retry the request
+//
+//                    response.body().close();
+                        //如果使用okhttp将新的请求,请求成功后,将返回的response  return出去即可
+
+                        //如果不需要返回新的结果,则直接把response参数返回出去
+                        return response;
+                    }
+
+                    // 这里可以在请求服务器之前可以拿到request,做一些操作比如给request统一添加token或者header
+                    @Override
+                    public Request onHttpRequestBefore(Interceptor.Chain chain, Request request) {
+                        //如果需要再请求服务器之前做一些操作,则重新返回一个做过操作的的requeat如增加header,不做操作则返回request
+
+                        //return chain.request().newBuilder().header("token", tokenId)
+//                .build();
+                        return request;
+                    }
+                })
+                .build();
     }
+    
+```
+
+<a name="3.3"></a>
+###3.3 全局错误处理及发生错误时重新执行
+> 如果需要使用**Rxjava**的全局错误处理,需通过[**GlobeConfigModule**](#3.1).responseErroListener()方法传入**ResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
+
+```
+
+  @Override
+  protected GlobeConfigModule getGlobeConfigModule() {
+        return GlobeConfigModule
+                .buidler()
+                .baseurl(Api.APP_DOMAIN)   
+    			   .responseErroListener(new ResponseErroListener() {
+                    //     用来提供处理所有错误的监听
+                    //     rxjava必要要使用ErrorHandleSubscriber(默认实现Subscriber的onError方法),此监听才生效
+                    @Override
+                    public void handleResponseError(Context context, Exception e) {
+                        Timber.tag(TAG).w("------------>" + e.getMessage());
+                        UiUtils.SnackbarText("net error");
+                    }
+                }).build();
+    }
+    
+    
 ```
 * 在**Rxjava**中使用
 
@@ -643,17 +710,7 @@ public interface UserComponent {
             }
         });
 ```
-<a name="3.3"></a>
-###3.3 为Okhttp添加自定义的Intercepter
-> 继承**BaseApplication**时,重写**getInterceptors**即可为**Okhttp**提供多个**Intercepter**
 
-```
-protected Interceptor[] getInterceptors(){
-		Intercepter[] intercepters = new Intercepter[1];
-		intercepters[0] = new Interceptor();
-		return intercepters;
-}
-```
 
 <a name="3.4"></a>
 ###3.4 切换图片请求框架 
