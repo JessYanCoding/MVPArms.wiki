@@ -4,10 +4,11 @@
 
 ##特性
 * [自动生成MVP,Dagger2相关类](http://www.jianshu.com/p/56cf17ab896d)
+* [版本更新](#1.6)
 * 通用框架,适合所有类型的项目,支持大型项目的开发,Demo的包结构直接可以拿来用
 * 全部使用`Dagger2`管理(将所有模块使用`Dagger`连接起来,绝不是简单的使用)
 * 大量使用`Rxjava`
-* 修改包名后就可以直接使用,快速接入(老项目接入请按下面的步骤)
+* 修改包名(common包不要修改)后就可以直接使用,快速接入(老项目接入请按下面的步骤)
 * 全部`UI`自适应
 * 图片加载类**ImageLoader**使用策略模式和建造者模式,轻松切换图片加载框架和功能扩展
 * Model层提供Retrofit API和RxCache,是否使用缓存自行选择
@@ -177,6 +178,7 @@ dependencies {
             android:name="design_height"
             android:value="1920"/>
 ```
+
 <a name="1.4.3"></a>
 ####1.4.3 引用Glide自定义属性
 > 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可轻松替换图片加载框架,本框架默认提供`Glide`的自定义缓存配置信息,使用它之前先引用它的自定义配置信息
@@ -191,6 +193,24 @@ dependencies {
 <a name="1.5"></a>
 ###1.5 混淆
 由于本框架依赖大量三方库,所以已经在`arms Module`下的**proguard-rules.pro**中提供了所有规则,如果想使用它,请复制它替换`app Module`中的proguard-rules.pro,混淆时可以根据自己的需求修改或添加规则,混淆前务必注意将**Java Bean**,**自定义组件**添加进规则
+
+<a name="1.6"></a>
+###1.6 版本更新
+`! 一定不能修改common包的包名`
+> 如果你获得本框架的方式是通过**clone**或者下载:  
+ 
+1. 直接可以通过命令行`git pull origin master`拉取最新的版本并自动合并
+2. 如果你修改了包名还得执行命令`git rm --cache -r app/src/main/java/me/jessyan/mvparms`,下次拉取时就不会拉取**Demo**的内容
+
+> 如果你获得本框架的方式是通过**fork**到自己仓库后,**clone**或下载:  
+
+1. `git remote add arms https://github.com/JessYanCoding/MVPArms.git
+` 添加远程仓库,**arms**是远程仓库的代号,可自定义,以后都通过这个代号对远程仓库作操作
+2. `git fetch arms`拉取远程仓库最新的版本
+3. `git merge arms/master --allow-unrelated-histories`合并远程仓库到当前分支
+4. 后面如果本框架有更新就只用重复2,3步,`--allow-unrelated-histories`只用在第一次合并时添加
+5. 如果你修改了包名还得执行命令`git rm --cache -r app/src/main/java/me/jessyan/mvparms`,下次拉取时就不会拉取**Demo**的内容
+
 
 <a name="2"></a>
 ##2 快速开始
