@@ -196,7 +196,7 @@ dependencies {
 
 <a name="1.6"></a>
 ###1.6 版本更新
-`! 一定不能修改common包的包名`
+`! 一定不能修改common包的包名,旧版本需要找到和common包下同名的类并删除,然后重新引用common包里的类`
 > 如果你获得本框架的方式是通过**clone**或者下载:  
  
 1. 直接可以通过命令行`git pull origin master`拉取最新的版本并自动合并
