@@ -868,7 +868,7 @@ mApplication
 
 <a name="3.9"></a>
 ### 3.9 权限管理(适配Android6.0权限管理)
-> 本框架使用RxPermissions用于权限管理(适配android6.0),并提供PermissionUtil工具类一行代码实现权限请求.[适配Android6.0权限管理详解](http://www.jianshu.com/p/a51593817825)
+> 本框架使用[RxPermissions](https://github.com/tbruyelle/RxPermissions)用于权限管理(适配android6.0),并提供PermissionUtil工具类一行代码实现权限请求.[适配Android6.0权限管理详解](http://www.jianshu.com/p/a51593817825)
 
 ```
 PermissionUtil.launchCamera(new RequestPermission() {
