@@ -37,4 +37,4 @@
    - 3.9 [权限管理(适配Android6.0权限管理)](#3.9)
    - 3.10 [Gradle配置启动DeBug模式](#3.10)
    - 3.11 [AppManager(管理所有的Activity)](#3.11)
-- 4 [更新日志](../UpdateLog.md)
+- 4 [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)

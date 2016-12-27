@@ -1,4 +1,3 @@
-#Update Log
 * 「Version: 1.2.1」Sunday, 25 December 2016:
   * 优化**UserModule**的注入方式,所有页面的注入方式以*UserActivity*的**Mvp**为准
   * 优化**AppComponent**中所有单例类的注入方式
