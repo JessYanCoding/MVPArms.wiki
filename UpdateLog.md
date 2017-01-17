@@ -1,18 +1,18 @@
-* 「Version: 1.2.1」Sunday, 25 December 2016:
-  * 优化**UserModule**的注入方式,所有页面的注入方式以*UserActivity*的**Mvp**为准
-  * 优化**AppComponent**中所有单例类的注入方式
-  * 新增[**GlobeConfigModule**](https://github.com/JessYanCoding/MVPArms/wiki#3.1),使用*Builder*模式管理应用的所有配置信息并通过`Dagger`的方式注入给需要的地方
-
-* 「Version: 1.2.1」Monday, 26 December 2016:
-  * 简化[版本更新](https://github.com/JessYanCoding/MVPArms/wiki#1.6)方式
-
-* 「Version: 1.2.1」Tuesday, 27 December 2016:
-  * 将`RxPermission`更新到0.9.1,之前的版本构建RxPermission只用传入context,它内部实现请求权限的方式是通过打开一个透明的**Activity**,通过这个**Activity**请求权限,请求成功后会finish,现在优化后是通过内部持有的**Fragment**绑定到请求的**Activity**,实现请求权限,所以现在`RxPermission`,不再是单例,并且要要想拿到`RxPermission`对象,必须通过构造函数传入当前的**Activity**,这点要注意一下
-
-* 「Version: 1.2.1」Wednesday, 28 December 2016:
-  * 修复因为**GlideImageConfig**的getTransformation()方法返回为**Transformation**,导致`Glide`掉错**transform**重载方法,不能显示裁剪图片的Bug
-
 * 「Version: 1.2.2」Tuesday, 17 January 2017:
   * 优化缓存目录分类,每个库分配一个独立的本地缓存文件夹,比如`RxCache`和`Glide`的缓存文件夹是分开的
   * 修复Demo本地缓存不可用的问题
   * Demo启动后加载第一个页面时,将默认不使用本地缓存修改为默认使用
+
+* 「Version: 1.2.1」Wednesday, 28 December 2016:
+  * 修复因为**GlideImageConfig**的getTransformation()方法返回为**Transformation**,导致`Glide`掉错**transform**重载方法,不能显示裁剪图片的Bug
+
+* 「Version: 1.2.1」Tuesday, 27 December 2016:
+  * 将`RxPermission`更新到0.9.1,之前的版本构建RxPermission只用传入context,它内部实现请求权限的方式是通过打开一个透明的**Activity**,通过这个**Activity**请求权限,请求成功后会finish,现在优化后是通过内部持有的**Fragment**绑定到请求的**Activity**,实现请求权限,所以现在`RxPermission`,不再是单例,并且要要想拿到`RxPermission`对象,必须通过构造函数传入当前的**Activity**,这点要注意一下
+
+* 「Version: 1.2.1」Monday, 26 December 2016:
+  * 简化[版本更新](https://github.com/JessYanCoding/MVPArms/wiki#1.6)方式
+
+* 「Version: 1.2.1」Sunday, 25 December 2016:
+  * 优化**UserModule**的注入方式,所有页面的注入方式以*UserActivity*的**Mvp**为准
+  * 优化**AppComponent**中所有单例类的注入方式
+  * 新增[**GlobeConfigModule**](https://github.com/JessYanCoding/MVPArms/wiki#3.1),使用*Builder*模式管理应用的所有配置信息并通过`Dagger`的方式注入给需要的地方
