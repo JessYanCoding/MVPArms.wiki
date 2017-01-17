@@ -13,6 +13,6 @@
   * 修复因为**GlideImageConfig**的getTransformation()方法返回为**Transformation**,导致`Glide`掉错**transform**重载方法,不能显示裁剪图片的Bug
 
 * 「Version: 1.2.2」Tuesday, 17 January 2017:
-  * 优化缓存目录分类,每个库分配一个独立的本地缓存文件夹,比如`RxCache`和`Glide`的缓存文件夹时分开的
+  * 优化缓存目录分类,每个库分配一个独立的本地缓存文件夹,比如`RxCache`和`Glide`的缓存文件夹是分开的
   * 修复Demo本地缓存不可用的问题
-  * 修改Demo启动后加载第一个页面时,默认使用本地缓存
+  * Demo启动后加载第一个页面时,将默认不使用本地缓存修改为默认使用
