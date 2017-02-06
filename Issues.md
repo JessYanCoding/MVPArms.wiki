@@ -5,3 +5,5 @@
 3. 如果你将WEApplication重命名,在启动app时报如下错误: Unable to instantiate application com.android.tools.fd.runtime.BootstrapApplication,请将instant run 关闭即可.
 
 4. 如果你想使用`Rxjava2`你大可以自己引用,这个框架使用到的的绝大多数三方库都提供有`Rxjava2`的分支,因为我作为一个通用框架,不能保证所有人都会使用`Rxjava2`并且我也只是在`Demo`中一小部分使用了`Rxjava`,所以我暂时不会提供支持`Rxjava2`,因为你是否使用`Rxjava`,以及使用哪个版本,都与我的框架主体没任何关系,起不到任何影响
+
+5. 对于逻辑简单的页面可以不使用Presenter,直接在Activity或Fragment中处理逻辑,不给Activity或Fragment指定Presenter的范型即不使用Presenter
