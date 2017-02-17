@@ -1,3 +1,6 @@
+* 「Version: 1.2.3」Friday, 17 February 2017:
+  * **ImageLoader**增加取消和释放资源功能
+
 * 「Version: 1.2.2」Tuesday, 17 January 2017:
   * 优化缓存目录分类,每个库分配一个独立的本地缓存文件夹,比如`RxCache`和`Glide`的缓存文件夹是分开的
   * 修复Demo本地缓存不可用的问题
