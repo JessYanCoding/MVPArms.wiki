@@ -7,10 +7,10 @@
   * Demo启动后加载第一个页面时,将默认不使用本地缓存修改为默认使用
 
 * 「Version: 1.2.1」Wednesday, 28 December 2016:
-  * 修复因为**GlideImageConfig**的getTransformation()方法返回为**Transformation**,导致`Glide`掉错**transform**重载方法,不能显示裁剪图片的Bug
+  * 修复因为**GlideImageConfig**的getTransformation()方法返回为**Transformation**,导致`Glide`调错**transform**重载方法,不能显示裁剪图片的Bug
 
 * 「Version: 1.2.1」Tuesday, 27 December 2016:
-  * 将`RxPermission`更新到0.9.1,之前的版本构建RxPermission只用传入context,它内部实现请求权限的方式是通过打开一个透明的**Activity**,通过这个**Activity**请求权限,请求成功后会finish,现在优化后是通过内部持有的**Fragment**绑定到请求的**Activity**,实现请求权限,所以现在`RxPermission`,不再是单例,并且要要想拿到`RxPermission`对象,必须通过构造函数传入当前的**Activity**,这点要注意一下
+  * 将`RxPermission`更新到0.9.1,之前的版本构建RxPermission只用传入context,它内部实现请求权限的方式是通过打开一个透明的**Activity**,通过这个**Activity**请求权限,请求成功后会finish,现在优化后是通过内部持有的**Fragment**绑定到请求的**Activity**,实现请求权限,所以现在`RxPermission`,不再是单例,并且要想拿到`RxPermission`对象,必须通过构造函数传入当前的**Activity**,这点要注意一下
 
 * 「Version: 1.2.1」Monday, 26 December 2016:
   * 简化[版本更新](https://github.com/JessYanCoding/MVPArms/wiki#1.6)方式
