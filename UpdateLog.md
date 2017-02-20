@@ -1,3 +1,6 @@
+* 「Version: 1.2.3」Monday, 20 February 2017:
+  * 修复**UserItemHolder**中,**Glide**引起的内存泄露问题
+
 * 「Version: 1.2.3」Friday, 17 February 2017:
   * **ImageLoader**增加取消执行中的任务和清理缓存功能
 
