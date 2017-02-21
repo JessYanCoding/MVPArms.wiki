@@ -1,3 +1,6 @@
+* 「Version: 1.2.4」Tuesday, 21 February 2017:
+  * 将管理Activity的代码从**BaseActivity**中抽到**ActivityLifecycle**中统一管理
+
 * 「Version: 1.2.3」Monday, 20 February 2017:
   * 修复**UserItemHolder**中,**Glide**引起的内存泄露问题
 
