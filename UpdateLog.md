@@ -1,3 +1,6 @@
+* 「Version: 1.2.4」Wednesday, 15 March 2017:
+  * 修复**GlobeHttpHandler.EMPTY**返回为**null**的**Bug**
+
 * 「Version: 1.2.4」Tuesday, 21 February 2017:
   * 将管理Activity的代码从**BaseActivity**中抽到**ActivityLifecycle**中统一管理
 
