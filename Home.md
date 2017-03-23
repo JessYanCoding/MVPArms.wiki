@@ -1,8 +1,8 @@
-#MVPArms
-##概述
+# MVPArms
+## 概述
 **MVPArms**是一个整合了大量主流开源项目的Android Mvp快速搭建框架,其中包含`Dagger2``Retrofit`,`Rxjava`以及`Rxbinding`,`RxCache`等`Rx`系三方库,并且提供`UI`自适应方案,本框架将它们结合起来,并全部使用`Dagger2`管理并提供给开发者使用,使用本框架开发你的项目就意味着你已经拥有一个**MVP**+**Dagger2**+**Retrofit**+**Rxjava**项目,发布到`github`上可以非常轻松的拿**star**(在简历中展露头脚),我提供一切迭代和维护成本你只需要在Readme里面注明框架出处,还不赶快行动?
 
-##特性
+## 特性
 * [自动生成MVP,Dagger2相关类](http://www.jianshu.com/p/56cf17ab896d)
 * [版本更新](#1.6)
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
@@ -18,17 +18,17 @@
 * 全局`http` **Request**(**请求参数**,**headers**) **Response**(**服务器返回的结果**,**headers**,**耗时**)信息监听,可解析json后根据状态码做相应的全局操作
 * 全局`Rxjava`错误处理,错误后自动重试,捕捉整个应用的所有错误
 
-##框架结构
+## 框架结构
 <img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/Architecture.png" >
 
-##包结构
+## 包结构
 <img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/package.png" width="50%" height="50%">
 
-##开发须知
+## 开发须知
 * 开发者需要具有一定的`Android`开发能力
 * 开发者必须有使用`Dagger2`,`Rxjava`,`Retrofit`的经验,没使用过也必须了解,不然很难使用
 
-##Libraries简介
+## Libraries简介
 1. [`Mvp`Google官方出品的`Mvp`架构项目，含有多个不同的架构分支(此为Dagger分支).](https://github.com/googlesamples/android-architecture/tree/todo-mvp-dagger/)
 2. [`Dagger2`Google根据Square的Dagger1出品的依赖注入框架，通过apt动态生成代码，性能优于用反射技术依赖注入的框架.](https://github.com/google/dagger)
 3. [`Rxjava`提供优雅的响应式Api解决异步请求.](https://github.com/ReactiveX/RxJava)
@@ -49,17 +49,17 @@
 18. [`RxErroHandler``Rxjava`错误处理库,可在出现错误后重试](https://github.com/JessYanCoding/RxErrorHandler)
 
 <a name="1"></a>
-##1 开发准备
+## 1 开发准备
 > 此框架适合自己做定制修改,所有暂时不上传至`Jcenter`或`Maven`,请自行下载或**clone**
 
 <a name="1.1"></a>
-###1.1 导入框架
+### 1.1 导入框架
 ```
 compile project(':arms')
 ```
 
 <a name="1.2"></a>
-###1.2 引用config.build
+### 1.2 引用config.build
 > 本框架提供一个引用大量第三方库的**config.gradle**文件,用于第三方库版本管理,将**config.gradle**复制进根目录,并在项目的顶级**build.gradle**中引用它
 
 
@@ -91,7 +91,7 @@ task clean(type: Delete) {
 
 ```
 <a name="1.2.1"></a>
-####1.2.1 使用config.build
+#### 1.2.1 使用config.build
 > 因为在顶级**build.gradle**中引用了它,所以在整个项目的所有**build.gradle**中都可以使用**rootProject.xxx**来使用它里面的内容
 
 ```
@@ -132,7 +132,7 @@ android {
 ```
 
 <a name="1.3"></a>
-###1.3 依赖Dagger2
+### 1.3 依赖Dagger2
 > 本框架全部使用Dagger2管理,所以必须依赖Dagger2,找到app的**build.gradle**,加入如下代码
 
 ```
@@ -157,10 +157,10 @@ dependencies {
 
 ```
 <a name="1.4"></a>
-###1.4 配置AndroidManifest
+### 1.4 配置AndroidManifest
 
 <a name="1.4.1"></a>
-####1.4.1 添加权限
+#### 1.4.1 添加权限
 ```
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
@@ -169,7 +169,7 @@ dependencies {
 ```
 
 <a name="1.4.2"></a>
-####1.4.2 配置Autolayout Meta
+#### 1.4.2 配置Autolayout Meta
 > 使用Autolayout 自适应框架必须配置**Meta**属性及设计图的宽高,详情参考[Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout)
 
 ```
@@ -183,7 +183,7 @@ dependencies {
 ```
 
 <a name="1.4.3"></a>
-####1.4.3 引用Glide自定义属性
+#### 1.4.3 引用Glide自定义属性
 > 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可轻松替换图片加载框架,本框架默认提供`Glide`的自定义缓存配置信息,使用它之前先引用它的自定义配置信息
 
 ```
@@ -194,11 +194,11 @@ dependencies {
 ```
 
 <a name="1.5"></a>
-###1.5 混淆
+### 1.5 混淆
 由于本框架依赖大量三方库,所以已经在`arms Module`下的**proguard-rules.pro**中提供了所有规则,如果想使用它,请复制它替换`app Module`中的proguard-rules.pro,混淆时可以根据自己的需求修改或添加规则,混淆前务必注意将**Java Bean**,**自定义组件**添加进规则
 
 <a name="1.6"></a>
-###1.6 版本更新
+### 1.6 版本更新
 `! 一定不能修改common包的包名,旧版本需要找到和common包下同名的类并删除,然后重新引用common包里的类`
 > 如果你获得本框架的方式是通过**clone**或者下载:  
  
@@ -216,10 +216,10 @@ dependencies {
 
 
 <a name="2"></a>
-##2 快速开始
+## 2 快速开始
 
 <a name="2.1"></a>
-###2.1 继承BaseApplication
+### 2.1 继承BaseApplication
 > 新建项目的**Application**继承自`BaseApplication`,并在**AndroidManifest**中声明
 
 
@@ -236,7 +236,7 @@ dependencies {
 
 
 <a name="2.1.1"></a>
-####2.1.1 AppComponent
+#### 2.1.1 AppComponent
 
 > **Application**生命周期是和**App**是一样的,所以是适合提供一些单例对象,本框架使用`Dagger2`管理,所以使用**AppComponent**来提供全局所有的单例对象   
 
@@ -295,7 +295,7 @@ public interface AppComponent {
 * **ServiceModule**(提供`Retrofit`Api)和**CacheModule**(提供缓存)都需自行创建,详情[ServiceModule(2.1.2)](#2.1.2) ，[CacheModule(2.1.3)](#2.1.3)
  
 <a name="2.1.2"></a>
-####2.1.2 ServiceModule
+#### 2.1.2 ServiceModule
 > **ServiceModule**提供**Retrofit**Api对应的**Service**,这些**Service**对象在**AppComponent**中注入**ServiceManager**(需继承**BaseServiceManager**)中统一管理
 
 * 自行定义**Retrofit Service**如下,熟练[**Retrofit**](https://github.com/square/retrofit)请忽略
@@ -345,7 +345,7 @@ public class ServiceManager implements BaseServiceManager {
 ```
 
 <a name="2.1.3"></a>
-####2.1.3 CacheModule
+#### 2.1.3 CacheModule
 > Cache层默认使用`RxCache`,**CacheModule**提供**Retrofit**Api对应的**Cache**对象,这些**Cache**对象在**AppComponent**中注入**CacheManager**(需继承**BaseCacheManager**)中统一管理
 
 * 自行定义**RxCache Provider**如下,熟练[**RxCache**](https://github.com/VictorAlbertos/RxCache)请忽略
@@ -397,7 +397,7 @@ public class CacheManager implements BaseCacheManager{
 ```
 
 <a name="2.2"></a>
-###2.2 继承BaseActivity
+### 2.2 继承BaseActivity
 > 让项目的基类**Activity**继承**BaseActivity**,**BaseActivity**默认注入**Presenter**,所以如果要使用**Presenter**必须指定对应的范型,并且提供注入[**Presenter**](#2.4.4)所需要的[**Component**](#2.4.6)
 
 ```
@@ -415,7 +415,7 @@ public abstract class WEActivity<P extends BasePresenter> extends BaseActivity<P
 ```
 
 <a name="2.3"></a>
-###2.3 继承BaseFragment
+### 2.3 继承BaseFragment
 > 让项目的基类**Fragment**继承**BaseFragment**,**BaseFragment**默认注入**Presenter**,所以如果要使用**Presenter**必须指定对应的范型,并且提供注入[**Presenter**](#2.4.4)所需要的[**Component**](#2.4.6)
 
 
@@ -435,11 +435,11 @@ public abstract class WEFragment<P extends BasePresenter> extends BaseFragment<P
 ```
 
 <a name="2.4"></a>
-###2.4 MVP实战
+### 2.4 MVP实战
 > 定义业务逻辑**MVP**,继承**MVP**各自的基类即可,这里可以稍微粗力度的定义**MVP**类,即无需每个**Fragment**和**Activity**(每个页面)都定义不同的**MVP**类,可以按照相同的业务逻辑使用一组**MVP**类
 
 <a name="2.4.1"></a>
-####2.4.1 Contract
+#### 2.4.1 Contract
 > 这里根据`Google`官方的**MVP**项目,可以在**Contract**中定义**MVP**的接口,便于管理,此框架无需定义**Presenter**接口,所以**Contract**只定义**Model**和**View**的接口
 
 ```
@@ -458,7 +458,7 @@ public interface UserContract {
 
 ```
 <a name="2.4.2"></a>
-####2.4.2 View
+#### 2.4.2 View
 > 一般让**Activity**或**Fragment**实现**Contract**中定义的**View**接口,供**Presenter**调用对应方法操作**UI**,**BaseActivity**默认注入**Presenter**,如想使用**Presenter**,必须指定**Presenter的范型**,和实现**setupActivityComponent**来提供**Presenter**需要的[**Component**](#2.4.6)和[**Module**](#2.4.5)
 
 ```
@@ -487,7 +487,7 @@ public class UserActivity extends WEActivity<UserPresenter> implements UserContr
 ```
 
 <a name="2.4.3"></a>
-####2.4.3 Model
+#### 2.4.3 Model
 > **Model**实现**Contract**的**Model**接口,并且继承**BaseModel**,指定范型为,上面定义的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),然后通过两个**Manager**拿到需要的**Service**和**Cache**为**Presenter**提供需要的数据(是否使用缓存请自行选择)
 
 ```
@@ -513,7 +513,7 @@ public class UserModel extends BaseModel<ServiceManager,CacheManager> implements
 ```
 
 <a name="2.4.4"></a>
-####2.4.4 Presenter
+#### 2.4.4 Presenter
 > **Presenter**在**MVP**中的大部分的作用为通过从**Model**层接口获取数据,在调用**View**层接口显示数据,首先实现**BasePresenter**,指定**Model**和**View**的范型,注意一定要指定**Contract**中定义的接口,**Presenter**需要的**Model**和**View**,都使用**Dagger2**注入,这样即解藕又方便测试,[怎么注入?](#2.4.2)
 
 ```
@@ -531,7 +531,7 @@ public class UserPresenter extends BasePresenter<UserContract.Model, UserContrac
 ```
 
 <a name="2.4.5"></a>
-####2.4.5 MVP Module
+#### 2.4.5 MVP Module
 > 这里的**Module**提供当前业务逻辑对应的**View**和**Model**接口([**Contract**](#2.4.1)中定义的接口)的实现类,**Model**需要[**AppComponent**](#2.1.1)中提供的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3)来实现网络请求和缓存,所以需要通过[**Component**](#2.4.6)依赖**AppComponent**拿到这两个**Manager**
 
 ```
@@ -563,7 +563,7 @@ public class UserModule {
 
 
 <a name="2.4.6"></a>
-####2.4.6 MVP Component
+#### 2.4.6 MVP Component
 > 这里需要注意的是此**Component**必须依赖[**AppComponent**](#2.1.1),这样才能提供**Model**需要的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),提供inject()方法就能将[**Module**](2.4.5)及[**AppComponent**](#2.1.1)中提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
 
 ```
@@ -576,19 +576,19 @@ public interface UserComponent {
 ```
 
 <a name="2.4.7"></a>
-####2.4.7 Dagger Scope
+#### 2.4.7 Dagger Scope
 >在上面的代码中**ActivityScope**大量出现在**Module**和**Component**中,**Dagger2**使用**Scope**限制每个**Module**中提供的对象的生命,**Dagger2**默认只提供一个`@Singleton`**Scope**即单例,本框架提供**@ActvityScope**和**@FragmentScope**,如有其他需求请自行实现,**Module**和**Component**定义相同的**Scope**后**Module**中提供的对象的生命周期会和**Component**中一样(即在**Component**生命周期内,如需使用到**Moudle**中提供的对象,只会调用一次@Provide注解的方法得到此对象)
 
 
 <a name="2.4.8"></a>
-####2.4.8 MVP总结
+#### 2.4.8 MVP总结
 * 以后每个业务逻辑都重复构造这些类,只是换个名字而已,值得注意的是MVP刚开始用时确实会觉得平白无故多了很多类,非常繁琐麻烦,但是等页面代码逻辑越来多时,你会发现其中的好处,逻辑清晰,解耦,便于团队协作,测试容易,错误好定位,所以现在本框架提供[**Template**自动生成代码](http://www.jianshu.com/p/56cf17ab896d)解决这个痛点,让开发者更加愉快的使用本框架
 
 <a name="3"></a>
-##3 功能使用
+## 3 功能使用
 
 <a name="3.1"></a>
-###3.1 App全局配置信息(使用Dagger注入)
+### 3.1 App全局配置信息(使用Dagger注入)
 > **GlobeConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**InterCeptor**等,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
 
 ```
@@ -636,7 +636,7 @@ public interface UserComponent {
 ```
 
 <a name="3.2"></a>
-###3.2 全局捕捉Http请求和响应
+### 3.2 全局捕捉Http请求和响应
 > 通过[**GlobeConfigModule**](#3.1).globeHttpHandler()方法传入**GlobeHttpHandler**
 
 ```
@@ -697,7 +697,7 @@ public interface UserComponent {
 ```
 
 <a name="3.3"></a>
-###3.3 全局错误处理及发生错误时重新执行
+### 3.3 全局错误处理及发生错误时重新执行
 > 如果需要使用**Rxjava**的全局错误处理,需通过[**GlobeConfigModule**](#3.1).responseErroListener()方法传入**ResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
 
 ```
@@ -736,7 +736,7 @@ public interface UserComponent {
 
 
 <a name="3.4"></a>
-###3.4 切换图片请求框架 
+### 3.4 切换图片请求框架 
 > 本框架默认使用`Glide`实现图片加载功能,使用**ImagerLoader**提供统一的接口,**ImagerLoader**使用策略模式和建造者模式,可以动态切换图片框架(比如说切换成`Picasso`),并且加载图片时传入的参数也可以随意扩展(loadImage方法在需要扩展参数时,也不需要改动,全部通过Builder扩展,比如你想让内部的图片加载框架,清除缓存你只需要定义个boolean字段,内部根据这个字段if|else,其他操作同理)
 
 * 使用**ImageLoader**必须传入一个实现了**BaseImageLoaderStrategy**接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy**,实现时必须指定一个继承自**ImageConfig**的实现类,使用建造者模式,可以储存一些信息,比如**URL**,
@@ -849,16 +849,16 @@ mApplication
 ```
 
 <a name="3.5"></a>
-###3.5 AndroidEventBus Tag
+### 3.5 AndroidEventBus Tag
 >本框架使用`AndroidEventBus`实现事件总线,此框架使用注解标记目标方法,统一将Tag的常量写到**EventBusTag**接口中,便于管理,如果要在当前对象中使用`AndroidEventBus`请在需要使用的**Activity**,**Fragment**,**Presenter**中重写`useEventBus()`,返回**true**代表使用,默认返回**true**
 
 <a name="3.6"></a>
-###3.6 AutoLayout组件
+### 3.6 AutoLayout组件
 >本框架使用**AutoLayout**框架,实现控件自适应,此框架要让组件自适应,必须让它的父控件,重新测量,和重写**LayoutParams**,而官方只默认提供了三个**ViewGroup**,**AutoRelativeLayout**,**AutoLinearLayout**,**AutoFrameLayout**实现了这些操作,为了方便开发者使用,本框架提供了一些常用的**AutoLayout**组件,在框架的**widget**包下的**autolayout**包中,在`xml`中引用即可使子控件自适应,并且还提供一个
 [Template(在最后面)](https://github.com/JessYanCoding/MVPArms/blob/master/MVP_generator_solution)用于生成自适应所需要的的Auto系列View,如需要使ScrollView的子控件自适应,使用此Template输入ScrollView,即可生成AutoScrollView,在`xml`中引用即可
 
 <a name="3.7"></a>
-###3.7 自定义PopupWindow
+### 3.7 自定义PopupWindow
 > 框架提供一个建造者模式的自定义**PopupWindow**组件**CustomPopupWindow**,自己实现布局后就可以直接使用这个实现**PopupWindow**,使用建造者模式,随意扩展自定义参数
 
 <a name="3.8"></a>
