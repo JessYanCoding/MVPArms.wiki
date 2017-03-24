@@ -50,12 +50,12 @@
 
 <a name="1"></a>
 ## 1 开发准备
-> 此框架适合自己做定制修改,所有暂时不上传至`Jcenter`或`Maven`,请自行下载或**clone**
+> 此框架适合自己做定制修改,如需自定义框架请自行下载或**clone**,否则可直接使用**Gradle**
 
 <a name="1.1"></a>
 ### 1.1 导入框架
 ```
-compile project(':arms')
+compile project(':arms') | compile 'me.jessyan:arms:1.2.4'
 ```
 
 <a name="1.2"></a>
