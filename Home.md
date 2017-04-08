@@ -73,7 +73,6 @@ buildscript {
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:2.1.2'
- the individual module build.gradle files
     }
 }
 
