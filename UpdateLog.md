@@ -1,4 +1,4 @@
-* 「Version: 1.2.5」Thursday, 7 April 2017:
+* 「Version: 1.2.5」Friday, 7 April 2017:
   * 使用**AnnotationProcessor**代替**APT**
   * Demo使用**lambda**
   * 更新**Support**库和一些三方库
