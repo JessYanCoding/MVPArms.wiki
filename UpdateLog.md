@@ -1,3 +1,10 @@
+* 「Version: 1.2.5」Thursday, 7 April 2017:
+  * 使用**AnnotationProcessor**代替**APT**
+  * Demo使用**lambda**
+  * 更新**Support**库和一些三方库
+  * 调整**Config.gradle**的结构
+  * 修复Demo加载更多时,刷新整个页面的Bug
+
 * 「Version: 1.2.4」Wednesday, 15 March 2017:
   * 修复**GlobeHttpHandler.EMPTY**返回为**null**的**Bug**
 
