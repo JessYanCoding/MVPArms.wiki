@@ -590,8 +590,36 @@ public interface UserComponent {
 ### 3.1 App全局配置信息(使用Dagger注入)
 > **GlobeConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
 
+* 继承**ConfigModule**
+
+```
+public class GlobalConfiguration implements ConfigModule {
+    @Override
+    public void applyOptions(Context context, GlobeConfigModule.Builder builder) {
+     //使用builder可以配置一些配置信息
+    }
+
+    @Override
+    public void registerComponents(Context context, IRepositoryManager repositoryManager) {
+     //使用repositoryManager可以注入一些服务
+    }
 ```
 
+* 在**AndroidManifest**声明该类
+
+```
+<application>
+     <!--arms配置-->
+     <meta-data
+         android:name="me.jessyan.mvparms.demo.app.GlobalConfiguration"
+         android:value="ConfigModule"/>
+</application>
+
+```
+
+* 需要自定义一些配置信息,在GlobeConfigModule中加入即可
+
+```
 	//如需添加个Boolean字段提供给Log工具类,来判断是否打印Log
 	@Module
 	public class GlobeConfigModule {
@@ -630,6 +658,7 @@ public interface UserComponent {
 	}
 
 ```
+
 
 <a name="3.2"></a>
 ### 3.2 全局捕捉Http请求和响应
