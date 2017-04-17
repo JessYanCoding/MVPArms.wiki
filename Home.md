@@ -158,6 +158,10 @@ dependencies {
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
     
 ```
 
@@ -176,8 +180,8 @@ dependencies {
 ```
 
 <a name="1.4.3"></a>
-#### 1.4.3 引用Glide自定义属性
-> 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可轻松替换图片加载框架,本框架默认提供`Glide`的自定义缓存配置信息,使用它之前先引用它的自定义配置信息
+#### 1.4.3 配置Glide自定义属性
+> 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可以轻松替换图片加载框架,本框架默认提供`Glide`的自定义配置信息实现类,请在`AndroidManifest`中声明它
 
 ```
  <!--glide配置-->
@@ -186,12 +190,26 @@ dependencies {
             android:value="GlideModule"/>
 ```
 
+<a name="1.4.4"></a>
+#### 1.4.4 配置框架自定义属性
+> 本框架使用和`Glide`相同的方式来配置自定义属性,需要在`AndroidManifest`中声明它,[**详情**](#3.1)
+
+```
+<!--arms配置-->
+        <meta-data
+            android:name="me.jessyan.mvparms.demo.app.GlobalConfiguration"
+            android:value="ConfigModule"/>
+
+```
+
 <a name="1.5"></a>
 ### 1.5 混淆
 由于本框架依赖大量三方库,所以已经在`arms Module`下的**proguard-rules.pro**中提供了所有规则,如果想使用它,请复制它替换`app Module`中的proguard-rules.pro,混淆时可以根据自己的需求修改或添加规则,混淆前务必注意将**Java Bean**,**自定义组件**添加进规则
 
 <a name="1.6"></a>
 ### 1.6 版本更新
+* 如通过**Gradle**依赖本框架请忽略  
+
 > 如果你获得本框架的方式是通过**clone**或者下载:  
  
 1. 直接可以通过命令行`git pull origin master`拉取最新的版本并自动合并
