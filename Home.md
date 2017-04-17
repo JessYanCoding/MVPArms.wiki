@@ -720,28 +720,22 @@ public class GlobalConfiguration implements ConfigModule {
 
 <a name="3.3"></a>
 ### 3.3 全局错误处理及发生错误时重新执行
-> 如果需要使用**Rxjava**的全局错误处理,需通过[**GlobeConfigModule**](#3.1).responseErroListener()方法传入**ResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
+> 如果需要使用**Rxjava**的全局错误处理,需在[**全局配置类**](#3.1)中通过GlobeConfigModule.Builder.responseErroListener()方法传入**ResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
 
 ```
-
-  @Override
-  protected GlobeConfigModule getGlobeConfigModule() {
-        return GlobeConfigModule
-                .buidler()
-                .baseurl(Api.APP_DOMAIN)   
-    			   .responseErroListener(new ResponseErroListener() {
-                    //     用来提供处理所有错误的监听
-                    //     rxjava必要要使用ErrorHandleSubscriber(默认实现Subscriber的onError方法),此监听才生效
-                    @Override
-                    public void handleResponseError(Context context, Exception e) {
-                        Timber.tag(TAG).w("------------>" + e.getMessage());
-                        UiUtils.SnackbarText("net error");
-                    }
-                }).build();
+public class GlobalConfiguration implements ConfigModule {
+    @Override
+    public void applyOptions(Context context, GlobeConfigModule.Builder builder) {
+        builder.responseErroListener((context1, e) -> {
+                    /* 用来提供处理所有错误的监听
+                       rxjava必要要使用ErrorHandleSubscriber(默认实现Subscriber的onError方法),此监听才生效 */
+                    Timber.w("------------>" + e.getMessage());
+                    UiUtils.SnackbarText("net error");
+                });
     }
-    
-    
+}
 ```
+
 * 在**Rxjava**中使用
 
 ```			
