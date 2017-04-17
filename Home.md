@@ -617,7 +617,7 @@ public class GlobalConfiguration implements ConfigModule {
 
 ```
 
-* 需要自定义一些配置信息,在GlobeConfigModule中加入即可
+* 如需自定义一些配置信息,在GlobeConfigModule中加入即可
 
 ```
 	//如需添加个Boolean字段提供给Log工具类,来判断是否打印Log
