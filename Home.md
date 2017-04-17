@@ -739,15 +739,15 @@ public class GlobalConfiguration implements ConfigModule {
 * 在**Rxjava**中使用
 
 ```			
-	Observable
-	.just(1)
-	.retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
-        .subscribe(new ErrorHandleSubscriber<Integer>(mErrorHandler) {
-            @Override
-            public void onNext(Integer Integer) {
+Observable
+.just(1)
+.retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
+.subscribe(new ErrorHandleSubscriber<Integer>(mErrorHandler) {
+     @Override
+     public void onNext(Integer Integer) {
  
-            }
-        });
+     }
+});
 ```
 
 
@@ -824,7 +824,7 @@ public class PicassoImageConfig extends ImageConfig{
 }
 ```
 
-* 在**ImageLoader**构造时可以传入**PicassoImageLoaderStrategy**(),也可以通过**AppComponent**拿到**ImageLoader**对象后,**setLoadImgStrategy(new PicassoImageLoaderStrategy)**替换之前的实现(默认使用`Glide`)
+* 在**ImageLoader**构造时可以传入**PicassoImageLoaderStrategy**(),也可以通过**AppComponent**拿到**ImageLoader**对象后, **setLoadImgStrategy(new PicassoImageLoaderStrategy)** 替换之前的实现(默认使用`Glide`)
 
 ```
 方法一 在ImageModule中返回PicassoImageLoaderStrategy
