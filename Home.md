@@ -595,41 +595,38 @@ public interface UserComponent {
 	//如需添加个Boolean字段提供给Log工具类,来判断是否打印Log
 	@Module
 	public class GlobeConfigModule {
+            private Boolean isLog;
+		
+	    private GlobeConfigModule(Buidler buidler) {
+                this.isLog = builder.isLog
+	    }
+	
+	    public static Buidler buidler() {
+                return new Buidler();
+            }
+       
+	    public static final class Buidler {
 		private Boolean isLog;
 		
-		private GlobeConfigModule(Buidler buidler) {
-			this.isLog = builder.isLog
-		}
-	
-		public static Buidler buidler() {
-        return new Buidler();
-       }
-       
-		public static final class Buidler {
-			private Boolean isLog;
-		
-			private Buidler() {}
+	        private Buidler() {}
 			
 			//1.给Builder中添加个方法接受isLog字段
-			public Buidler isLog(Boolean isLog) {
-	          this.isLog = isLog;
-	          return this;
-	       }
+		public Buidler isLog(Boolean isLog) {
+	            this.isLog = isLog;
+	            return this;
+	        }
 			
-			public GlobeConfigModule build() {
-	           return new GlobeConfigModule(this);
-	       }
-		
+		public GlobeConfigModule build() {
+	            return new GlobeConfigModule(this);
+	        }	
 	    }
 	
 		//2.使用@Provides,将isLog返回出去,供Dagger注入到Log工具类
-	   	@Singleton
-	   	@Provides
-	   	Boolean provideIsLog() {
+	    @Singleton
+	    @Provides
+	    Boolean provideIsLog() {
 	        return isLog;
 	    }
-		 
-	
 	}
 
 ```
