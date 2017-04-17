@@ -588,7 +588,7 @@ public interface UserComponent {
 
 <a name="3.1"></a>
 ### 3.1 App全局配置信息(使用Dagger注入)
-> **GlobeConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**InterCeptor**等,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
+> **GlobeConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
 
 ```
 
