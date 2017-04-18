@@ -281,13 +281,13 @@ public class GlobalConfiguration implements ConfigModule {
     public void applyOptions(Context context, GlobeConfigModule.Builder builder) {
      //使用builder可以为框架配置一些配置信息
      builder.baseurl(Api.APP_DOMAIN)
-     		  .cacheFile(New File("cache"));
+            .cacheFile(New File("cache"));
     }
 
     @Override
     public void registerComponents(Context context, IRepositoryManager repositoryManager) {
      //使用repositoryManager可以注入一些服务
-     repositoryManager.injectRetrofitService(CommonService.class, UserService.class);//Retrofit需要的Service
+        repositoryManager.injectRetrofitService(CommonService.class, UserService.class);//Retrofit需要的Service
         repositoryManager.injectCacheService(CommonCache.class);//RxCache需要的Service
     }
 ```
@@ -379,9 +379,8 @@ public class GlobalConfiguration implements ConfigModule {
     @Override
     public void registerComponents(Context context, IRepositoryManager repositoryManager) {
      //使用repositoryManager可以注入一些服务
-     repositoryManager.injectRetrofitService(CommonService.class);//Retrofit需要的Service
-        repositoryManager.injectCacheService(CommonCache.class);//RxCache需要的Service
-        
+        repositoryManager.injectRetrofitService(CommonService.class);//Retrofit需要的Service
+        repositoryManager.injectCacheService(CommonCache.class);//RxCache需要的Service    
     }
 ```
 
