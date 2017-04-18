@@ -131,7 +131,10 @@ android {
 ```
 
 <a name="1.3"></a>
-### 1.3 依赖Dagger2
+### 1.3 配置Build.gradle
+
+<a name="1.3.1"></a>
+#### 1.3.1 依赖Dagger2
 > 本框架全部使用Dagger2管理,所以必须依赖Dagger2,找到app的**build.gradle**,加入如下代码
 
 ```
@@ -149,6 +152,43 @@ dependencies {
 }
 
 ```
+
+<a name="1.3.2"></a>
+#### 1.3.2 使用Lambda
+> 本框架的 **Demo** ,默认使用 `Lambda` ,如你不想使用 `Lambda` ,请忽略以下的配置
+
+* 在项目根目录的 **Build.gradle** 中依赖 **Lambda插件**
+
+```
+buildscript {
+    repositories {
+        jcenter()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:2.3.1'
+        //lambda
+        classpath 'me.tatarka:gradle-retrolambda:3.6.0'
+    }
+}
+
+```
+
+* 在 **app** 的 **Build.gradle** 中引入 **Lambda** 插件
+
+```
+apply plugin: 'me.tatarka.retrolambda'
+
+android {
+
+    compileOptions {
+        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_1_8
+    }
+    
+}
+
+```
+
 <a name="1.4"></a>
 ### 1.4 配置AndroidManifest
 
@@ -229,43 +269,59 @@ dependencies {
 ## 2 快速开始
 
 <a name="2.1"></a>
-### 2.1 继承BaseApplication
-> 新建项目的**Application**继承自`BaseApplication`,并在**AndroidManifest**中声明
+### 2.1 ConfigModule
+> **ConfigModule** 用来配置一些,框架需要的自定义属性,可自行扩展
+
+* 新建一个类继承自`ConfigModule`,并在**AndroidManifest**中声明
 
 
-```  
-  	//BaseApplication为抽象类,必须实现getGlobeConfigModule,这里返回整个应用需要的配置信息(将app的全局配置信息封装进module,使用Dagger注入到需要配置信息的地方)
+```
+public class GlobalConfiguration implements ConfigModule {
     @Override
-    protected GlobeConfigModule getGlobeConfigModule() {
-    return GlobeConfigModule
-                .buidler()
-                .baseurl(Api.APP_DOMAIN)//必须提供baseurl
-                .build();
+    public void applyOptions(Context context, GlobeConfigModule.Builder builder) {
+     //使用builder可以为框架配置一些配置信息
+     builder.baseurl(Api.APP_DOMAIN)
+     		  .cacheFile(New File("cache"));
+    }
+
+    @Override
+    public void registerComponents(Context context, IRepositoryManager repositoryManager) {
+     //使用repositoryManager可以注入一些服务
+     repositoryManager.injectRetrofitService(CommonService.class, UserService.class);//Retrofit需要的Service
+        repositoryManager.injectCacheService(CommonCache.class);//RxCache需要的Service
     }
 ```
 
 
-<a name="2.1.1"></a>
-#### 2.1.1 AppComponent
+```
+<application>
+     <!--arms配置-->
+     <meta-data
+         android:name="me.jessyan.mvparms.demo.app.GlobalConfiguration"
+         android:value="ConfigModule"/>
+</application>
 
-> **Application**生命周期是和**App**是一样的,所以是适合提供一些单例对象,本框架使用`Dagger2`管理,所以使用**AppComponent**来提供全局所有的单例对象   
+```
 
-* 创建**AppComponent**接口
+
+<a name="2.2"></a>
+### 2.2 AppComponent
+
+> **Application**生命周期是和**App**是一样的,所以适合提供一些单例对象,本框架使用`Dagger2`管理,使用**AppComponent**来提供全局所有的单例对象,所以需要自定义一个**Application**继承自**BaseApplication**,即可在**App**的任何地方,通过**BaseApplication**的**getAppComponent()**方法,拿到**AppComponent**里面声明的所有单例对象
+
 
 ```
 @Singleton
-@Component(modules = {AppModule.class, ClientModule.class, ServiceModule.class, ImageModule.class, CacheModule.class, GlobeConfigModule.class})
+@Component(modules = {AppModule.class, ClientModule.class, ImageModule.class, GlobeConfigModule.class})
 public interface AppComponent {
     Application Application();
 
-    //服务管理器,retrofitApi
-    ServiceManager serviceManager();
-
-    //缓存管理器
-    CacheManager cacheManager();
+    //用于管理网络请求层,以及数据缓存层
+    IRepositoryManager repositoryManager();
 
     //Rxjava错误处理管理类
     RxErrorHandler rxErrorHandler();
+
 
     OkHttpClient okHttpClient();
 
@@ -274,41 +330,22 @@ public interface AppComponent {
 
     //gson
     Gson gson();
-    
+
+    //缓存文件根目录(RxCache和Glide的的缓存都已经作为子文件夹在这个目录里),应该将所有缓存放到这个根目录里,便于管理和清理,可在GlobeConfigModule里配置
+    File cacheFile();
+
     //用于管理所有activity
     AppManager appManager();
+
+    void inject(BaseApplication application);
 }
-
-```
-* 构造**AppComponent**对象
-
-```
-@Override
-    public void onCreate() {
-        super.onCreate();
- mAppComponent = DaggerAppComponent
-                .builder()
-                .appModule(getAppModule())//baseApplication提供
-                .clientModule(getClientModule())//baseApplication提供
-                .globeConfigModule(getGlobeConfigModule())//全局配置
-                .imageModule(getImageModule())//baseApplication提供
-                .serviceModule(new ServiceModule())//需自行创建
-                .cacheModule(new CacheModule())//需自行创建
-                .build();
- ｝
- //将AppComponent返回出去,供其它地方使用, AppComponent接口中声明的方法返回的实例, 在getAppComponent()拿到对象后都可以直接使用
-  public AppComponent getAppComponent() {
-        return mAppComponent;
-    }
 ```
 
-* **ServiceModule**(提供`Retrofit`Api)和**CacheModule**(提供缓存)都需自行创建,详情[ServiceModule(2.1.2)](#2.1.2) ，[CacheModule(2.1.3)](#2.1.3)
- 
-<a name="2.1.2"></a>
-#### 2.1.2 ServiceModule
-> **ServiceModule**提供**Retrofit**Api对应的**Service**,这些**Service**对象在**AppComponent**中注入**ServiceManager**(需继承**BaseServiceManager**)中统一管理
+<a name="2.3"></a>
+### 2.3 RepositoryManager
+> **RepositoryManager** 用来管理网络请求层,以及数据缓存层,以后可能添加数据库请求层,专门提供给**Model**层做数据处理,在`v1.5`版本前是使用**ServiceManager**和**CacheManager**来管理,在`v1.5`版本之后使用**RepositoryManager**替代
 
-* 自行定义**Retrofit Service**如下,熟练[**Retrofit**](https://github.com/square/retrofit)请忽略
+ * 自行定义**Retrofit Service**如下,熟练[**Retrofit**](https://github.com/square/retrofit)请忽略
 
 ```
 public interface CommonService {
@@ -320,43 +357,7 @@ public interface CommonService {
     Observable<List<User>> getUsers(@Query("since") int lastIdQueried, @Query("per_page") int perPage);
 }
 ```
-* 定义**ServiceModule**,这里使用**Retrofit**对象(**ClientModule**提供)实例化**Service**接口,提供所有**Service**对象(可以根据不同的逻辑划分多个**Service**接口)
 
-```
-@Module
-public class ServiceModule {
-
-    @Singleton
-    @Provides
-    CommonService provideCommonService(Retrofit retrofit) {
-        return retrofit.create(CommonService.class);
-    }
-
-}
-```
-* **AppComponent**将所有的**Service**注入到**ServiceManager**中,所有**Model**层都可以拿到此对象,意味着每个**Model**都可以请求任意Api
-
-```
-@Singleton
-public class ServiceManager implements BaseServiceManager {
-    private CommonService mCommonService;
-    
-／／如果需要添加service只需在构造方法中添加对应的service,
-在提供get方法返回出去,只要在ServiceModule提供了该service Dagger2会自行注入
-    @Inject public ServiceManager(CommonService commonService){
-        this.mCommonService = commonService;
-    }
-
-    public CommonService getCommonService() {
-        return mCommonService;
-    }
-}
-
-```
-
-<a name="2.1.3"></a>
-#### 2.1.3 CacheModule
-> Cache层默认使用`RxCache`,**CacheModule**提供**Retrofit**Api对应的**Cache**对象,这些**Cache**对象在**AppComponent**中注入**CacheManager**(需继承**BaseCacheManager**)中统一管理
 
 * 自行定义**RxCache Provider**如下,熟练[**RxCache**](https://github.com/VictorAlbertos/RxCache)请忽略
 
@@ -370,79 +371,40 @@ public interface CommonCache {
 
 ```
 
-* 定义**CacheModule**,这里使用**RxCache**对象(**ClientModule**提供)实例化所有**Cache**接口,提供所有**Cache**对象
+* 使用 **RepositoryManager** 之前,必须在 [ConfigModule](#2.1) 中注册上面声明的组件
 
 ```
-@Module
-public class CacheModule {
-
-    @Singleton
-    @Provides
-    CommonCache provideCommonService(RxCache rxCache) {
-        return rxCache.using(CommonCache.class);
-    }
-
-
-}
-```
-
-* **AppComponent**将所有的**Cache**注入到**CacheManager**中,所有**Model**层都可以拿到所有的**Cache**对象
-
-```
-@Singleton
-public class CacheManager implements BaseCacheManager{
-    private CommonCache mCommonCache;
-
-／／如果需要添加Cache只需在构造方法中添加对应的Cache,
-在提供get方法返回出去,只要在CacheModule提供了该Cache Dagger2会自行注入
-    @Inject public CacheManager(CommonCache commonCache) {
-        this.mCommonCache = commonCache;
-    }
-
-    public CommonCache getCommonCache() {
-        return mCommonCache;
-    }
-}
-
-```
-
-<a name="2.2"></a>
-### 2.2 继承BaseActivity
-> 让项目的基类**Activity**继承**BaseActivity**,**BaseActivity**默认注入**Presenter**,所以如果要使用**Presenter**必须指定对应的范型,并且提供注入[**Presenter**](#2.4.4)所需要的[**Component**](#2.4.6)
-
-```
-public abstract class WEActivity<P extends BasePresenter> extends BaseActivity<P> {
-    protected WEApplication mWeApplication;
+public class GlobalConfiguration implements ConfigModule {
+ 
     @Override
-    protected void ComponentInject() {
-        mWeApplication = (WEApplication) getApplication();
-        setupActivityComponent(mWeApplication.getAppComponent());
+    public void registerComponents(Context context, IRepositoryManager repositoryManager) {
+     //使用repositoryManager可以注入一些服务
+     repositoryManager.injectRetrofitService(CommonService.class);//Retrofit需要的Service
+        repositoryManager.injectCacheService(CommonCache.class);//RxCache需要的Service
+        
     }
-	//提供AppComponent(提供所有的单例对象)给子类，进行Component依赖
-    protected abstract void setupActivityComponent(AppComponent appComponent);
-}
-
 ```
 
-<a name="2.3"></a>
-### 2.3 继承BaseFragment
-> 让项目的基类**Fragment**继承**BaseFragment**,**BaseFragment**默认注入**Presenter**,所以如果要使用**Presenter**必须指定对应的范型,并且提供注入[**Presenter**](#2.4.4)所需要的[**Component**](#2.4.6)
-
+* 之后就可以在 **Model** 中正常使用这些服务
 
 ```
-public abstract class WEFragment<P extends BasePresenter> extends BaseFragment<P> {
-    protected WEApplication mWeApplication;
-    @Override
-    protected void ComponentInject() {
-        mWeApplication = (WEApplication)mActivity.getApplication();
-        setupFragmentComponent(mWeApplication.getAppComponent());
+public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
+        Observable<List<User>> users = mRepositoryManager.obtainRetrofitService(UserService.class)
+                .getUsers(lastIdQueried, USERS_PER_PAGE);
+        //使用rxcache缓存,上拉刷新则不读取缓存,加载更多读取缓存
+        return mRepositoryManager.obtainCacheService(CommonCache.class)
+                .getUsers(users
+                        , new DynamicKey(lastIdQueried)
+                        , new EvictDynamicKey(update))
+                .flatMap(new Func1<Reply<List<User>>, Observable<List<User>>>() {
+                    @Override
+                    public Observable<List<User>> call(Reply<List<User>> listReply) {
+                        return Observable.just(listReply.getData());
+                    }
+                });
     }
-
-    //提供AppComponent(提供所有的单例对象)给子类，进行Component依赖
-    protected abstract void setupFragmentComponent(AppComponent appComponent);
-}
-
 ```
+
 
 <a name="2.4"></a>
 ### 2.4 MVP实战
@@ -469,10 +431,10 @@ public interface UserContract {
 ```
 <a name="2.4.2"></a>
 #### 2.4.2 View
-> 一般让**Activity**或**Fragment**实现**Contract**中定义的**View**接口,供**Presenter**调用对应方法操作**UI**,**BaseActivity**默认注入**Presenter**,如想使用**Presenter**,必须指定**Presenter的范型**,和实现**setupActivityComponent**来提供**Presenter**需要的[**Component**](#2.4.6)和[**Module**](#2.4.5)
+> 一般让**Activity**或**Fragment**实现**Contract**中定义的**View**接口,供**Presenter**调用对应方法操作**UI**,**BaseActivity**默认注入**Presenter**,如想使用**Presenter**,必须指定**Presenter的范型**,和实现**setupActivityComponent**来提供**Presenter**需要的[**Component**](#2.4.6)和[**Module**](#2.4.5)(如这个页面逻辑简单并不需要 **Presenter** ,那就不指定范型,也不实现方法)
 
 ```
-public class UserActivity extends WEActivity<UserPresenter> implements UserContract.View {
+public class UserActivity extends BaseActivity<UserPresenter> implements UserContract.View {
 
     @Override
     protected void setupActivityComponent(AppComponent appComponent) {
@@ -498,24 +460,22 @@ public class UserActivity extends WEActivity<UserPresenter> implements UserContr
 
 <a name="2.4.3"></a>
 #### 2.4.3 Model
-> **Model**实现**Contract**的**Model**接口,并且继承**BaseModel**,指定范型为,上面定义的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),然后通过两个**Manager**拿到需要的**Service**和**Cache**为**Presenter**提供需要的数据(是否使用缓存请自行选择)
+> **Model**实现**Contract**的**Model**接口,并且继承**BaseModel**,然后通过**IRepositoryManager**拿到需要的**Service**和**Cache**为**Presenter**提供需要的数据(是否使用缓存请自行选择)
 
 ```
 @ActivityScope
-public class UserModel extends BaseModel<ServiceManager,CacheManager> implements UserContract.Model{
-    private CommonService mCommonService;
-    private CommonCache mCommonCache;
+public class UserModel extends BaseModel implements UserContract.Model{
+    
 
-    @Inject
-    public UserModel(ServiceManager serviceManager, CacheManager cacheManager) {
-        super(serviceManager, cacheManager);
-        this.mCommonService = mServiceManager.getCommonService();
-        this.mCommonCache = mCacheManager.getCommonCache();
+     @Inject
+    public UserModel(IRepositoryManager repositoryManager) {
+        super(repositoryManager);
     }
     
     @Override
     public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
-    
+    	mRepositoryManager.obtainRetrofitService(UserService.class)
+    						 .getUsers();
     }
   
 }
@@ -542,7 +502,7 @@ public class UserPresenter extends BasePresenter<UserContract.Model, UserContrac
 
 <a name="2.4.5"></a>
 #### 2.4.5 MVP Module
-> 这里的**Module**提供当前业务逻辑对应的**View**和**Model**接口([**Contract**](#2.4.1)中定义的接口)的实现类,**Model**需要[**AppComponent**](#2.1.1)中提供的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3)来实现网络请求和缓存,所以需要通过[**Component**](#2.4.6)依赖**AppComponent**拿到这两个**Manager**
+> 这里的**Module**提供当前业务逻辑对应的**View**和**Model**接口([**Contract**](#2.4.1)中定义的接口)的实现类,**Model**需要[**AppComponent**](#2.2)中提供的[**RepositoryManager**](#2.3)来实现网络请求和缓存,所以需要通过[**Component**](#2.4.6)依赖**AppComponent**来拿到这个对象
 
 ```
 @Module
@@ -574,7 +534,7 @@ public class UserModule {
 
 <a name="2.4.6"></a>
 #### 2.4.6 MVP Component
-> 这里需要注意的是此**Component**必须依赖[**AppComponent**](#2.1.1),这样才能提供**Model**需要的[**ServiceManager**](#2.1.2)和[**CacheManager**](#2.1.3),提供inject()方法就能将[**Module**](2.4.5)及[**AppComponent**](#2.1.1)中提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
+> 这里需要注意的是此**Component**必须依赖[**AppComponent**](#2.2),这样才能提供**Model**需要的[**RepositoryManager**](#2.3),提供inject()方法就能将[**Module**](2.4.5)及[**AppComponent**](#2.2)中提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
 
 ```
 @ActivityScope
@@ -587,7 +547,7 @@ public interface UserComponent {
 
 <a name="2.4.7"></a>
 #### 2.4.7 Dagger Scope
->在上面的代码中**ActivityScope**大量出现在**Module**和**Component**中,**Dagger2**使用**Scope**限制每个**Module**中提供的对象的生命,**Dagger2**默认只提供一个`@Singleton`**Scope**即单例,本框架提供**@ActvityScope**和**@FragmentScope**,如有其他需求请自行实现,**Module**和**Component**定义相同的**Scope**后**Module**中提供的对象的生命周期会和**Component**中一样(即在**Component**生命周期内,如需使用到**Moudle**中提供的对象,只会调用一次@Provide注解的方法得到此对象)
+>在上面的代码中**ActivityScope**大量出现在**Module**和**Component**中,**Dagger2**使用**Scope**限制每个**Module**中提供的对象的生命,**Dagger2**默认只提供一个`@Singleton`**Scope**即单例,本框架提供 **@ActvityScope** 和 **@FragmentScope** ,如有其他需求请自行实现,**Module**和**Component**定义相同的**Scope**后**Module**中提供的对象的生命周期会和**Component**的生命周期一样(即在**Component**生命周期内,如需使用到**Moudle**中提供的对象,只会调用一次@Provide注解的方法得到此对象)
 
 
 <a name="2.4.8"></a>
@@ -607,7 +567,7 @@ public interface UserComponent {
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobeConfigModule.Builder builder) {
-     //使用builder可以配置一些配置信息
+     //使用builder可以为框架配置一些配置信息
     }
 
     @Override

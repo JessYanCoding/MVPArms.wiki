@@ -1,7 +1,7 @@
 * 「Version: 1.5」Thursday, 13 April 2017:
   * 允许`Glide`使用`Okhttp`作为网络请求层,这样日志拦截器也可以监听图片请求的所有参数和状态
   * 优化**RequestInterceptor**打印日志的结构,使网络接口的监听更加清晰
-  * 改变框架配置信息的配置方式,使用继承**ConfigModule**并在**AndroidManifest**声明的方式,和`Glide`的方式一致
+  * 改变框架配置信息的[配置方式](https://github.com/JessYanCoding/MVPArms/wiki#3.1),使用继承**ConfigModule**并在**AndroidManifest**声明的方式,和`Glide`的方式一致
   * 使用**RepositoryManager**替代**ServiceManager**和**CacheManager**,删除**WeActivity**和**WeFragment**,以后直接继承**BaseActivity**和**BaseFragment**,将**AppComponent**放入**arm**包中
 
 
