@@ -534,7 +534,7 @@ public class UserModule {
 
 <a name="2.4.6"></a>
 #### 2.4.6 MVP Component
-> 这里需要注意的是此**Component**必须依赖[**AppComponent**](#2.2),这样才能提供**Model**需要的[**RepositoryManager**](#2.3),提供inject()方法就能将[**Module**](2.4.5)及[**AppComponent**](#2.2)中提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
+> 这里需要注意的是此**Component**必须依赖[**AppComponent**](#2.2),这样才能提供**Model**需要的[**RepositoryManager**](#2.3),提供inject()方法就能将[**Module**](#2.4.5)及[**AppComponent**](#2.2)中提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
 
 ```
 @ActivityScope
