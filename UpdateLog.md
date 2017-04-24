@@ -1,3 +1,8 @@
+* 「Version: 1.5.1」Monday, 24 April 2017:
+  * 增加**AppDelegate**,将**Application**相关的生命周期逻辑可配置和扩展
+  * 将**BaseApplication**的逻辑抽到**AppDelegate**中,删除**WeApplication**
+  * 优化**UiUtils**,删除里面的静态Context
+
 * 「Version: 1.5」Thursday, 13 April 2017:
   * 允许`Glide`使用`Okhttp`作为网络请求层,这样日志拦截器也可以监听图片请求的所有参数和状态
   * 优化**RequestInterceptor**打印日志的结构,使网络接口的监听更加清晰
