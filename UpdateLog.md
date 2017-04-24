@@ -1,5 +1,5 @@
 * 「Version: 1.5.1」Monday, 24 April 2017:
-  * 增加**AppDelegate**,将**Application**相关的生命周期逻辑可配置和扩展
+  * 增加[**AppDelegate**](https://github.com/JessYanCoding/MVPArms/wiki#3.12),将**Application**相关的生命周期逻辑可配置和扩展
   * 将**BaseApplication**的逻辑抽到**AppDelegate**中,删除**WeApplication**
   * 优化**UiUtils**,删除里面的静态Context
 
