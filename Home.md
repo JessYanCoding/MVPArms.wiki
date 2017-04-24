@@ -1,6 +1,8 @@
 # MVPArms
 ## 概述
-**MVPArms**是一个整合了大量主流开源项目的Android Mvp快速搭建框架,其中包含`Dagger2`,`Retrofit`,`Rxjava`以及`RxLifecycle `,`RxCache`等`Rx`系三方库,并且提供`UI`自适应方案,本框架将它们结合起来,并全部使用`Dagger2`管理并提供给开发者使用,使用本框架开发你的项目就意味着你已经拥有一个**MVP**+**Dagger2**+**Retrofit**+**Rxjava**项目,发布到`github`上可以非常轻松的拿**star**(在简历中展露头脚),我提供一切迭代和维护成本你只需要在Readme里面注明框架出处,还不赶快行动?
+**MVPArms**是一个整合了大量主流开源项目的Android Mvp快速搭建框架,其中包含`Dagger2`,`Retrofit`,`Rxjava`以及`RxLifecycle `,`RxCache`等`Rx`系三方库,并且提供`UI`自适应方案,本框架将它们结合起来,并全部使用`Dagger2`管理并提供给开发者使用,使用本框架开发你的项目就意味着你已经拥有一个**MVP**+**Dagger2**+**Retrofit**+**Rxjava**项目
+
+[**MVPArt**](https://github.com/JessYanCoding/MVPArt)是一个新的**MVP**架构,适合中小型项目,旨在解决传统MVP类和接口太多,并且Presenter和View通过接口通信过于繁琐,重用Presenter代价太大等问题
 
 ## 特性
 * [自动生成MVP,Dagger2相关类](http://www.jianshu.com/p/56cf17ab896d)
@@ -337,7 +339,7 @@ public interface AppComponent {
     //用于管理所有activity
     AppManager appManager();
 
-    void inject(BaseApplication application);
+    void inject(AppDelegate delegate);
 }
 ```
 
@@ -942,4 +944,38 @@ public class WEApplication extends BaseApplication {
                 break;
         }
     }
+```
+
+<a name="3.12"></a>
+### 3.12 AppDelegate(代理Application生命周期)
+> **AppDelegate**可以代理**Application**的生命周期,在对应的生命周期,执行对应的逻辑,因为`Java`只能单继承,而我的框架要求**Application**要继承于**BaseApplication**,所以当遇到某些三方库需要继承于它的**Application**的时候,就只有自定义**Application**继承于三方库的**Application**,再将**BaseApplication**的代码复制进去,而现在就不用在复制代码,只用在对应的生命周期调用**AppDelegate**对应的方法,并且**AppDelegate**中对应的生命周期方法可使用以下方式扩展
+
+
+```
+public class GlobalConfiguration implements ConfigModule {
+
+@Override
+    public void injectAppLifecycle(Context context, List<AppDelegate.Lifecycle> lifecycles) {
+        // AppDelegate.Lifecycle 的所有方法都会在BaseApplication对应的生命周期中被调用,所以在对应的方法中可以扩展一些自己需要的逻辑
+        lifecycles.add(new AppDelegate.Lifecycle() {
+            private RefWatcher mRefWatcher;//leakCanary观察器
+
+            @Override
+            public void onCreate(Application application) {
+                if (BuildConfig.LOG_DEBUG) {//Timber日志打印
+                    Timber.plant(new Timber.DebugTree());
+                }
+                //leakCanary内存泄露检查
+                this.mRefWatcher = BuildConfig.USE_CANARY ? LeakCanary.install(application) : RefWatcher.DISABLED;
+            }
+
+            @Override
+            public void onTerminate(Application application) {
+                this.mRefWatcher = null;
+            }
+        });
+    }
+
+}
+
 ```
