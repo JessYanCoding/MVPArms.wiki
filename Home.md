@@ -55,7 +55,7 @@
 <a name="1.1"></a>
 ### 1.1 导入框架
 ```
-compile project(':arms') | compile 'me.jessyan:arms:1.5'
+compile project(':arms') | compile 'me.jessyan:arms:1.5.1'
 ```
 
 <a name="1.2"></a>
