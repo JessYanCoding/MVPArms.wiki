@@ -1,3 +1,7 @@
+* 「Version: 1.5.2」Tuesday, 25 April 2017:
+  * **GlobeConfigModule**改名为**GlobalConfigModule**,**GlobeHttpHandler**改名为**GlobalHttpHandler**
+  * 新增**App**接口,自定义**Application**必须实现于**App**接口
+
 * 「Version: 1.5.1」Monday, 24 April 2017:
   * 增加[**AppDelegate**](https://github.com/JessYanCoding/MVPArms/wiki#3.12),将**Application**相关的生命周期逻辑可配置和扩展
   * 将**BaseApplication**的逻辑抽到**AppDelegate**中,删除**WeApplication**
