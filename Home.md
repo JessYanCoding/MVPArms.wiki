@@ -948,7 +948,7 @@ public class WEApplication extends BaseApplication {
 
 <a name="3.12"></a>
 ### 3.12 AppDelegate(代理Application生命周期)
-> **AppDelegate**可以代理**Application**的生命周期,在对应的生命周期,执行对应的逻辑,因为`Java`只能单继承,而我的框架要求**Application**要继承于**BaseApplication**,所以当遇到某些三方库需要继承于它的**Application**的时候,就只有自定义**Application**继承于三方库的**Application**,再将**BaseApplication**的代码复制进去,而现在就不用在复制代码,只用在对应的生命周期调用**AppDelegate**对应的方法,并且**AppDelegate**中对应的生命周期方法可使用以下方式扩展
+> **AppDelegate**可以代理**Application**的生命周期,在对应的生命周期,执行对应的逻辑,因为`Java`只能单继承,而我的框架要求**Application**要继承于**BaseApplication**,所以当遇到某些三方库需要继承于它的**Application**的时候,就只有自定义**Application**继承于三方库的**Application**,再将**BaseApplication**的代码复制进去,而现在就不用再复制代码,只用在对应的生命周期调用**AppDelegate**对应的方法,并且**AppDelegate**中对应的生命周期方法可使用以下方式扩展
 
 
 ```
