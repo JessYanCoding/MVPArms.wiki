@@ -280,7 +280,7 @@ android {
 ```
 public class GlobalConfiguration implements ConfigModule {
     @Override
-    public void applyOptions(Context context, GlobeConfigModule.Builder builder) {
+    public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
      //使用builder可以为框架配置一些配置信息
      builder.baseurl(Api.APP_DOMAIN)
             .cacheFile(New File("cache"));
@@ -314,7 +314,7 @@ public class GlobalConfiguration implements ConfigModule {
 
 ```
 @Singleton
-@Component(modules = {AppModule.class, ClientModule.class, ImageModule.class, GlobeConfigModule.class})
+@Component(modules = {AppModule.class, ClientModule.class, ImageModule.class, GlobalConfigModule.class})
 public interface AppComponent {
     Application Application();
 
@@ -560,14 +560,14 @@ public interface UserComponent {
 
 <a name="3.1"></a>
 ### 3.1 App全局配置信息(使用Dagger注入)
-> **GlobeConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
+> **GlobalConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
 
 * 继承**ConfigModule**
 
 ```
 public class GlobalConfiguration implements ConfigModule {
     @Override
-    public void applyOptions(Context context, GlobeConfigModule.Builder builder) {
+    public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
      //使用builder可以为框架配置一些配置信息
     }
 
@@ -589,15 +589,15 @@ public class GlobalConfiguration implements ConfigModule {
 
 ```
 
-* 如需自定义一些配置信息,在GlobeConfigModule中加入即可
+* 如需自定义一些配置信息,在GlobalConfigModule中加入即可
 
 ```
 	//如需添加个Boolean字段提供给Log工具类,来判断是否打印Log
 	@Module
-	public class GlobeConfigModule {
+	public class GlobalConfigModule {
             private Boolean isLog;
 		
-	    private GlobeConfigModule(Buidler buidler) {
+	    private GlobalConfigModule(Buidler buidler) {
                 this.isLog = builder.isLog
 	    }
 	
@@ -616,8 +616,8 @@ public class GlobalConfiguration implements ConfigModule {
 	            return this;
 	        }
 			
-		public GlobeConfigModule build() {
-	            return new GlobeConfigModule(this);
+		public GlobalConfigModule build() {
+	            return new GlobalConfigModule(this);
 	        }	
 	    }
 	
@@ -634,13 +634,13 @@ public class GlobalConfiguration implements ConfigModule {
 
 <a name="3.2"></a>
 ### 3.2 全局捕捉Http请求和响应
-> 在[**全局配置类**](#3.1)中通过GlobeConfigModule.Builder.globeHttpHandler()方法传入**GlobeHttpHandler**
+> 在[**全局配置类**](#3.1)中通过GlobalConfigModule.Builder.globalHttpHandler()方法传入**GlobalHttpHandler**
 
 ```
 public class GlobalConfiguration implements ConfigModule {
     @Override
-    public void applyOptions(Context context, GlobeConfigModule.Builder builder) {
-        builder.globeHttpHandler(new GlobeHttpHandler() {// 这里可以提供一个全局处理Http请求和响应结果的处理类,
+    public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
+        builder.globalHttpHandler(new GlobalHttpHandler() {// 这里可以提供一个全局处理Http请求和响应结果的处理类,
                     // 这里可以比客户端提前一步拿到服务器返回的结果,可以做一些操作,比如token超时,重新获取
                     @Override
                     public Response onHttpResultResponse(String httpResult, Interceptor.Chain chain, Response response) {
@@ -692,12 +692,12 @@ public class GlobalConfiguration implements ConfigModule {
 
 <a name="3.3"></a>
 ### 3.3 全局错误处理及发生错误时重新执行
-> 如果需要使用**Rxjava**的全局错误处理,需在[**全局配置类**](#3.1)中通过GlobeConfigModule.Builder.responseErroListener()方法传入**ResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
+> 如果需要使用**Rxjava**的全局错误处理,需在[**全局配置类**](#3.1)中通过GlobalConfigModule.Builder.responseErroListener()方法传入**ResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
 
 ```
 public class GlobalConfiguration implements ConfigModule {
     @Override
-    public void applyOptions(Context context, GlobeConfigModule.Builder builder) {
+    public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
         builder.responseErroListener((context1, e) -> {
                     /* 用来提供处理所有错误的监听
                        rxjava必要要使用ErrorHandleSubscriber(默认实现Subscriber的onError方法),此监听才生效 */
