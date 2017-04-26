@@ -1,5 +1,5 @@
 * 「Version: 1.5.2」Wednesday, 26 April 2017:
-  * 优化**Demo**中,**CurrentActivity**为**null**时报错的Bug
+  * 修复**Demo**中,**CurrentActivity**为**null**时报错的Bug
 
 * 「Version: 1.5.2」Tuesday, 25 April 2017:
   * **GlobeConfigModule**改名为**GlobalConfigModule**,**GlobeHttpHandler**改名为**GlobalHttpHandler**
