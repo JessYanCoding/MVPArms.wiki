@@ -272,7 +272,7 @@ android {
 
 <a name="2.1"></a>
 ### 2.1 ConfigModule
-> **ConfigModule** 用来给框架配置各种自定义属性和功能,非常强大
+> **ConfigModule** 用来给框架配置各种自定义属性和功能,配合[GlobalConfigModule](#3.1)使用非常强大
 
 * 新建一个类继承自`ConfigModule`,并在**AndroidManifest**中声明
 
@@ -289,9 +289,20 @@ public class GlobalConfiguration implements ConfigModule {
     @Override
     public void registerComponents(Context context, IRepositoryManager repositoryManager) {
      //使用repositoryManager可以注入一些服务
-        repositoryManager.injectRetrofitService(CommonService.class, UserService.class);//Retrofit需要的Service
-        repositoryManager.injectCacheService(CommonCache.class);//RxCache需要的Service
+     repositoryManager.injectRetrofitService(CommonService.class, UserService.class);//Retrofit需要的Service
+     repositoryManager.injectCacheService(CommonCache.class);//RxCache需要的Service
     }
+
+    @Override
+    public void injectAppLifecycle(Context context, List<AppDelegate.Lifecycle> lifecycles) {
+     //向Application的生命周期中注入一些自定义逻辑
+    }
+
+    @Override
+    public void injectActivityLifecycle(Context context, List<Application.ActivityLifecycleCallbacks> lifecycles) {
+    //向Activity的生命周期中注入一些自定义逻辑
+    }
+}
 ```
 
 
@@ -560,33 +571,31 @@ public interface UserComponent {
 
 <a name="3.1"></a>
 ### 3.1 App全局配置信息(使用Dagger注入)
-> **GlobalConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
+> **GlobalConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,甚至于**Retrofit**,**Okhttp**,**RxCache**都可以自定义配置,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
 
-* 继承**ConfigModule**
+* GlobalConfigModule需依赖于[ConfigModule](#2.1)使用,
 
 ```
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
      //使用builder可以为框架配置一些配置信息
+       builder.baseurl(Api.APP_DOMAIN)
+              .gsonConfiguration((context12, gsonBuilder) -> {//这里可以自己自定义配置Gson的参数
+                    gsonBuilder
+                            .serializeNulls()//支持序列化null的参数
+                            .enableComplexMapKeySerialization();//支持将序列化key为object的map,默认只能序列化key为string的map
+                })
+                .retrofitConfiguration((context1, retrofitBuilder) -> {//这里可以自己自定义配置Retrofit的参数,甚至你可以替换系统配置好的okhttp对象
+//                    retrofitBuilder.addConverterFactory(FastJsonConverterFactory.create());//比如使用fastjson替代gson
+                })
+                .okhttpConfiguration((context1, okhttpBuilder) -> {//这里可以自己自定义配置Okhttp的参数
+                    okhttpBuilder.writeTimeout(10, TimeUnit.SECONDS);
+                }).rxCacheConfiguration((context1, rxCacheBuilder) -> {//这里可以自己自定义配置RxCache的参数
+            rxCacheBuilder.useExpiredDataIfLoaderNotAvailable(true);
     }
 
-    @Override
-    public void registerComponents(Context context, IRepositoryManager repositoryManager) {
-     //使用repositoryManager可以注入一些服务
-    }
-```
-
-* 在**AndroidManifest**声明该类
-
-```
-<application>
-     <!--arms配置-->
-     <meta-data
-         android:name="me.jessyan.mvparms.demo.app.GlobalConfiguration"
-         android:value="ConfigModule"/>
-</application>
-
+}
 ```
 
 <a name="3.2"></a>
