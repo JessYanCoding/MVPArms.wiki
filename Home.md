@@ -589,49 +589,6 @@ public class GlobalConfiguration implements ConfigModule {
 
 ```
 
-* 如需自定义一些配置信息,在GlobalConfigModule中加入即可
-
-```
-	//如需添加个Boolean字段提供给Log工具类,来判断是否打印Log
-	@Module
-	public class GlobalConfigModule {
-            private Boolean isLog;
-		
-	    private GlobalConfigModule(Buidler buidler) {
-                this.isLog = builder.isLog
-	    }
-	
-	    public static Buidler buidler() {
-                return new Buidler();
-            }
-       
-	    public static final class Buidler {
-		private Boolean isLog;
-		
-	        private Buidler() {}
-			
-			//1.给Builder中添加个方法接受isLog字段
-		public Buidler isLog(Boolean isLog) {
-	            this.isLog = isLog;
-	            return this;
-	        }
-			
-		public GlobalConfigModule build() {
-	            return new GlobalConfigModule(this);
-	        }	
-	    }
-	
-		//2.使用@Provides,将isLog返回出去,供Dagger注入到Log工具类
-	    @Singleton
-	    @Provides
-	    Boolean provideIsLog() {
-	        return isLog;
-	    }
-	}
-
-```
-
-
 <a name="3.2"></a>
 ### 3.2 全局捕捉Http请求和响应
 > 在[**全局配置类**](#3.1)中通过GlobalConfigModule.Builder.globalHttpHandler()方法传入**GlobalHttpHandler**
