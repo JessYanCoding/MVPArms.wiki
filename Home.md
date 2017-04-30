@@ -734,7 +734,7 @@ Observable
 public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<PicassoImageConfig> {
 	 @Override
     public void loadImage(Context ctx, PicassoImageConfig config) {
-    Picasso.with(ctx)
+                        Picasso.with(ctx)
     			.load(config.getUrl())
     			.into(config.getImageView());
     ｝
