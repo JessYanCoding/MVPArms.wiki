@@ -272,7 +272,7 @@ android {
 
 <a name="2.1"></a>
 ### 2.1 ConfigModule
-> **ConfigModule** 用来配置一些,框架需要的自定义属性,可自行扩展
+> **ConfigModule** 用来给框架配置各种自定义属性和功能,非常强大
 
 * 新建一个类继承自`ConfigModule`,并在**AndroidManifest**中声明
 
