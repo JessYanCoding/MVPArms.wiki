@@ -272,9 +272,9 @@ android {
 
 <a name="2.1"></a>
 ### 2.1 ConfigModule
-> **ConfigModule** 用来给框架配置各种自定义属性和功能,配合[GlobalConfigModule](#3.1)使用非常强大
+> **ConfigModule** 用来给框架配置各种自定义属性和功能,配合 [GlobalConfigModule](#3.1) 使用非常强大
 
-* 新建一个类继承自`ConfigModule`,并在**AndroidManifest**中声明
+* 新建一个类继承自 `ConfigModule` ,并在 **AndroidManifest** 中声明
 
 
 ```
@@ -573,7 +573,7 @@ public interface UserComponent {
 ### 3.1 App全局配置信息(使用Dagger注入)
 > **GlobalConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,甚至于**Retrofit**,**Okhttp**,**RxCache**都可以自定义配置,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
 
-* GlobalConfigModule需依赖于[ConfigModule](#2.1)使用,
+* GlobalConfigModule 需依赖于 [ConfigModule](#2.1) 使用
 
 ```
 public class GlobalConfiguration implements ConfigModule {
