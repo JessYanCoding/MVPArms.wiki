@@ -302,6 +302,11 @@ public class GlobalConfiguration implements ConfigModule {
     public void injectActivityLifecycle(Context context, List<Application.ActivityLifecycleCallbacks> lifecycles) {
     //向Activity的生命周期中注入一些自定义逻辑
     }
+
+    @Override
+    public void injectFragmentLifecycle(Context context, List<FragmentManager.FragmentLifecycleCallbacks> lifecycles) {
+    //向Fragment的生命周期中注入一些自定义逻辑
+}
 }
 ```
 
