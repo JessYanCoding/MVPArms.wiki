@@ -1,3 +1,11 @@
+* 「Version: 1.6.0」Tuesday, 2 May 2017:
+  * 删除**ImageModule**,**ImageLoader** 通过 **GlobalConfigModule** 配置图片加载方式
+  * `Retoift` `Okhttp` `RxCache` `Gson` 等框架可以通过[**GlobalConfigModule**](https://github.com/JessYanCoding/MVPArms/wiki#3.1) 自定义配置它们特有的属性
+  * 增加 **ActivityDelegate** 同样为了解决,java不能多继承的问题,可以自己自定义自己的**BaseActivity**,而不会影响整个框架
+  * 增加 **FragmentDelegate** 同样为了解决,java不能多继承的问题,可以自己自定义自己的**BaseFragment**,而不会影响整个框架
+  * 在 **AppComponent** 中增加 **extras**,用来存取一些整个App公用的数据,切勿大量存放大容量数据
+  * [**ConfigModule**](https://github.com/JessYanCoding/MVPArms/wiki#2.1) 可以向 **Activity** 或 **Fragment** 中注入一些公用逻辑,比如增加 **ToolBar** ,不用再通过继承的方式添加这些公用逻辑
+
 * 「Version: 1.5.2」Wednesday, 26 April 2017:
   * 修复**Demo**中,**CurrentActivity**为**null**时报错的Bug
 
