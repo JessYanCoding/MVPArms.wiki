@@ -149,7 +149,7 @@ buildscript {
 }
 
 dependencies {
-    annotationProcessor rootProject.ext.dependencies["dagger2-apt-compiler"]//依赖apt插件
+    annotationProcessor rootProject.ext.dependencies["dagger2-compiler"]//依赖apt插件
     provided rootProject.ext.dependencies["javax.annotation"]//dagger2必须依赖jsr250 annotation
 }
 
@@ -234,7 +234,7 @@ android {
 
 <a name="1.4.4"></a>
 #### 1.4.4 配置框架自定义属性
-> 本框架使用和`Glide`相同的方式来配置自定义属性,需要在`AndroidManifest`中声明它,[**详情**](#3.1)
+> 本框架使用和`Glide`相同的方式来配置自定义属性,需要在`AndroidManifest`中声明它,[**详情**](#2.1)
 
 ```
 <!--arms配置-->
