@@ -13,7 +13,7 @@
 
  ```
 
-5. 本框架 `master` 分支使用的是 **Rxjava2** ,**rx1** 分支使用的是 **Rxjava1** , **rx1** 分支以后只会修复bug,不会更新新功能,建议使用 `master` 分支,也就是 `2.x.x` 版本
+5. 本框架 `master` 分支使用的是 **Rxjava2** ,`rx1` 分支使用的是 **Rxjava1** , `rx1` 分支以后只会修复bug,不会更新新功能,建议使用 `master` 分支,也就是 `2.x.x` 版本
 
 
 6. 对于逻辑简单的页面可以不使用Presenter,直接在Activity或Fragment中处理逻辑,不给Activity或Fragment指定Presenter的范型即不使用Presenter,在Presenter中如果不需要处理数据,可以不提供Model(BasePresenter有一个只需要View的构造方法).
