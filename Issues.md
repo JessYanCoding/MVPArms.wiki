@@ -4,7 +4,7 @@
 
 3. 如果你将WEApplication重命名,在启动app时报如下错误: Unable to instantiate application com.android.tools.fd.runtime.BootstrapApplication,请将instant run 关闭即可.
 
-4.当依赖 **Espresso** 遭遇 `Conflict with dependency 'com.google.code.findbugs:jsr305'` 错误时,请使用如下代码:
+4. 当依赖 **Espresso** 遭遇 `Conflict with dependency 'com.google.code.findbugs:jsr305'` 错误时,请使用如下代码:
 
 ```
 androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2') {
