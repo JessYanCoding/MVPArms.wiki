@@ -6,12 +6,12 @@
 
 4. 当依赖 **Espresso** 遭遇 `Conflict with dependency 'com.google.code.findbugs:jsr305'` 错误时,请使用如下代码:
 
-```
-androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2') {
+ ```
+ androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2') {
   exclude group: 'com.google.code.findbugs'
-}
+ }
 
-```
+ ```
 
 5. 本框架已有一个[**rx2**](https://github.com/JessYanCoding/MVPArms/tree/rx2)分支,提供 **Rxjava2** 版本,由 `xiaobailong24` 提供维护,后续会将 **master** 分支直接升到 **Rxjava2** 版本.
 
