@@ -1,3 +1,6 @@
+* 「Version: 2.0.0」Thursday, 4 May 2017:
+  * 将框架提升至`Rxjava2`, `1.x` 以后只会修复bug,不会更新新功能,建议提升至 `2.x`
+
 * 「Version: 1.6.3」Thursday, 4 May 2017:
   * 修复 **FragmentDelegateImpl** unbind执行多次的bug
 
