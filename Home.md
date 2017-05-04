@@ -58,9 +58,10 @@
 ### 1.1 导入框架
 ```
 compile 'me.jessyan:arms:2.0.0' //使用Rxjava2
----
-compile 'me.jessyan:arms:1.6.3' //使用Rxjava1
 
+--------------------------------------------
+
+compile 'me.jessyan:arms:1.6.3' //使用Rxjava1
 ```
 
 <a name="1.2"></a>
