@@ -1,3 +1,6 @@
+* 「Version: 1.6.3」Thursday, 4 May 2017:
+  * 修复 **FragmentDelegateImpl** unbind执行多次的bug
+
 * 「Version: 1.6.2」Thursday, 4 May 2017:
   * 修复 **FragmentDelegateImpl** 序列化失败的bug
   * 修复 **FragmentDelegateImpl** unbind执行多次的bug
