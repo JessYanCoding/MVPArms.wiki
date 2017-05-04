@@ -1,3 +1,7 @@
+* 「Version: 1.6.2」Thursday, 4 May 2017:
+  * 修复 **FragmentDelegateImpl** 序列化失败的bug
+  * 修复 **FragmentDelegateImpl** unbind执行多次的bug
+
 * 「Version: 1.6.0」Tuesday, 2 May 2017:
   * 删除**ImageModule**,**ImageLoader** 通过 **GlobalConfigModule** 配置图片加载方式
   * `Retoift` `Okhttp` `RxCache` `Gson` 等框架可以通过[**GlobalConfigModule**](https://github.com/JessYanCoding/MVPArms/wiki#3.1) 自定义配置它们特有的属性
