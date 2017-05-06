@@ -1,4 +1,4 @@
-* 「Version: 2.0.1」Thursday, 6 May 2017:
+* 「Version: 2.0.1」Saturday, 6 May 2017:
   * 优化 ActivityDelegateImpl and FragmentDelegateImpl
 
 * 「Version: 2.0.0」Thursday, 4 May 2017:
