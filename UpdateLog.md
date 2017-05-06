@@ -1,5 +1,5 @@
 * 「Version: 2.0.1」Saturday, 6 May 2017:
-  * 优化 ActivityDelegateImpl and FragmentDelegateImpl,**Presenter** 在Activity.setContentView() 之前实例化
+  * 优化 **ActivityDelegateImpl** 和 **FragmentDelegateImpl**,**Presenter** 在 `Activity.setContentView()` 之前实例化
   * 优化 **Demo**
 
 * 「Version: 2.0.0」Thursday, 4 May 2017:
