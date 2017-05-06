@@ -1,5 +1,6 @@
 * 「Version: 2.0.1」Saturday, 6 May 2017:
-  * 优化 ActivityDelegateImpl and FragmentDelegateImpl
+  * 优化 ActivityDelegateImpl and FragmentDelegateImpl,**Presenter** 在Activity.setContentView() 之前实例化
+  * 优化 **Demo**
 
 * 「Version: 2.0.0」Thursday, 4 May 2017:
   * 将框架提升至`Rxjava2`, `1.x` 以后只会修复bug,不会更新新功能,建议使用 `2.x`
