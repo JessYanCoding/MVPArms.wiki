@@ -1,3 +1,6 @@
+* 「Version: 2.0.1」Thursday, 6 May 2017:
+  * 优化 ActivityDelegateImpl and FragmentDelegateImpl
+
 * 「Version: 2.0.0」Thursday, 4 May 2017:
   * 将框架提升至`Rxjava2`, `1.x` 以后只会修复bug,不会更新新功能,建议使用 `2.x`
 
