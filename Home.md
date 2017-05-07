@@ -945,3 +945,7 @@ public class GlobalConfiguration implements ConfigModule {
 }
 
 ```
+
+<a name="3.13"></a>
+### 3.13 ActivityDelegate 和 FragmentDelegate
+> 这里实现的思想太牛逼,所以请看我写的[文章](http://www.jianshu.com/p/75a5c24174b2)
