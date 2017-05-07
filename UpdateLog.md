@@ -13,6 +13,7 @@
   * 修复 **FragmentDelegateImpl** unbind执行多次的bug
 
 * 「Version: 1.6.0」Tuesday, 2 May 2017:
+  * [近期的更新内容汇总成一篇文章](http://www.jianshu.com/p/75a5c24174b2)
   * 删除**ImageModule**,**ImageLoader** 通过 **GlobalConfigModule** 配置图片加载方式
   * `Retoift` `Okhttp` `RxCache` `Gson` 等框架可以通过[**GlobalConfigModule**](https://github.com/JessYanCoding/MVPArms/wiki#3.1) 自定义配置它们特有的属性
   * 增加 **ActivityDelegate** 同样为了解决,java不能多继承的问题,可以自己自定义自己的**BaseActivity**,而不会影响整个框架
