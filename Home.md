@@ -153,7 +153,7 @@ buildscript {
 }
 
 dependencies {
-    annotationProcessor rootProject.ext.dependencies["dagger2-compiler"]//依赖apt插件
+    annotationProcessor rootProject.ext.dependencies["dagger2-compiler"]//依赖插件, annotationProcessor 是 AndroidStudio 自带并用来替换 APT 
     provided rootProject.ext.dependencies["javax.annotation"]//dagger2必须依赖jsr250 annotation
 }
 
