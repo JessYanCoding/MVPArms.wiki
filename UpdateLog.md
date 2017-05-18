@@ -1,3 +1,10 @@
+* 「Version: 2.0.2」Thursday, 18 May 2017:
+  * 删除 `arms` 包下 **AndroidManifest** 的内容
+  * 优化混淆规则
+  * 使用 `RxErrorHandler` v2.0.1
+  * 修复 **GlobalConfigModule#addInterceptor** 奔溃的 Bug
+  * 修复 **FragmentDelegateImpl** 在 **Activity** 横竖屏切换时崩溃的 Bug
+
 * 「Version: 2.0.1」Saturday, 6 May 2017:
   * 优化 **ActivityDelegateImpl** 和 **FragmentDelegateImpl**,**Presenter** 在 `Activity.setContentView()` 之前实例化
   * 优化 **Demo**
