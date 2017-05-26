@@ -1,5 +1,5 @@
 * 「Version: 2.0.3」Friday, 26 May 2017:
-  * **IActivity** 和 **IFragment** 的 **initView()** , **initData()** 改为 **initView(Bundle)** , **initData(Bundle)** 针对需要在 **Activity** 被重建时恢复数据的情况,以及更新 **MVP_generator_solution** 模版
+  * **IActivity** 和 **IFragment** 的 **initView()** , **initData()** 改为 **initView(Bundle)** , **initData(Bundle)** 针对需要在 **Activity** 被重建时恢复数据的情况(请使用全局替换减少更新的成本),以及更新 **MVP_generator_solution** 模版
   * 优化 **AppManager#getCurrentActivity** 为 **null** 的情况
   * 升级一些三方库以及 **buildToolsVersion** 的版本
   * 优化 **Demo** 返回键的图标
