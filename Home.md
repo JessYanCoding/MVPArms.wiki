@@ -7,8 +7,8 @@
 ## 特性
 * [自动生成MVP,Dagger2相关类](http://www.jianshu.com/p/56cf17ab896d)
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
-* [版本更新](#1.6)
 * [常见issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
+* [版本更新](#1.6)
 * [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
 * 通用框架,适合所有类型的项目,支持大型项目的开发,Demo的包结构直接可以拿来用
 * 全部使用`Dagger2`管理(将所有模块使用`Dagger`连接起来,绝不是简单的使用)
