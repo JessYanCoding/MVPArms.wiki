@@ -1,3 +1,9 @@
+* 「Version: 2.0.3」Friday, 26 May 2017:
+  * **IActivity** 和 **IFragment** 的 **initView()** , **initData()** 改为 **initView(Bundle)** , **initData(Bundle)** 针对需要在 **Activity** 被重建时恢复数据的情况,以及更新 **MVP_generator_solution** 
+  * 优化 **AppManager#getCurrentActivity** 为 **null** 的情况
+  * 升级一些三方库以及 **buildToolsVersion** 的版本
+  * 优化 **Demo** 返回键的图标
+
 * 「Version: 2.0.2」Thursday, 18 May 2017:
   * 删除 `arms` 包下 **AndroidManifest** 的内容
   * 优化混淆规则
