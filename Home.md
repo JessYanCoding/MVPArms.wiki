@@ -6,6 +6,7 @@
 
 ## 特性
 * [自动生成MVP,Dagger2相关类](http://www.jianshu.com/p/56cf17ab896d)
+
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
 * [常见issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
 * [版本更新](#1.6)
