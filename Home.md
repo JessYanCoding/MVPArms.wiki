@@ -14,7 +14,7 @@
 * 框架高度可自定义化,可在不修改源码的情况下对 `Retoift` `Okhttp` `RxCache` `Gson` 等框架的特有属性进行自定义化配置,可在不修改源码的情况下向 **BaseApplication** , **BaseActivity** , **BaseFragment** 的对应生命周期中插入代码
 * 全局使用 `Dagger2` 管理,独创的建造者模式 **Module** ,可实现使用 **Dagger2** 向框架任意位置注入自定义参数(将所有模块使用`Dagger`连接起来,绝不是简单的使用)
 * 全局监听整个 **App** 所有 **Activity** 以及 **Fragment** 的生命周期(包括三方库),并可向其生命周期内插入代码
-* 全局监听 `Http` **Request**(**请求参数**,**headers** ...) **Response**(**服务器返回的结果**,**Headers**,**耗时** ...)等信息(包括 `glide` 的请求),可解析json后根据状态码做相应的全局操作以及数据加密, **Cookie** 管理等操作
+* 全局监听 `Http` **Request**(**请求参数**,**headers** ...), **Response**(**服务器返回的结果**,**Headers**,**耗时** ...)等信息(包括 `Glide` 的请求),可解析json后根据状态码做相应的全局操作以及数据加密, **Cookie** 管理等操作
 * 全局管理所有 **Activity** (包括三方库的 **Activity**),可实现在整个 **App** 任意位置,退出所有 **Activity** ,以及拿到前台 **Activity** 做相应的操作(如你可以在 **App** 任何位置做弹出 **Dialog** 的操作)
 * 全局 `Rxjava` 错误处理,错误后自动重试,捕捉整个应用的所有错误
 * 全局 `UI` 自适应
