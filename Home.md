@@ -5,7 +5,7 @@
 [**MVPArt**](https://github.com/JessYanCoding/MVPArt)是一个新的**MVP**架构,适合中小型项目,旨在解决传统MVP类和接口太多,并且Presenter和View通过接口通信过于繁琐,重用Presenter代价太大等问题
 
 ## 特性
-* [自动生成MVP,Dagger2相关类](http://www.jianshu.com/p/56cf17ab896d)
+* [一键生成MVP,Dagger2相关类](https://github.com/JessYanCoding/MVPArmsTemplate)
 
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
 * [常见issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
