@@ -217,7 +217,7 @@ android {
 
 <a name="1.4.2"></a>
 #### 1.4.2 指定 Application
-> 本框架想要正常运行需要使用框架提供的 **BaseApplication** ,当然你也可以自定义一个 **Application** 继承于它,也可以不用继承,直接将 **BaseApplication** 的代码复制到你自定义的 **Application** 里(里面只有几行代码),但是我并不推荐你使用后面的两种方式,因为本框架已经向开发者提供了 [ConfigModule#injectAppLifecycle](#2.1) 方法,可在运行时动态的向 **BaseApplication** 中插入任意代码,这样即使你不需要自定义 **Application** ,也可以做到初始化自己的业务
+> 本框架想要正常运行需要使用框架提供的 **BaseApplication** ,当然你也可以自定义一个 **Application** 继承于它,也可以不用继承,直接将 **BaseApplication** 的代码复制到你自定义的 **Application** 里(里面只有几行代码),但是我并不推荐你使用后面的两种方式,因为本框架已经向开发者提供了 [ConfigModule#injectAppLifecycle](#2.1) 方法,可以在运行时动态的向 **BaseApplication** 中插入任意代码,这样即使你不需要自定义 **Application** ,也可以做到初始化自己的业务
 
 ```
 <application
