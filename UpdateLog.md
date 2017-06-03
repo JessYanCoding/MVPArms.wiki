@@ -1,5 +1,5 @@
 * 「Version: 2.0.3」Wednesday, 31 May 2017:
-  [一键生成 **MVP** , **Dagger** 相关类](https://github.com/JessYanCoding/MVPArmsTemplate)
+  * [一键生成 **MVP** , **Dagger** 相关类](https://github.com/JessYanCoding/MVPArmsTemplate)
 
 * 「Version: 2.0.3」Friday, 26 May 2017:
   * **IActivity** 和 **IFragment** 的 **initView()** , **initData()** 改为 **initView(Bundle)** , **initData(Bundle)** 针对需要在 **Activity** 被重建时恢复数据的情况 (请使用全局替换减少更新的成本) ,以及更新 **MVP_generator_solution** 模版
