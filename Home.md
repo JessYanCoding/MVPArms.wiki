@@ -216,7 +216,22 @@ android {
 ```
 
 <a name="1.4.2"></a>
-#### 1.4.2 配置Autolayout Meta
+#### 1.4.2 指定 Application
+> 本框架想要正常运行需要使用框架提供的 **BaseApplication** ,当然你也可以自定义一个 **Application** 继承于它,也可以不用继承,直接将 **BaseApplication** 的代码复制到你自定义的 **Application** 里(里面只有几行代码),但是我并不推荐你使用后面的两种方式,因为本框架已经向开发者提供了 [ConfigModule#injectAppLifecycle](#2.1) 方法,可在运行时动态的向 **BaseApplication** 中插入任意代码,这样即使你不需要自定义 **Application** ,也可以做到初始化自己的业务
+
+```
+<application
+        android:name="com.jess.arms.base.BaseApplication"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+</application>
+```
+
+<a name="1.4.3"></a>
+#### 1.4.3 配置 Autolayout
 > 使用Autolayout 自适应框架必须配置**Meta**属性及设计图的宽高,详情参考[Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout)
 
 ```
@@ -229,8 +244,8 @@ android {
             android:value="1920"/>
 ```
 
-<a name="1.4.3"></a>
-#### 1.4.3 配置Glide自定义属性
+<a name="1.4.4"></a>
+#### 1.4.4 配置Glide自定义属性
 > 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可以轻松替换图片加载框架,本框架默认提供`Glide`的自定义配置信息实现类,请在`AndroidManifest`中声明它
 
 ```
@@ -240,8 +255,8 @@ android {
             android:value="GlideModule"/>
 ```
 
-<a name="1.4.4"></a>
-#### 1.4.4 配置框架自定义属性
+<a name="1.4.5"></a>
+#### 1.4.5 配置框架自定义属性
 > 本框架使用和`Glide`相同的方式来配置自定义属性,需要在`AndroidManifest`中声明它,[**详情**](#2.1)
 
 ```
