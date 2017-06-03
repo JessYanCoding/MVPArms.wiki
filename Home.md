@@ -200,7 +200,7 @@ android {
 ```
 
 <a name="1.4"></a>
-### 1.4 配置AndroidManifest
+### 1.4 配置 AndroidManifest
 
 <a name="1.4.1"></a>
 #### 1.4.1 添加权限
@@ -245,7 +245,7 @@ android {
 ```
 
 <a name="1.4.4"></a>
-#### 1.4.4 配置Glide自定义属性
+#### 1.4.4 配置 Glide 自定义属性
 > 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可以轻松替换图片加载框架,本框架默认提供`Glide`的自定义配置信息实现类,请在`AndroidManifest`中声明它
 
 ```
