@@ -232,7 +232,7 @@ android {
 
 <a name="1.4.3"></a>
 #### 1.4.3 配置 Autolayout
-> 使用 Autolayout 自适应框架必须配置 **Meta** 属性,即设计图的宽高,详情参考[Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout),本框架并不强制你使用 AutoLayout,如果你不想使用 AutoLayout,就不要配置下面的 meta-data
+> 使用 Autolayout 自适应框架必须配置 **Meta** 属性,即设计图的宽高,详情参考 [Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout) ,本框架并不强制你使用 AutoLayout,如果你不想使用 AutoLayout,就不要配置下面的 meta-data
 
 ```
 //配置设计图的宽高,配合AutoLauout控件使用,在设计图尺寸以外的其它尺寸手机上,也能达到和设计图一样的效果
