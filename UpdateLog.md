@@ -2,7 +2,7 @@
   * [**ProgressManager**](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md) 一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度
   * **RxErrorHandler** 升级为 2.0.2 ,优化 **GlobalConfiguration** 中 **responseErrorListener** 错误处理细节
   * 优化 **ClientModule** 和 **GlobalConfigModule** 的 **Dagger** 注入方式
-  * 规范一些方法的方法名,发现方法找不到,可能是改了方法名,大部分只是把方法名首字母变为小写
+  * 规范一些方法的方法名,发现方法找不到,可能是改了方法名,大部分只是把方法名首字母改为小写
   * 优化 **PermissionUtil** ,请参照 **UserPresenter** 中请求权限的写法
   * 优化 **proguard-rules.pro** 规则
   * 优化 **App** 出现 **onLowMemory** 时的应对策略
