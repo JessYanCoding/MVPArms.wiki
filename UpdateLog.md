@@ -1,3 +1,18 @@
+* 「Version: 2.1.0」Wednesday, 14 June 2017:
+  * [ProgressManager](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md) 一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度
+  * **RxErrorHandler** 升级为 2.0.2 ,优化 **GlobalConfiguration** 中 **responseErrorListener** 错误处理细节
+  * 优化 **ClientModule** 和 **GlobalConfigModule** 的 **Dagger** 注入方式
+  * 规范一些方法的方法名,发现方法找不到,可能是改了方法名,大部分只是把方法名首字母变为小写
+  * 优化 **PermissionUtil** ,请参照 **UserPresenter** 中请求权限的写法
+  * 优化 **proguard-rules.pro** 规则
+  * 优化 **App** 出现 **onLowMemory** 时的应对策略
+  * 优化 **AdapterViewPager**
+  * 优化 **AppManager**
+  * **v2.1.0** 之后,本框架并不强制你使用 **AutoLayout**,如果你不想使用 **AutoLayout**,就不要配置 **AndroidManifest** 中的 **meta-data**,并保证项目中没有使用 **AutoView**
+  * 优化 **RequestInterceptor** ,使打印日志更加智能准确
+  * **ActivityLifecycle** 不再主动注销 **FragmentLifecycle** ,**Activity** 销毁时会自动注销
+  * 优化 **dependencies** 的结构,去除框架对 **cardview-v7** 的直接依赖
+
 * 「Version: 2.0.3」Wednesday, 31 May 2017:
   * [一键生成 **MVP** , **Dagger** 相关类](https://github.com/JessYanCoding/MVPArmsTemplate)
 
