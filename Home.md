@@ -693,7 +693,7 @@ public class GlobalConfiguration implements ConfigModule {
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
-        builder.responseErroListener((context1, e) -> {
+        builder.responseErrorListener((context1, e) -> {
                     /* 用来提供处理所有错误的监听
                        rxjava必要要使用ErrorHandleSubscriber(默认实现Subscriber的onError方法),此监听才生效 */
                     Timber.w("------------>" + e.getMessage());
