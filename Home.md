@@ -588,7 +588,7 @@ public interface UserComponent {
 
 <a name="2.4.7"></a>
 #### 2.4.7 Dagger Scope
->在上面的代码中**ActivityScope**大量出现在**Module**和**Component**中,**Dagger2**使用**Scope**限制每个**Module**中提供的对象的生命,**Dagger2**默认只提供一个`@Singleton`**Scope**即单例,本框架提供 **@ActvityScope** 和 **@FragmentScope** ,如有其他需求请自行实现,**Module**和**Component**定义相同的**Scope**后**Module**中提供的对象的生命周期会和**Component**的生命周期一样(即在**Component**生命周期内,如需使用到**Moudle**中提供的对象,只会调用一次@Provide注解的方法得到此对象)
+>在上面的代码中 **ActivityScope** 大量出现在 **Module** 和 **Component** 中,**Dagger2** 使用 **Scope** 限制每个 **Module** 中提供的对象的生命周期, **Dagger2** 默认只提供一个 `@Singleton` **Scope** 即单例,本框架提供 **@ActvityScope** 和 **@FragmentScope** ,如有其他需求请自行实现, **Module** 和 **Component** 定义相同的 **Scope** 后 **Module** 中提供的对象的生命周期会和 **Component** 的生命周期相绑定(即在 **Component** 生命周期内,如需多次使用到 **Moudle** 中提供的对象,但只会调用一次@Provide 注解的方法得到此对象)
 
 
 <a name="2.4.8"></a>
