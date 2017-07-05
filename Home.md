@@ -736,7 +736,7 @@ public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<Picas
 }
 ```
 
-* 实现**ImageCofig**使用建造者模式
+* 实现 **ImageCofig** 使用建造者模式(创建新的 **PicassoImageConfig** 适用于新项目,如果想重构之前的项目,使用其他图片加载框架,为了避免影响之前的代码,请继续使用默认提供的 **GlideImageConfig**,只用将 **GlideImageConfig** 重命名为 **PicassoImageConfig** ,继续扩展里面的属性即可)
 
 ```
 public class PicassoImageConfig extends ImageConfig{
