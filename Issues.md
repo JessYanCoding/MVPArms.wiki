@@ -8,7 +8,7 @@
 
  ```
  androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2') {
-  exclude group: 'com.google.code.findbugs'
+  exclude module: 'jsr305'
  }
 
  ```
