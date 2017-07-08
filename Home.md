@@ -7,9 +7,9 @@
 ## 特性
 * [一键生成MVP,Dagger2相关类](https://github.com/JessYanCoding/MVPArmsTemplate)
 
+* [MVPArms 学习项目](https://github.com/JessYanCoding/MVPArms/blob/master/CONTRIBUTING_APP.md)
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
 * [常见issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
-* [版本更新](#1.6)
 * [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
 * [一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md)
 * 通用框架,适合所有类型的项目,支持大型项目的开发,兼容组件化开发,可作为组件化的 **Base** 库
