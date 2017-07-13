@@ -14,7 +14,7 @@ dependencies {
 }
  ```
 
-5. `Butterknife` 找不到控件,报空指针异常,请将以下代码加入到当前 **Module** 的 **build.gradle** 中:
+5. **Butterknife** 找不到控件,报空指针异常,请将以下代码加入到当前 **Module** 的 **build.gradle** 中:
 
 ```java
 dependencies {
