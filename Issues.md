@@ -4,18 +4,27 @@
 
 3. 如果你将WEApplication重命名,在启动app时报如下错误: Unable to instantiate application com.android.tools.fd.runtime.BootstrapApplication,请将instant run 关闭即可.
 
-4. 当依赖 **Espresso** 遭遇 `Conflict with dependency 'com.google.code.findbugs:jsr305'` 错误时,请使用如下代码:
+4. 当依赖 **Espresso** 遭遇 `Conflict with dependency 'com.google.code.findbugs:jsr305'` 错误时,请将以下代码加入到当前 **Module** 的 **build.gradle** 中:
 
+ ```java
+dependencies {
+   androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2') {
+      exclude module: 'jsr305'
+   }
+}
  ```
- androidTestCompile('com.android.support.test.espresso:espresso-core:2.2.2') {
-  exclude module: 'jsr305'
- }
 
- ```
+5. `Butterknife` 找不到控件,报空指针异常,请将以下代码加入到当前 **Module** 的 **build.gradle** 中:
 
-5. 本框架 `master` 分支使用的是 **Rxjava2** ,`rx1` 分支使用的是 **Rxjava1** , `rx1` 分支以后只会修复bug,不会更新新功能,建议使用 `master` 分支,也就是 `2.x.x` 版本
+```java
+dependencies {
+   annotationProcessor 'com.jakewharton:butterknife-compiler:8.6.0'
+}
+```
+
+6. 本框架 `master` 分支使用的是 **Rxjava2** ,`rx1` 分支使用的是 **Rxjava1** , `rx1` 分支停止维护,建议使用 `master` 分支,也就是 `2.x.x` 版本
 
 
-6. 对于逻辑简单的页面可以不使用Presenter,直接在Activity或Fragment中处理逻辑,不给Activity或Fragment指定Presenter的范型即不使用Presenter,在Presenter中如果不需要处理数据,可以不提供Model(BasePresenter有一个只需要View的构造方法).
+7. 对于逻辑简单的页面可以不使用Presenter,直接在Activity或Fragment中处理逻辑,不给Activity或Fragment指定Presenter的范型即不使用Presenter,在Presenter中如果不需要处理数据,可以不提供Model(BasePresenter有一个只需要View的构造方法).
 
-7. Presenter和Model都可以无限制的重用,所以MVP的划分不需要太细粒度,稍微粗粒度一点,即不需要每个Activity或Fragment都给他划分一套MVP,可以几个Activity或Fragment使用同一个Presenter(使用同一个类不是同一个对象,这个Presenter含有可以共用的逻辑),也可一个Activity或Fragment根据不同的需求持有多个不同类型的Presenter对象,Model层同理,这样灵活使用,不仅延续了MVP的优点使项目低耦合易维护,也缓解了MVP的缺点使项目减少了很多类和接口,但是怎么划分,怎么掌握这个粒度,就需要一定的经验,这才是MVP的精髓.
+8. Presenter和Model都可以无限制的重用,所以MVP的划分不需要太细粒度,稍微粗粒度一点,即不需要每个Activity或Fragment都给他划分一套MVP,可以几个Activity或Fragment使用同一个Presenter(使用同一个类不是同一个对象,这个Presenter含有可以共用的逻辑),也可一个Activity或Fragment根据不同的需求持有多个不同类型的Presenter对象,Model层同理,这样灵活使用,不仅延续了MVP的优点使项目低耦合易维护,也缓解了MVP的缺点使项目减少了很多类和接口,但是怎么划分,怎么掌握这个粒度,就需要一定的经验,这才是MVP的精髓.
