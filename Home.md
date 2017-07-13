@@ -312,13 +312,6 @@ public class GlobalConfiguration implements ConfigModule {
     }
 
     @Override
-    public void registerComponents(Context context, IRepositoryManager repositoryManager) {
-     //使用repositoryManager可以注入一些服务
-     repositoryManager.injectRetrofitService(CommonService.class, UserService.class);//Retrofit需要的Service
-     repositoryManager.injectCacheService(CommonCache.class);//RxCache需要的Service
-    }
-
-    @Override
     public void injectAppLifecycle(Context context, List<AppDelegate.Lifecycle> lifecycles) {
      //向Application的生命周期中注入一些自定义逻辑
     }
@@ -386,9 +379,9 @@ public interface AppComponent {
 
 <a name="2.3"></a>
 ### 2.3 RepositoryManager
-> **RepositoryManager** 用来管理网络请求层,以及数据缓存层,以后可能添加数据库请求层,专门提供给**Model**层做数据处理,在`v1.5`版本前是使用**ServiceManager**和**CacheManager**来管理,在`v1.5`版本之后使用**RepositoryManager**替代
+> **RepositoryManager** 用来管理网络请求层,以及数据缓存层,以后可能添加数据库请求层,专门提供给 **Model** 层做数据处理,在 `v1.5` 版本前是使用 **ServiceManager** 和 **CacheManager** 来管理,在`v1.5`版本之后使用 **RepositoryManager** 替代
 
- * 自行定义**Retrofit Service**如下,熟练[**Retrofit**](https://github.com/square/retrofit)请忽略
+ * 自行定义 **Retrofit Service** 如下,熟练 [**Retrofit**](https://github.com/square/retrofit) 请忽略
 
 ```
 public interface CommonService {
@@ -402,7 +395,7 @@ public interface CommonService {
 ```
 
 
-* 自行定义**RxCache Provider**如下,熟练[**RxCache**](https://github.com/VictorAlbertos/RxCache)请忽略
+* 自行定义 **RxCache Provider** 如下,熟练 [**RxCache**](http://www.jianshu.com/p/b58ef6b0624b) 请忽略
 
 ```
 public interface CommonCache {
@@ -414,20 +407,7 @@ public interface CommonCache {
 
 ```
 
-* 使用 **RepositoryManager** 之前,必须在 [ConfigModule](#2.1) 中注册上面声明的组件
-
-```
-public class GlobalConfiguration implements ConfigModule {
- 
-    @Override
-    public void registerComponents(Context context, IRepositoryManager repositoryManager) {
-     //使用repositoryManager可以注入一些服务
-        repositoryManager.injectRetrofitService(CommonService.class);//Retrofit需要的Service
-        repositoryManager.injectCacheService(CommonCache.class);//RxCache需要的Service    
-    }
-```
-
-* 之后就可以在 **Model** 中正常使用这些服务
+* 在 **Model** 中使用这些服务
 
 ```
 public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
