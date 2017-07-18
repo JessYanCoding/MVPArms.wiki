@@ -312,7 +312,7 @@ public class GlobalConfiguration implements ConfigModule {
     }
 
     @Override
-    public void injectAppLifecycle(Context context, List<AppDelegate.Lifecycle> lifecycles) {
+    public void injectAppLifecycle(Context context, List<AppLifecycles> lifecycles) {
      //向Application的生命周期中注入一些自定义逻辑
     }
 
@@ -914,17 +914,17 @@ public class WEApplication extends BaseApplication {
 ```
 
 <a name="3.12"></a>
-### 3.12 AppDelegate(代理Application生命周期)
-> **AppDelegate**可以代理**Application**的生命周期,在对应的生命周期,执行对应的逻辑,因为`Java`只能单继承,而我的框架要求**Application**要继承于**BaseApplication**,所以当遇到某些三方库需要继承于它的**Application**的时候,就只有自定义**Application**继承于三方库的**Application**,再将**BaseApplication**的代码复制进去,而现在就不用再复制代码,只用在对应的生命周期调用**AppDelegate**对应的方法(Application一定要实现APP接口),并且**AppDelegate**中对应的生命周期方法可使用以下方式扩展
+### 3.12 AppDelegate(代理 Application 生命周期)
+> **AppDelegate** 可以代理 **Application**的生命周期,在对应的生命周期,执行对应的逻辑,因为 **Java** 只能单继承,所以当遇到某些三方库需要继承于它的 **Application** 的时候,就只有自定义 **Application** 并继承于三方库的 **Application**,这时就不用再继承 **BaseApplication**,只用在自定义 **Application** 中对应的生命周期调用 **AppDelegate** 对应的方法(**Application** 一定要实现 **APP** 接口),框架就能照常运行,并且 **Application** 中对应的生命周期可使用以下方式扩展
 
 
 ```
 public class GlobalConfiguration implements ConfigModule {
 
 @Override
-    public void injectAppLifecycle(Context context, List<AppDelegate.Lifecycle> lifecycles) {
-        // AppDelegate.Lifecycle 的所有方法都会在基类Application对应的生命周期中被调用,所以在对应的方法中可以扩展一些自己需要的逻辑
-        lifecycles.add(new AppDelegate.Lifecycle() {
+    public void injectAppLifecycle(Context context, List<AppLifecycles> lifecycles) {
+        // AppLifecycles 的所有方法都会在基类Application对应的生命周期中被调用,所以在对应的方法中可以扩展一些自己需要的逻辑
+        lifecycles.add(new AppLifecycles() {
             private RefWatcher mRefWatcher;//leakCanary观察器
 
             @Override
