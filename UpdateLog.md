@@ -1,3 +1,10 @@
+* 「Version: 2.1.5」Sunday, 23 July 2017:
+  * 修复 **Demo** 中出现 **Fragment** 内存泄漏的问题 (xiaobailong24)
+  * 修复 **Demo** 中出现 **findbugs:jsr305** 冲突的问题 (xiaobailong24)
+  * 优化当使用者在 **XML** 中使用 **<fragment>** 标签,静态生成 **Fragment** 时出现的兼容问题 (xiaobailong24)
+  * 优化 **proguard-rules.pro**
+  * 增加 **AppLifecycles#attachBaseContext(Context)** 方法,可以做一些 MultiDex 的初始化和插件化框架等框架的初始化,在 **ConfigModule#injectAppLifecycle(Context, List<AppLifecycles>)** 中使用
+
 * 「Version: 2.1.0」Wednesday, 14 June 2017:
   * [**ProgressManager**](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md) 一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度
   * **RxErrorHandler** 升级为 2.0.2 ,优化 **GlobalConfiguration** 中 **responseErrorListener** 错误处理细节
