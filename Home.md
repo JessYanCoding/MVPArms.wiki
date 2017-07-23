@@ -66,7 +66,7 @@ compile 'me.jessyan:arms:2.1.5' //使用Rxjava2
 
 --------------------------------------------
 
-compile 'me.jessyan:arms:1.6.3' //使用Rxjava1 (请注意 Rxjava1 的版本以后只会修复 Bug,并不会更新新功能,建议使用 Rxjava2 版本)
+compile 'me.jessyan:arms:1.6.3' //使用Rxjava1 (请注意 Rxjava1 的版本以后不再维护,建议使用 Rxjava2 版本)
 ```
 
 <a name="1.2"></a>
