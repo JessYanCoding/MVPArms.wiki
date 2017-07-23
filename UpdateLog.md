@@ -4,6 +4,10 @@
   * 优化当使用者在 **XML** 中使用 **<fragment>** 标签,静态生成 **Fragment** 时出现的兼容问题 (xiaobailong24)
   * 优化 **proguard-rules.pro**
   * 增加 **AppLifecycles#attachBaseContext(Context)** 方法,可以做一些 MultiDex 的初始化和插件化框架等框架的初始化,在 **ConfigModule#injectAppLifecycle(Context, List<AppLifecycles>)** 中使用
+  * 增加 [CONTRIBUTING_APP](https://github.com/JessYanCoding/MVPArms/blob/master/CONTRIBUTING_APP.md) 页面,收集开源的  **MVPArms** 项目,供大家学习
+  * 优化 **GlobalConfiguration** 中 配置 **ToolBar** 的模块,为了提高 **Fragment** 的兼容性,将逻辑从 onActivityCreated 移动到 onActivityStarted
+  * 优化 **Demo** 中配置 **Timber** 部分,使使用者可以将 **MVPArms** 的日志打印框架随意切换到 **Logger** 或其他日志打印框架
+  * 优化 **RequestInterceptor** ,使框架 **Http** 日志打印,可解析 **XML** 格式的结果
 
 * 「Version: 2.1.0」Wednesday, 14 June 2017:
   * [**ProgressManager**](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md) 一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度
