@@ -62,7 +62,7 @@
 <a name="1.1"></a>
 ### 1.1 导入框架
 ```
-compile 'me.jessyan:arms:2.1.0' //使用Rxjava2
+compile 'me.jessyan:arms:2.1.5' //使用Rxjava2
 
 --------------------------------------------
 
