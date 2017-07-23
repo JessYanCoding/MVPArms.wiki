@@ -1,16 +1,30 @@
 * 「Version: 2.1.5」Sunday, 23 July 2017:
   * 改善 **RepositoryManager** 的使用方式,使 **Retrofit** 和 **RxCache** 以及它们生成的 **Interface** 支持懒加载,以后不用在项目初始化时,初始化它们需要的 **Service** ,所以移除 **RepositoryManager#injectRetrofitService(Class)** , **RepositoryManager#injectCacheService(Class)** 以及 **ConfigModule#registerComponents(Context,IRepositoryManager)** 方法,但使用方式不变
-  * 增加项目启动后仍可以改变 **Retrofit** 的 **BaseUrl** 的功能,详情请查看 **Demo** 的 **GlobalConfiguration**
+  * 改善 **AppDelegate** 结构,使 **AppDelegate.Lifecycle** 改名为 **AppLifecycles**
+  * 增加 **AppLifecycles#attachBaseContext(Context)** 方法,可以做一些 MultiDex 的初始化和插件化框架等框架的初始化,在 **ConfigModule#injectAppLifecycle(Context, List<AppLifecycles>)** 中使用
+  * 增加 项目启动后仍可以改变 **Retrofit** 的 **BaseUrl** 的功能,详情请查看 **Demo** 的 **GlobalConfiguration**
+  * 增加 **RequestInterceptor** 可控制日志打印等级的功能,可使用 **GlobalConfigModule.Builder#printHttpLogLevel(RequestInterceptor.Level)** 控制框架 **Http** 信息打印的级别
   * 增加 **RepositoryManager#clearAllCache()** 方法,可清理 **RxCache** 中的所有缓存
+  * 增加 [CONTRIBUTING_APP](https://github.com/JessYanCoding/MVPArms/blob/master/CONTRIBUTING_APP.md) 页面,收集开源的  **MVPArms** 项目,供大家学习
   * 修复 **Demo** 中出现 **Fragment** 内存泄漏的问题 (xiaobailong24)
   * 修复 **Demo** 中出现 **findbugs:jsr305** 冲突的问题 (xiaobailong24)
   * 优化当使用者在 **XML** 中使用 **<fragment>** 标签,静态生成 **Fragment** 时出现的兼容问题 (xiaobailong24)
   * 优化 **proguard-rules.pro**
-  * 增加 **AppLifecycles#attachBaseContext(Context)** 方法,可以做一些 MultiDex 的初始化和插件化框架等框架的初始化,在 **ConfigModule#injectAppLifecycle(Context, List<AppLifecycles>)** 中使用
-  * 增加 [CONTRIBUTING_APP](https://github.com/JessYanCoding/MVPArms/blob/master/CONTRIBUTING_APP.md) 页面,收集开源的  **MVPArms** 项目,供大家学习
   * 优化 **GlobalConfiguration** 中 配置 **ToolBar** 的模块,为了提高 **Fragment** 的兼容性,将逻辑从 onActivityCreated 移动到 onActivityStarted
   * 优化 **Demo** 中配置 **Timber** 部分,使使用者可以将 **MVPArms** 的日志打印框架随意切换到 **Logger** 或其他日志打印框架
   * 优化 **RequestInterceptor** ,使框架 **Http** 日志打印,可解析 **XML** 格式的结果
+  * 优化 **AppManager#getCurrentActivity()** 方法,降低值为 null 的概率
+  * 提升 框架所使用的部分三方库的版本
+  * 提升 **Support-Library** 为 **v25.4.0** ,注意需要在根目录的 **build.gradle** 中加入:
+
+```java
+ allprojects {
+     repositories {
+         jcenter()
+         maven { url "https://maven.google.com" }
+     }
+ }
+```
   
 
 * 「Version: 2.1.0」Wednesday, 14 June 2017:
