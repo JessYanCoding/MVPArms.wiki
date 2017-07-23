@@ -1,5 +1,5 @@
 * 「Version: 2.1.5」Sunday, 23 July 2017:
-  * 改善 **RepositoryManager** 的使用方式,使 **Retrofit** 和 **RxCache** 以及它们生成的 **Interface** 支持懒加载,以后不用在项目初始化时,初始化它们需要的 **Service** ,所以移除 **RepositoryManager#injectRetrofitService(Class)** , ** RepositoryManager#injectCacheService(Class)** 以及 **ConfigModule#registerComponents(Context,IRepositoryManager)** 方法,使用方式不变
+  * 改善 **RepositoryManager** 的使用方式,使 **Retrofit** 和 **RxCache** 以及它们生成的 **Interface** 支持懒加载,以后不用在项目初始化时,初始化它们需要的 **Service** ,所以移除 **RepositoryManager#injectRetrofitService(Class)** , **RepositoryManager#injectCacheService(Class)** 以及 **ConfigModule#registerComponents(Context,IRepositoryManager)** 方法,使用方式不变
   * 修复 **Demo** 中出现 **Fragment** 内存泄漏的问题 (xiaobailong24)
   * 修复 **Demo** 中出现 **findbugs:jsr305** 冲突的问题 (xiaobailong24)
   * 优化当使用者在 **XML** 中使用 **<fragment>** 标签,静态生成 **Fragment** 时出现的兼容问题 (xiaobailong24)
