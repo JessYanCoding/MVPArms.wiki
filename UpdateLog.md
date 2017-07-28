@@ -1,4 +1,4 @@
-#### 「Version: 2.1.5」Sunday, 23 July 2017:
+### 「Version: 2.1.5」Sunday, 23 July 2017:
   * 改善 **RepositoryManager** 的使用方式,使 **Retrofit** 和 **RxCache** 以及它们生成的 **Interface** 支持懒加载,以后不用在项目初始化时,初始化它们需要的 **Service** ,所以移除 **RepositoryManager#injectRetrofitService(Class)** , **RepositoryManager#injectCacheService(Class)** 以及 **ConfigModule#registerComponents(Context,IRepositoryManager)** 方法,但使用方式不变
   * 改善 **AppDelegate** 结构,使 **AppDelegate.Lifecycle** 改名为 **AppLifecycles**
   * 增加 **AppLifecycles#attachBaseContext(Context)** 方法,可以做一些 MultiDex 的初始化和插件化框架等框架的初始化,在 **ConfigModule#injectAppLifecycle(Context, List<AppLifecycles>)** 中使用
@@ -27,7 +27,7 @@
 ```
   
 
-* 「Version: 2.1.0」Wednesday, 14 June 2017:
+### 「Version: 2.1.0」Wednesday, 14 June 2017:
   * [**ProgressManager**](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md) 一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度
   * **RxErrorHandler** 升级为 2.0.2 ,优化 **GlobalConfiguration** 中 **responseErrorListener** 错误处理细节
   * 优化 **ClientModule** 和 **GlobalConfigModule** 的 **Dagger** 注入方式
@@ -42,37 +42,37 @@
   * **ActivityLifecycle** 不再主动注销 **FragmentLifecycle** ,**Activity** 销毁时会自动注销
   * 优化 **dependencies** 的结构,去除框架对 **cardview-v7** 的直接依赖
 
-* 「Version: 2.0.3」Wednesday, 31 May 2017:
+### 「Version: 2.0.3」Wednesday, 31 May 2017:
   * [一键生成 **MVP** , **Dagger** 相关类](https://github.com/JessYanCoding/MVPArmsTemplate)
 
-* 「Version: 2.0.3」Friday, 26 May 2017:
+### 「Version: 2.0.3」Friday, 26 May 2017:
   * **IActivity** 和 **IFragment** 的 **initView()** , **initData()** 改为 **initView(Bundle)** , **initData(Bundle)** 针对需要在 **Activity** 被重建时恢复数据的情况 (请使用全局替换减少更新的成本) ,以及更新 **MVP_generator_solution** 模版
   * 优化 **AppManager#getCurrentActivity** 为 **null** 的情况
   * 升级一些三方库以及 **buildToolsVersion** 的版本
   * 优化 **Demo** 返回键的图标
 
-* 「Version: 2.0.2」Thursday, 18 May 2017:
+### 「Version: 2.0.2」Thursday, 18 May 2017:
   * 删除 `arms` 包下 **AndroidManifest** 的内容
   * 优化混淆规则
   * 使用 `RxErrorHandler` v2.0.1
   * 修复 **GlobalConfigModule#addInterceptor** 奔溃的 Bug
   * 修复 **FragmentDelegateImpl** 在 **Activity** 横竖屏切换时崩溃的 Bug
 
-* 「Version: 2.0.1」Saturday, 6 May 2017:
+### 「Version: 2.0.1」Saturday, 6 May 2017:
   * 优化 **ActivityDelegateImpl** 和 **FragmentDelegateImpl**,**Presenter** 在 `Activity.setContentView()` 之前实例化
   * 优化 **Demo**
 
-* 「Version: 2.0.0」Thursday, 4 May 2017:
+### 「Version: 2.0.0」Thursday, 4 May 2017:
   * 将框架提升至`Rxjava2`, `1.x` 以后只会修复bug,不会更新新功能,建议使用 `2.x`
 
-* 「Version: 1.6.3」Thursday, 4 May 2017:
+### 「Version: 1.6.3」Thursday, 4 May 2017:
   * 修复 **FragmentDelegateImpl** unbind执行多次的bug
 
-* 「Version: 1.6.2」Thursday, 4 May 2017:
+### 「Version: 1.6.2」Thursday, 4 May 2017:
   * 修复 **FragmentDelegateImpl** 序列化失败的bug
   * 修复 **FragmentDelegateImpl** unbind执行多次的bug
 
-* 「Version: 1.6.0」Tuesday, 2 May 2017:
+### 「Version: 1.6.0」Tuesday, 2 May 2017:
   * [近期的更新内容汇总成一篇文章](http://www.jianshu.com/p/75a5c24174b2)
   * 删除**ImageModule**,**ImageLoader** 通过 **GlobalConfigModule** 配置图片加载方式
   * `Retoift` `Okhttp` `RxCache` `Gson` 等框架可以通过[**GlobalConfigModule**](https://github.com/JessYanCoding/MVPArms/wiki#3.1) 自定义配置它们特有的属性
@@ -81,59 +81,59 @@
   * 在 **AppComponent** 中增加 **extras**,用来存取一些整个App公用的数据,切勿大量存放大容量数据
   * [**ConfigModule**](https://github.com/JessYanCoding/MVPArms/wiki#2.1) 可以向 **Activity** 或 **Fragment** 中注入一些公用逻辑,比如增加 **ToolBar** ,不用再通过继承的方式添加这些公用逻辑
 
-* 「Version: 1.5.2」Wednesday, 26 April 2017:
+### 「Version: 1.5.2」Wednesday, 26 April 2017:
   * 修复**Demo**中,**CurrentActivity**为**null**时报错的Bug
 
-* 「Version: 1.5.2」Tuesday, 25 April 2017:
+### 「Version: 1.5.2」Tuesday, 25 April 2017:
   * **GlobeConfigModule**改名为**GlobalConfigModule**,**GlobeHttpHandler**改名为**GlobalHttpHandler**
   * 新增**App**接口,自定义**Application**必须实现于**App**接口
 
-* 「Version: 1.5.1」Monday, 24 April 2017:
+### 「Version: 1.5.1」Monday, 24 April 2017:
   * 增加[**AppDelegate**](https://github.com/JessYanCoding/MVPArms/wiki#3.12),将**Application**相关的生命周期逻辑可配置和扩展
   * 将**BaseApplication**的逻辑抽到**AppDelegate**中,删除**WeApplication**
   * 优化**UiUtils**,删除里面的静态Context
 
-* 「Version: 1.5」Thursday, 13 April 2017:
+### 「Version: 1.5」Thursday, 13 April 2017:
   * 允许`Glide`使用`Okhttp`作为网络请求层,这样日志拦截器也可以监听图片请求的所有参数和状态
   * 优化**RequestInterceptor**打印日志的结构,使网络接口的监听更加清晰
   * 改变框架配置信息的[配置方式](https://github.com/JessYanCoding/MVPArms/wiki#3.1),使用继承**ConfigModule**并在**AndroidManifest**声明的方式,和`Glide`的方式一致
   * 使用**RepositoryManager**替代**ServiceManager**和**CacheManager**,删除**WeActivity**和**WeFragment**,以后直接继承**BaseActivity**和**BaseFragment**,将**AppComponent**放入**arm**包中
 
 
-* 「Version: 1.2.5」Friday, 7 April 2017:
+### 「Version: 1.2.5」Friday, 7 April 2017:
   * 使用**AnnotationProcessor**代替**APT**
   * Demo使用**lambda**
   * 更新**Support**库和一些三方库
   * 调整**Config.gradle**的结构
   * 修复Demo加载更多时,刷新整个页面的Bug
 
-* 「Version: 1.2.4」Wednesday, 15 March 2017:
+### 「Version: 1.2.4」Wednesday, 15 March 2017:
   * 修复**GlobeHttpHandler.EMPTY**返回为**null**的**Bug**
 
-* 「Version: 1.2.4」Tuesday, 21 February 2017:
+### 「Version: 1.2.4」Tuesday, 21 February 2017:
   * 将管理Activity的代码从**BaseActivity**中抽到**ActivityLifecycle**中统一管理
 
-* 「Version: 1.2.3」Monday, 20 February 2017:
+### 「Version: 1.2.3」Monday, 20 February 2017:
   * 修复**UserItemHolder**中,**Glide**引起的内存泄露问题
 
-* 「Version: 1.2.3」Friday, 17 February 2017:
+### 「Version: 1.2.3」Friday, 17 February 2017:
   * **ImageLoader**增加取消执行中的任务和清理缓存功能
 
-* 「Version: 1.2.2」Tuesday, 17 January 2017:
+### 「Version: 1.2.2」Tuesday, 17 January 2017:
   * 优化缓存目录分类,每个库分配一个独立的本地缓存文件夹,比如`RxCache`和`Glide`的缓存文件夹是分开的
   * 修复Demo本地缓存不可用的问题
   * Demo启动后加载第一个页面时,将默认不使用本地缓存修改为默认使用
 
-* 「Version: 1.2.1」Wednesday, 28 December 2016:
+### 「Version: 1.2.1」Wednesday, 28 December 2016:
   * 修复因为**GlideImageConfig**的getTransformation()方法返回为**Transformation**,导致`Glide`调错**transform**重载方法,不能显示裁剪图片的Bug
 
-* 「Version: 1.2.1」Tuesday, 27 December 2016:
+### 「Version: 1.2.1」Tuesday, 27 December 2016:
   * 将`RxPermission`更新到0.9.1,之前的版本构建RxPermission只用传入context,它内部实现请求权限的方式是通过打开一个透明的**Activity**,通过这个**Activity**请求权限,请求成功后会finish,现在优化后是通过内部持有的**Fragment**绑定到请求的**Activity**,实现请求权限,所以现在`RxPermission`,不再是单例,并且要想拿到`RxPermission`对象,必须通过构造函数传入当前的**Activity**,这点要注意一下
 
-* 「Version: 1.2.1」Monday, 26 December 2016:
+### 「Version: 1.2.1」Monday, 26 December 2016:
   * 简化[版本更新](https://github.com/JessYanCoding/MVPArms/wiki#1.6)方式
 
-* 「Version: 1.2.1」Sunday, 25 December 2016:
+### 「Version: 1.2.1」Sunday, 25 December 2016:
   * 优化**UserModule**的注入方式,所有页面的注入方式以*UserActivity*的**MVP**为准
   * 优化**AppComponent**中所有单例类的注入方式
   * 新增[**GlobeConfigModule**](https://github.com/JessYanCoding/MVPArms/wiki#3.1),使用*Builder*模式管理应用的所有配置信息并通过`Dagger`的方式注入给需要的地方
