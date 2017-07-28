@@ -1,4 +1,4 @@
-### 「Version: 2.1.5」Sunday, 23 July 2017:
+## 「Version: 2.1.5」Sunday, 23 July 2017:
   * 改善 **RepositoryManager** 的使用方式,使 **Retrofit** 和 **RxCache** 以及它们生成的 **Interface** 支持懒加载,以后不用在项目初始化时,初始化它们需要的 **Service** ,所以移除 **RepositoryManager#injectRetrofitService(Class)** , **RepositoryManager#injectCacheService(Class)** 以及 **ConfigModule#registerComponents(Context,IRepositoryManager)** 方法,但使用方式不变
   * 改善 **AppDelegate** 结构,使 **AppDelegate.Lifecycle** 改名为 **AppLifecycles**
   * 增加 **AppLifecycles#attachBaseContext(Context)** 方法,可以做一些 MultiDex 的初始化和插件化框架等框架的初始化,在 **ConfigModule#injectAppLifecycle(Context, List<AppLifecycles>)** 中使用
