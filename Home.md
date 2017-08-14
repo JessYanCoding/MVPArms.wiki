@@ -702,10 +702,12 @@ Observable
 
 <a name="3.4"></a>
 ### 3.4 切换图片请求框架 
-> 本框架默认使用`Glide`实现图片加载功能,使用**ImagerLoader**提供统一的接口,**ImagerLoader**使用策略模式和建造者模式,可以动态切换图片框架(比如说切换成`Picasso`),并且加载图片时传入的参数也可以随意扩展(loadImage方法在需要扩展参数时,调用端也不需要改动,全部通过Builder扩展,比如你想让内部的图片加载框架,清除缓存你只需要定义个boolean字段,内部根据这个字段if|else,其他操作同理)
+> 本框架默认使用`Glide`实现图片加载功能,使用**ImagerLoader**提供统一的接口,**ImagerLoader**使用策略模式和建造者模式,可以动态切换图片请求框架(比如说切换成`Picasso`),并且加载图片时传入的参数也可以随意扩展(loadImage方法在需要扩展参数时,调用端也不需要改动,全部通过Builder扩展,比如你想让内部的图片加载框架,清除缓存你只需要定义个boolean字段,内部根据这个字段if|else,其他操作同理)
 
-* 使用**ImageLoader**必须传入一个实现了**BaseImageLoaderStrategy**接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy**,实现时必须指定一个继承自**ImageConfig**的实现类,使用建造者模式,可以储存一些信息,比如**URL**,
-**ImageView**,**Placeholder**等,可以不断的扩展,供图片加载框架使用
+* ! 本框架默认提供了 **GlideImageLoaderStrategy** 和 **ImageConfigImpl** 简单实现了图片加载逻辑,方便快速使用,但开发中难免会遇到复杂的使用场景,所以本框架推荐即使不切换图片请求框架继续使用 **Glide** ,也请按照下面的方法,自行实现图片加载策略,因为默认实现的 **GlideImageLoaderStrategy** 是直接打包进框架的,如果是远程依赖,当遇到满足不了需求的情况,你将不能扩展里面的逻辑
+
+* 使用 **ImageLoader** 必须传入一个实现了 **BaseImageLoaderStrategy** 接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy** ,实现时必须指定一个继承自 **ImageConfig** 的实现类,使用建造者模式,可以储存一些信息,比如 **URL** ,
+ **ImageView** , **Placeholder** 等,可以不断的扩展,供图片加载框架使用
 
 ```
 public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<PicassoImageConfig> {
@@ -718,7 +720,7 @@ public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<Picas
 }
 ```
 
-* 实现 **ImageCofig** 使用建造者模式(创建新的 **PicassoImageConfig** 适用于新项目,如果想重构之前的项目,使用其他图片加载框架,为了避免影响之前的代码,请继续使用默认提供的 **GlideImageConfig**,只用将 **GlideImageConfig** 重命名为 **PicassoImageConfig** ,继续扩展里面的属性即可)
+* 实现 **ImageCofig** 使用建造者模式(创建新的 **PicassoImageConfig** 适用于新项目,如果想重构之前的项目,使用其他图片加载框架,为了避免影响之前的代码,请继续使用默认提供的 **ImageConfigImpl** 或者你之前自行实现的 **ImageConfig** ,并可继续扩展里面的属性)
 
 ```
 public class PicassoImageConfig extends ImageConfig{
@@ -773,7 +775,7 @@ public class PicassoImageConfig extends ImageConfig{
 }
 ```
 
-* 在**App**刚刚启动初始化时通过[**GlobalConfigModule**](#3.1)传入上面扩展的**PicassoImageLoaderStrategy**,也可以在**App**运行期间通过**AppComponent**拿到**ImageLoader**对象后, **setLoadImgStrategy(new PicassoImageLoaderStrategy)** 替换之前的实现(默认使用`Glide`)
+* 在 **App** 刚刚启动初始化时通过 [**GlobalConfigModule**](#3.1) 传入上面扩展的 **PicassoImageLoaderStrategy** ,也可以在 **App** 运行期间通过 **AppComponent** 拿到 **ImageLoader** 对象后, **setLoadImgStrategy(new PicassoImageLoaderStrategy)** 替换之前的实现(默认使用 `Glide`)
 
 ```
 方法一: 通过GlobalConfigModule传入
@@ -796,7 +798,7 @@ mApplication
 mApplication
 	.getAppComponent()
 	.imageLoader()
-	.loadImage(mApplication, GlideImageConfig
+	.loadImage(mApplication, PicassoImageConfig
                 .builder()
                 .url(data.getAvatarUrl())
                 .imagerView(mAvater)
