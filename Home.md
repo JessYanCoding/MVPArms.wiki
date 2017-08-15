@@ -829,12 +829,18 @@ mApplication
 > 本框架使用[RxPermissions](https://github.com/tbruyelle/RxPermissions)用于权限管理(适配android6.0),并提供PermissionUtil工具类一行代码实现权限请求.[适配Android6.0权限管理详解](http://www.jianshu.com/p/a51593817825)
 
 ```java
-PermissionUtil.launchCamera(new RequestPermission() {
+PermissionUtil.launchCamera(new PermissionUtil.RequestPermission() {
             @Override
             public void onRequestPermissionSuccess() {
                 launchCapture();//请求权限成功后做一些操作
             }
-        }, mRxPermissions, mRootView, mErrorHandler);
+            
+            @Override
+            public void onRequestPermissionFailure() {
+                mRootView.showMessage("Request permissons failure");
+            }
+
+        }, mRxPermissions, mErrorHandler);
 ```
 
 <a name="3.10"></a>
