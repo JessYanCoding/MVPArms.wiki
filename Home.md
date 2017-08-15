@@ -61,7 +61,7 @@
 
 <a name="1.1"></a>
 ### 1.1 导入框架
-```
+```gradle
 compile 'me.jessyan:arms:2.1.5' //使用Rxjava2
 
 --------------------------------------------
@@ -75,7 +75,7 @@ compile 'me.jessyan:arms:1.6.3' //使用Rxjava1 (请注意 Rxjava1 的版本以�
 
 
 
-```
+```gradle
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 apply from: "config.gradle" //这里表示引用config.gradle文件
 buildscript {
@@ -98,14 +98,12 @@ allprojects {
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
-
-
 ```
 <a name="1.2.1"></a>
 #### 1.2.1 使用config.build
 > 因为在顶级**build.gradle**中引用了它,所以在整个项目的所有**build.gradle**中都可以使用**rootProject.xxx**来使用它里面的内容
 
-```
+```gradle
 dependencies {
     compile fileTree(dir: 'libs', include: ['*.jar'])
     testCompile rootProject.ext.dependencies["junit"]
@@ -121,7 +119,7 @@ dependencies {
 ```
 > 也可以使用它来管理一些项目的信息,这样有多个module也可以直接使用同一个信息
 
-```
+```gradle
 android {
     compileSdkVersion rootProject.ext.android["compileSdkVersion"]
     buildToolsVersion rootProject.ext.android["buildToolsVersion"]
@@ -149,7 +147,7 @@ android {
 #### 1.3.1 依赖Dagger2
 > 本框架全部使用Dagger2管理,所以必须依赖Dagger2,找到app的**build.gradle**,加入如下代码
 
-```
+```gradle
 apply plugin: 'com.android.application'
 
 buildscript {
@@ -172,7 +170,7 @@ dependencies {
 
 * 在项目根目录的 **Build.gradle** 中依赖 **Lambda插件**
 
-```
+```gradle
 buildscript {
     repositories {
         jcenter()
@@ -188,7 +186,7 @@ buildscript {
 
 * 在 **app** 的 **Build.gradle** 中引入 **Lambda** 插件
 
-```
+```gradle
 apply plugin: 'me.tatarka.retrolambda'
 
 android {
@@ -207,7 +205,7 @@ android {
 
 <a name="1.4.1"></a>
 #### 1.4.1 添加权限
-```
+```xml
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
@@ -222,7 +220,7 @@ android {
 #### 1.4.2 指定 Application
 > 本框架想要正常运行需要使用框架提供的 **BaseApplication** ,当然你也可以自定义一个 **Application** 继承于它,也可以不用继承,直接将 **BaseApplication** 的代码复制到你自定义的 **Application** 里(里面只有几行代码),但是我并不推荐你使用后面的两种方式,因为本框架已经向开发者提供了 [ConfigModule#injectAppLifecycle](#2.1) 方法,可以在运行时动态的向 **BaseApplication** 中插入任意代码,这样即使你不需要自定义 **Application** ,也可以做到初始化自己的业务
 
-```
+```xml
 <application
         android:name="com.jess.arms.base.BaseApplication"
         android:allowBackup="true"
@@ -237,7 +235,7 @@ android {
 #### 1.4.3 配置 Autolayout
 > 使用 Autolayout 自适应框架必须配置 **Meta** 属性,即设计图的宽高,详情参考 [Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout) ,本框架并不强制你使用 AutoLayout,如果你不想使用 AutoLayout,就不要配置下面的 meta-data
 
-```
+```xml
 //配置设计图的宽高,配合AutoLauout控件使用,在设计图尺寸以外的其它尺寸手机上,也能达到和设计图一样的效果
         <meta-data
             android:name="design_width"
@@ -251,7 +249,7 @@ android {
 #### 1.4.4 配置 Glide 自定义属性
 > 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可以轻松替换图片加载框架,本框架默认提供`Glide`的自定义配置信息实现类,请在`AndroidManifest`中声明它
 
-```
+```xml
  <!--glide配置-->
         <meta-data
             android:name="com.jess.arms.widget.imageloader.glide.GlideConfiguration"
@@ -262,7 +260,7 @@ android {
 #### 1.4.5 配置框架自定义属性
 > 本框架使用和`Glide`相同的方式来配置自定义属性,需要在`AndroidManifest`中声明它,[**详情**](#2.1)
 
-```
+```xml
 <!--arms配置-->
         <meta-data
             android:name="me.jessyan.mvparms.demo.app.GlobalConfiguration"
@@ -303,7 +301,7 @@ android {
 * 新建一个类继承自 `ConfigModule` ,并在 **AndroidManifest** 中声明
 
 
-```
+```java
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
@@ -330,7 +328,7 @@ public class GlobalConfiguration implements ConfigModule {
 ```
 
 
-```
+```xml
 <application>
      <!--arms配置-->
      <meta-data
@@ -347,7 +345,7 @@ public class GlobalConfiguration implements ConfigModule {
 > **Application**生命周期是和**App**是一样的,所以适合提供一些单例对象,本框架使用`Dagger2`管理,使用**AppComponent**来提供全局所有的单例对象,所以需要自定义一个**Application**继承自**BaseApplication**,即可在**App**的任何地方,通过**BaseApplication**的**getAppComponent()**方法,拿到**AppComponent**里面声明的所有单例对象
 
 
-```
+```java
 @Singleton
 @Component(modules = {AppModule.class, ClientModule.class, GlobalConfigModule.class})
 public interface AppComponent {
@@ -384,7 +382,7 @@ public interface AppComponent {
 
  * 自行定义 **Retrofit Service** 如下,熟练 [**Retrofit**](https://github.com/square/retrofit) 请忽略
 
-```
+```java
 public interface CommonService {
 
     String HEADER_API_VERSION = "Accept: application/vnd.github.v3+json";
@@ -398,7 +396,7 @@ public interface CommonService {
 
 * 自行定义 **RxCache Provider** 如下,熟练 [**RxCache**](http://www.jianshu.com/p/b58ef6b0624b) 请忽略
 
-```
+```java
 public interface CommonCache {
 
     @LifeCache(duration = 2, timeUnit = TimeUnit.MINUTES)
@@ -410,7 +408,7 @@ public interface CommonCache {
 
 * 在 **Model** 中通过 **RepositoryManager#obtainRetrofitService()** 或 **RepositoryManager#obtainCacheService()** 使用这些服务
 
-```
+```java
 public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
         Observable<List<User>> users = mRepositoryManager.obtainRetrofitService(UserService.class)
                 .getUsers(lastIdQueried, USERS_PER_PAGE);
@@ -437,7 +435,7 @@ public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
 #### 2.4.1 Contract
 > 这里根据`Google`官方的**MVP**项目,可以在**Contract**中定义**MVP**的接口,便于管理,此框架无需定义**Presenter**接口,所以**Contract**只定义**Model**和**View**的接口
 
-```
+```java
 public interface UserContract {
 	//对于经常使用的关于UI的方法可以定义到IView中,如显示隐藏进度条,和显示文字消息
     interface View extends IView {
@@ -456,7 +454,7 @@ public interface UserContract {
 #### 2.4.2 View
 > 一般让 **Activity** 或 **Fragment** 实现 **Contract** 中定义的 **View** 接口,供 **Presenter** 调用对应方法操作 **UI** , **BaseActivity** 默认注入 **Presenter** ,如想使用 **Presenter** ,必须指定 **Presenter** 的范型(虽然只可以指定一个范型,但是可以自行生成并持有多个 **Presenter** ,达到重用的目的),和实现**setupActivityComponent** 来提供 **Presenter** 需要的 [**Component**](#2.4.6) 和 [**Module**](#2.4.5)(如这个页面逻辑简单并不需要 **Presenter** ,那就不指定范型,也不实现方法)
 
-```
+```java
 public class UserActivity extends BaseActivity<UserPresenter> implements UserContract.View {
 
     @Override
@@ -485,7 +483,7 @@ public class UserActivity extends BaseActivity<UserPresenter> implements UserCon
 #### 2.4.3 Model
 > **Model** 实现 **Contract** 的 **Model** 接口,并且继承 **BaseModel** ,然后通过 [**IRepositoryManager**](#2.3) 拿到需要的 **Service** 和 **Cache** 为 **Presenter** 提供需要的数据(是否使用缓存请自行选择)
 
-```
+```java
 @ActivityScope
 public class UserModel extends BaseModel implements UserContract.Model{
     
@@ -509,7 +507,7 @@ public class UserModel extends BaseModel implements UserContract.Model{
 #### 2.4.4 Presenter
 > **Presenter**在**MVP**中的大部分的作用为通过从**Model**层接口获取数据,在调用**View**层接口显示数据,首先实现**BasePresenter**,指定**Model**和**View**的范型,注意一定要指定**Contract**中定义的接口,**Presenter**需要的**Model**和**View**,都使用**Dagger2**注入,这样即解藕又方便测试,[怎么注入?](#2.4.2)
 
-```
+```java
 @ActivityScope
 public class UserPresenter extends BasePresenter<UserContract.Model, UserContract.View> {
 
@@ -527,7 +525,7 @@ public class UserPresenter extends BasePresenter<UserContract.Model, UserContrac
 #### 2.4.5 MVP Module
 > 这里的**Module**提供当前业务逻辑对应的**View**和**Model**接口([**Contract**](#2.4.1)中定义的接口)的实现类,**Model**需要[**AppComponent**](#2.2)中提供的[**RepositoryManager**](#2.3)来实现网络请求和缓存,所以需要通过[**Component**](#2.4.6)依赖**AppComponent**来拿到这个对象
 
-```
+```java
 @Module
 public class UserModule {
     private UserContract.View view;
@@ -559,7 +557,7 @@ public class UserModule {
 #### 2.4.6 MVP Component
 > 这里需要注意的是此**Component**必须依赖[**AppComponent**](#2.2),这样才能提供**Model**需要的[**RepositoryManager**](#2.3),提供inject()方法就能将[**Module**](#2.4.5)及[**AppComponent**](#2.2)中提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
 
-```
+```java
 @ActivityScope
 @Component(modules = UserModule.class,dependencies = AppComponent.class)
 public interface UserComponent {
@@ -586,7 +584,7 @@ public interface UserComponent {
 
 * GlobalConfigModule 需依赖于 [ConfigModule](#2.1) 使用
 
-```
+```java
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
@@ -613,7 +611,7 @@ public class GlobalConfiguration implements ConfigModule {
 ### 3.2 全局捕捉Http请求和响应
 > 在[**全局配置类**](#3.1)中通过GlobalConfigModule.Builder.globalHttpHandler()方法传入**GlobalHttpHandler**
 
-```
+```java
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
@@ -671,7 +669,7 @@ public class GlobalConfiguration implements ConfigModule {
 ### 3.3 全局错误处理及发生错误时重新执行
 > 如果需要使用**Rxjava**的全局错误处理,需在[**全局配置类**](#3.1)中通过GlobalConfigModule.Builder.responseErroListener()方法传入**ResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
 
-```
+```java
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
@@ -687,7 +685,7 @@ public class GlobalConfiguration implements ConfigModule {
 
 * 在**Rxjava**中使用
 
-```			
+```java			
 Observable
 .just(1)
 .retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
@@ -709,7 +707,7 @@ Observable
 * 使用 **ImageLoader** 必须传入一个实现了 **BaseImageLoaderStrategy** 接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy** ,实现时必须指定一个继承自 **ImageConfig** 的实现类,使用建造者模式,可以储存一些信息,比如 **URL** ,
  **ImageView** , **Placeholder** 等,可以不断的扩展,供图片加载框架使用
 
-```
+```java
 public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<PicassoImageConfig> {
 	 @Override
     public void loadImage(Context ctx, PicassoImageConfig config) {
@@ -722,7 +720,7 @@ public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<Picas
 
 * 实现 **ImageCofig** 使用建造者模式(创建新的 **PicassoImageConfig** 适用于新项目,如果想重构之前的项目,使用其他图片加载框架,为了避免影响之前的代码,请继续使用默认提供的 **ImageConfigImpl** 或者你之前自行实现的 **ImageConfig** ,并可继续扩展里面的属性)
 
-```
+```java
 public class PicassoImageConfig extends ImageConfig{
 
     private PicassoImageConfig(Buidler builder) {
@@ -777,7 +775,7 @@ public class PicassoImageConfig extends ImageConfig{
 
 * 在 **App** 刚刚启动初始化时通过 [**GlobalConfigModule**](#3.1) 传入上面扩展的 **PicassoImageLoaderStrategy** ,也可以在 **App** 运行期间通过 **AppComponent** 拿到 **ImageLoader** 对象后, **setLoadImgStrategy(new PicassoImageLoaderStrategy)** 替换之前的实现(默认使用 `Glide`)
 
-```
+```java
 方法一: 通过GlobalConfigModule传入
 public class GlobalConfiguration implements ConfigModule {
     @Override
@@ -830,7 +828,7 @@ mApplication
 ### 3.9 权限管理(适配Android6.0权限管理)
 > 本框架使用[RxPermissions](https://github.com/tbruyelle/RxPermissions)用于权限管理(适配android6.0),并提供PermissionUtil工具类一行代码实现权限请求.[适配Android6.0权限管理详解](http://www.jianshu.com/p/a51593817825)
 
-```
+```java
 PermissionUtil.launchCamera(new RequestPermission() {
             @Override
             public void onRequestPermissionSuccess() {
@@ -846,7 +844,7 @@ PermissionUtil.launchCamera(new RequestPermission() {
 * 在build.gradle中配置
 
 
-```
+```gradle
 android {
 
     buildTypes {
@@ -871,7 +869,7 @@ android {
 
 *  在代码中使用(比如在application中做一些初始化设置)
 
-```
+```java
 public class WEApplication extends BaseApplication {
 
 @Override
@@ -893,7 +891,7 @@ public class WEApplication extends BaseApplication {
 
 * 远程遥控通过`EventBus`post **Message**实现,通过不同的what区分不同的方法和**Handler**同理,可以根据自己的需求适当的在**AppManager**中添加对应的方法
 
-```
+```java
    /**
      * 通过eventbus post事件,远程遥控执行对应方法
      */
@@ -921,7 +919,7 @@ public class WEApplication extends BaseApplication {
 > **AppDelegate** 可以代理 **Application**的生命周期,在对应的生命周期,执行对应的逻辑,因为 **Java** 只能单继承,所以当遇到某些三方库需要继承于它的 **Application** 的时候,就只有自定义 **Application** 并继承于三方库的 **Application**,这时就不用再继承 **BaseApplication**,只用在自定义 **Application** 中对应的生命周期调用 **AppDelegate** 对应的方法(**Application** 一定要实现 **APP** 接口),框架就能照常运行,并且 **Application** 中对应的生命周期可使用以下方式扩展
 
 
-```
+```java
 public class GlobalConfiguration implements ConfigModule {
 
 @Override
