@@ -246,18 +246,7 @@ android {
 ```
 
 <a name="1.4.4"></a>
-#### 1.4.4 配置 Glide 自定义属性
-> 本框架默认使用`Glide`加载图片,但提供一个管理器`ImageLoader`提供统一接口,使用策略者模式可以轻松替换图片加载框架,本框架默认提供`Glide`的自定义配置信息实现类,请在`AndroidManifest`中声明它
-
-```xml
- <!--glide配置-->
-        <meta-data
-            android:name="com.jess.arms.widget.imageloader.glide.GlideConfiguration"
-            android:value="GlideModule"/>
-```
-
-<a name="1.4.5"></a>
-#### 1.4.5 配置框架自定义属性
+#### 1.4.4 配置框架自定义属性
 > 本框架使用和`Glide`相同的方式来配置自定义属性,需要在`AndroidManifest`中声明它,[**详情**](#2.1)
 
 ```xml
