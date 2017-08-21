@@ -12,7 +12,7 @@
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
 * [常见issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
 * [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
-* [一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md)
+* [一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager)
 * 通用框架,适合所有类型的项目,支持大型项目的开发,兼容组件化开发,可作为组件化的 **Base** 库
 * 框架高度可自定义化,可在不修改框架源码的情况下对 **Retoift** **Okhttp** **RxCache** **Gson** 等框架的特有属性进行自定义化配置,可在不修改框架源码的情况下向 **BaseApplication** , **BaseActivity** , **BaseFragment** 的对应生命周期中插入代码
 * 全局使用 **Dagger2** 管理,独创的建造者模式 **Module** ,可实现使用 **Dagger2** 向框架任意位置注入自定义参数(将所有模块使用
@@ -947,4 +947,4 @@ public class GlobalConfiguration implements ConfigModule {
 
 <a name="3.13"></a>
 ### 3.13 ActivityDelegate 和 FragmentDelegate
-> 这里实现的思想太牛逼,所以请看我写的[文章](http://www.jianshu.com/p/75a5c24174b2)
+> 这里实现的思想太牛逼,所以请看我写的 [文章](http://www.jianshu.com/p/75a5c24174b2)
