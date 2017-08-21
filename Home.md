@@ -1,8 +1,9 @@
 # MVPArms
 ## 概述
-**MVPArms**是一个整合了大量主流开源项目的Android Mvp快速搭建框架,其中包含`Dagger2`,`Retrofit`,`Rxjava`以及`RxLifecycle `,`RxCache`等`Rx`系三方库,并且提供`UI`自适应方案,本框架将它们结合起来,并全部使用`Dagger2`管理并提供给开发者使用,使用本框架开发你的项目就意味着你已经拥有一个**MVP**+**Dagger2**+**Retrofit**+**Rxjava**项目
+**MVPArms** 是一个整合了大量主流开源项目的 **Android MVP** 快速搭建框架,其中包含 **Dagger2** , **Retrofit** , **Rxjava** 以及 **RxLifecycle** , **RxCache** 等 **Rx** 系三方库,并且提供 **UI** 自适应方案,本框架将它们结合起来,并全部使用 **Dagger2**
+ 管理并提供给开发者使用,使用本框架开发你的项目就意味着你已经拥有一个 **MVP** + **Dagger2** + **Retrofit** + **Rxjava** 项目
 
-[**MVPArt**](https://github.com/JessYanCoding/MVPArt)是一个新的**MVP**架构,适合中小型项目,旨在解决传统MVP类和接口太多,并且Presenter和View通过接口通信过于繁琐,重用Presenter代价太大等问题
+[**MVPArt**](https://github.com/JessYanCoding/MVPArt) 是一个新的 **MVP** 架构,适合中小型项目,旨在解决传统 **MVP** 类和接口太多,并且 **Presenter** 和 **View** 通过接口通信过于繁琐,重用 **Presenter** 代价太大等问题
 
 ## 特性
 * [一键生成MVP,Dagger2相关类](https://github.com/JessYanCoding/MVPArmsTemplate)
@@ -13,10 +14,11 @@
 * [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
 * [一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md)
 * 通用框架,适合所有类型的项目,支持大型项目的开发,兼容组件化开发,可作为组件化的 **Base** 库
-* 框架高度可自定义化,可在不修改框架源码的情况下对 `Retoift` `Okhttp` `RxCache` `Gson` 等框架的特有属性进行自定义化配置,可在不修改框架源码的情况下向 **BaseApplication** , **BaseActivity** , **BaseFragment** 的对应生命周期中插入代码
-* 全局使用 `Dagger2` 管理,独创的建造者模式 **Module** ,可实现使用 `Dagger2` 向框架任意位置注入自定义参数(将所有模块使用`Dagger2`连接起来,绝不是简单的使用)
+* 框架高度可自定义化,可在不修改框架源码的情况下对 **Retoift** **Okhttp** **RxCache** **Gson** 等框架的特有属性进行自定义化配置,可在不修改框架源码的情况下向 **BaseApplication** , **BaseActivity** , **BaseFragment** 的对应生命周期中插入代码
+* 全局使用 **Dagger2** 管理,独创的建造者模式 **Module** ,可实现使用 **Dagger2** 向框架任意位置注入自定义参数(将所有模块使用
+ **Dagger2** 连接起来,绝不是简单的使用)
 * 全局监听整个 **App** 所有 **Activity** 以及 **Fragment** 的生命周期(包括三方库),并可向其生命周期内插入代码
-* 全局监听 `Http` **Request**(**请求参数**,**headers** ...), **Response**(**服务器返回的结果**,**Headers**,**耗时** ...)等信息(包括 `Glide` 的请求),可解析json后根据状态码做相应的全局操作以及数据加密, **Cookie** 管理等操作
+* 全局监听 **Http** **Request**(**请求参数**,**headers** ...), **Response**(**服务器返回的结果**,**Headers**,**耗时** ...)等信息(包括 `Glide` 的请求),可解析json后根据状态码做相应的全局操作以及数据加密, **Cookie** 管理等操作
 * 全局管理所有 **Activity** (包括三方库的 **Activity**),可实现在整个 **App** 任意位置,退出所有 **Activity** ,以及拿到前台 **Activity** 做相应的操作(如你可以在 **App** 任何位置做弹出 **Dialog** 的操作)
 * 全局 `Rxjava` 错误处理,错误后自动重试,捕捉整个应用的所有错误
 * 全局 `UI` 自适应
