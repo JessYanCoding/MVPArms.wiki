@@ -34,8 +34,8 @@
 <img src="https://github.com/JessYanCoding/MVPArms/raw/master/image/package.png" width="50%" height="50%">
 
 ## 开发须知
-* 开发者需要具有一定的`Android`开发能力
-* 开发者必须有使用`Dagger2`,`Rxjava`,`Retrofit`的经验,没使用过也必须了解,不然很难使用
+* 开发者需要具有一定的 **Android** 开发能力
+* 开发者必须有使用 **Dagger2** , **Rxjava** , **Retrofit** 的经验,没使用过也必须了解,不然很难使用
 
 ## Libraries简介
 1. [`Mvp`Google官方出品的`Mvp`架构项目，含有多个不同的架构分支(此为Dagger分支).](https://github.com/googlesamples/android-architecture/tree/todo-mvp-dagger/)
