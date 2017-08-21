@@ -6,7 +6,7 @@
 [**MVPArt**](https://github.com/JessYanCoding/MVPArt) 是一个新的 **MVP** 架构,适合中小型项目,旨在解决传统 **MVP** 类和接口太多,并且 **Presenter** 和 **View** 通过接口通信过于繁琐,重用 **Presenter** 代价太大等问题
 
 ## 特性
-* [一键生成MVP,Dagger2相关类](https://github.com/JessYanCoding/MVPArmsTemplate)
+* [一键生成 MVP , Dagger2 相关类](https://github.com/JessYanCoding/MVPArmsTemplate)
 
 * [MVPArms 学习项目](https://github.com/JessYanCoding/MVPArms/blob/master/CONTRIBUTING_APP.md)
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
@@ -15,7 +15,7 @@
 * [一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager)
 * [以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl](https://github.com/JessYanCoding/RetrofitUrlManager)
 * 通用框架,适合所有类型的项目,支持大型项目的开发,兼容组件化开发,可作为组件化的 **Base** 库
-* 框架高度可自定义化,可在不修改框架源码的情况下对 **Retoift** **Okhttp** **RxCache** **Gson** 等框架的特有属性进行自定义化配置,可在不修改框架源码的情况下向 **BaseApplication** , **BaseActivity** , **BaseFragment** 的对应生命周期中插入代码
+* 框架高度可自定义化,可在不修改框架源码的情况下对 **Retoift** , **Okhttp** , **RxCache** , **Gson** 等框架的特有属性进行自定义化配置,可在不修改框架源码的情况下向 **BaseApplication** , **BaseActivity** , **BaseFragment** 的对应生命周期中插入代码
 * 全局使用 **Dagger2** 管理,独创的建造者模式 **Module** ,可实现使用 **Dagger2** 向框架任意位置注入自定义参数(将所有模块使用
  **Dagger2** 连接起来,绝不是简单的使用)
 * 全局监听整个 **App** 所有 **Activity** 以及 **Fragment** 的生命周期(包括三方库),并可向其生命周期内插入代码
