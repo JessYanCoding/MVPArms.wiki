@@ -10,7 +10,7 @@
 
 * [MVPArms 学习项目](https://github.com/JessYanCoding/MVPArms/blob/master/CONTRIBUTING_APP.md)
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
-* [常见issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
+* [常见 Issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
 * [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
 * [一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager)
 * [以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl](https://github.com/JessYanCoding/RetrofitUrlManager)
@@ -798,7 +798,7 @@ mApplication
 
 <a name="3.5"></a>
 ### 3.5 AndroidEventBus Tag
->本框架使用`AndroidEventBus`实现事件总线,此框架使用注解标记目标方法,统一将Tag的常量写到**EventBusTag**接口中,便于管理,如果要在当前对象中使用`AndroidEventBus`请在需要使用的**Activity**,**Fragment**,**Presenter**中重写`useEventBus()`,返回**true**代表使用,默认返回**true**
+>本框架使用 **AndroidEventBus** 实现事件总线,此框架使用注解标记目标方法,统一将 **Tag** 的常量写到 **EventBusTag** 接口中,便于管理,如果要在当前对象中使用 **AndroidEventBus** 请在需要使用的 **Activity** , **Fragment** , **Presenter** 中重写  **useEventBus()** ,返回 **true** 代表使用,默认返回 **true** ,为什么 **MVPArms** 使用 **AndroidEventBus** 而不是  **greenrobot** 的 **EventBus** ,请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49)
 
 <a name="3.6"></a>
 ### 3.6 AutoLayout组件
