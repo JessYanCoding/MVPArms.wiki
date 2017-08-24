@@ -2,8 +2,9 @@
   * [**RetrofitUrlManager**](https://github.com/JessYanCoding/RetrofitUrlManager) 以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl
   * 提升 **Android SDK** 以及 **buildTools** 到最新的 26 (Oreo)
   * 提升 **Android Support Library** 到 v26.0.1
-  * 提升 框架所使用的部分三方库的版本(**ButterKnife** v8.7.0 -> v8.8.1 , **Rxjava2** v2.1.1 -> 2.1.3)
+  * 提升 框架所使用的部分三方库的版本(**Rxjava2** v2.1.1 -> 2.1.3)
   * 提升 **Glide** 到 v4.0.0 ,注意 v4.0.0 后不需要在 **AndroidManifest** 中声明 **GlideModule** 的 **meta-data**
+  * 提升 **ButterKnife** 到 v8.8.1,注意 v8.8.0 后需调用 **ButterKnife.setDebug(true)** (建议在  **AppLifecycles#onCreate(Application)** 中调用),**ButterKnife** 才会打印提示日志
   * 更名 **UiUtils** 为 **ArmsUtils**
   * 更名 **CharactorHandler** 为 **CharacterHandler**
   * 更名 **GlideImageConfig** 为 **ImageConfigImpl** ,建议在项目中自行实现 **BaseImageLoaderStrategy** 和 **ImageConfig** 替换现有策略,因为默认提供的 **GlideImageLoaderStrategy** 只是为了快速使用 **Glide** ,实现比较简单,如果遇到复杂场景将无能为力,我为什么设计 **ImageLoader** ? 感觉比直接调用 **Glide** 复杂多了? 如果你直接使用 **Glide** 请求图片,当等你从 **Glide** v3.0 升到 v4.0 (或者更换图片请求框架)时,看着满项目报的红,你就知道为什么我要多封装一层,而不是直接调用
