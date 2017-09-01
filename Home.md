@@ -920,7 +920,7 @@ public class WEApplication extends BaseApplication {
 ```java
    Message msg = new Message();
    msg.what = 0;
-   AppManager.post(msg); like EventBus
+   AppManager.post(msg); //like EventBus
 ```
 
 <a name="3.12"></a>
