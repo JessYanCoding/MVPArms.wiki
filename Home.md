@@ -872,19 +872,21 @@ android {
 *  在代码中使用(比如在application中做一些初始化设置)
 
 ```java
-public class WEApplication extends BaseApplication {
-
 @Override
-    public void onCreate() {
-		if (BuildConfig.LOG_DEBUG) {//Timber日志打印
+    public void injectAppLifecycle(Context context, List<AppLifecycles> lifecycles) {
+        lifecycles.add(new AppLifecycles() {
+      
+            @Override
+            public void onCreate(Application application) {
+                if (BuildConfig.LOG_DEBUG) {//Timber日志打印
 		            Timber.plant(new Timber.DebugTree());
 		        }
 		if (BuildConfig.USE_CANARY) {//leakCanary内存泄露检查
 		            LeakCanary.install(this);
 		        }
-     } 
-}
-
+            }
+        });
+    }
 ```
 <a name="3.11"></a>
 ### 3.11 AppManager(管理所有的Activity)
