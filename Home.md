@@ -164,7 +164,7 @@ buildscript {
 }
 
 dependencies {
-    annotationProcessor(rootProject.ext.dependencies["butterknife-compiler"] //butterknife 插件,很多人因为没加这个而报错,切记!!!
+    annotationProcessor rootProject.ext.dependencies["butterknife-compiler"] //butterknife 插件,很多人因为没加这个而报错,切记!!!
     annotationProcessor rootProject.ext.dependencies["dagger2-compiler"]//依赖插件, annotationProcessor 是 AndroidStudio 自带并用来替换 APT 
     provided rootProject.ext.dependencies["javax.annotation"]//dagger2必须依赖jsr250 annotation
 }
