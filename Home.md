@@ -465,13 +465,14 @@ public class UserActivity extends BaseActivity<UserPresenter> implements UserCon
     }
 
     @Override
-    protected View initView() {
-        return LayoutInflater.from(this).inflate(R.layout.activity_user, null, false);
+    public int initView(Bundle savedInstanceState) {
+        return R.layout.activity_user;
     }
 
     @Override
     protected void initData() {
-       }
+
+    }
 }
 ```
 
