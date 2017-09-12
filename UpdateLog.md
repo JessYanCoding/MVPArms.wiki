@@ -1,6 +1,6 @@
 ## 「Version: 2.2.3」Tuesday, 12 September 2017:
   * 提升 **Android Support Library** 到 v26.0.2
-  * 重构 **AppManager** ,增加 **AppManager#getTopActivity()**, **AppManager#killAll(Class[])**, **AppManager#killAll(String...)** 等方法,使 **AppManager** 更加强大
+  * 重构 **AppManager** ,增加 **AppManager#getTopActivity()**, **AppManager#killAll(Class[])**, **AppManager#killAll(String...)** 等方法,使 **AppManager** 更加强大,详细用法,请查看源码注释
   * 增加 **AppManager.HandleListener** 接口,可扩展和遥控 **AppManager** 的更多功能,使用方法请参考 [Wiki](https://github.com/JessYanCoding/MVPArms/wiki#3.11) 以及 [Demo](https://github.com/JessYanCoding/MVPArms/commit/a4dedbaaef4ba147ef25fcada8e4ac13ce40ed1f)
   * 重构 框架使用 **RxLifecycle** 的部分,使用 **CallBacks** 加 **接口** 的方式替代之前继承 **RxLifecycle** 的 **Activity/Fragment** 的方式(这里可以学习下 **CallBacks** 的用法),以后自定义 **BaseActivity** ,不再需要继承于 **RxLifecycle** 的 **Activity/Fragment** ,只需要实现 **Lifecycleable** 接口即可拥有 **RxLifecycle** 的特性,突破 **Java** 单继承的限制,当遇到需要继承多个三方库的 **Activity/Fragment** 时,不再尴尬(也许你没看懂这里什么意思,没事,当遇到了相应的问题你就知道为什么这样设计了)
   * 增加 **ActivityLifecycleable/FragmentLifecycleable** 接口,**Activity/Fragment** 只需要实现此接口,即可拥有 **RxLifecycle** 的特性,不在像之前需要根据不同类型的 **Activity/Fragment** 继承不同类型的 **RxLifecycle** 提供的 **Activity/Fragment**
