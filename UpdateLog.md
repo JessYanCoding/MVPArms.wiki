@@ -7,6 +7,8 @@
   * 增加 **RxLifecycleUtils** 工具类,替代 **RxUtils#bindToLifecycle(IView)** ,使用此类即可使用 **RxLifecycle** 的特性,详细用法请查看 **Demo**
   * 移除 **com.trello.rxlifecycle2:rxlifecycle-components:x.y.z** ,此 **Module** 下的所有内容,使用一个 **Lifecycleable** 接口即可代替
   * 优化 **GlobalConfiguration** ,使结构更加清晰
+  * 优化代码风格
+  * 添加开源许可
 
 ## 「Version: 2.2.0」Thursday, 24 August 2017:
 > 请注意!由于本次更新,更正了某些类名或者包名,导致引用的地方都会报错,这时请你就别傻乎乎的一个个去改了,使用 **Android Studio** 自带的全局替换功能,**Mac** 快捷键为 **Cmd + Shift + R** , **Windows** 为 **Ctrl + Shift + R** ,如果改了键或者使用其他系统,请自行在 **Setting -> Kepmap** 中搜索 **Replace in path**
