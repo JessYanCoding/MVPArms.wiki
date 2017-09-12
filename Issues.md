@@ -1,13 +1,15 @@
 1. **Dagger** 前缀的类为 **Dagger2** 使用 **Apt** 自动生成的,如果缺失的话,先把报错的部分注释掉,然后编译下项目,**Dagger** 前缀的类就自动生成了,这个时候打开注释就可以了,具体用法请参照 **Dagger2** 的文档.
 
-2. **MVPArms** 为什么使用 [AndroidEventBus](https://github.com/hehonghui/AndroidEventBus) 
+2. **Github** 的代码会领先于 **Jcenter** 远程库,作为下一个版本的新特性,所以会发现在 **Github** 最新的 **Demo** 上使用最新的远程库版本,会出现不兼容的情况,如果你想继续使用新特性就使用本地库,如果只想使用远程库,请进入 [这里](https://github.com/JessYanCoding/MVPArms/releases) 查看对应版本的 **Demo** ,也可以使用 **git checkout tag**
+
+3. **MVPArms** 为什么使用 [AndroidEventBus](https://github.com/hehonghui/AndroidEventBus) 
  而不是 **greenrobot** 的 [EventBus](https://github.com/greenrobot/EventBus) ,请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49)
 
-3. 第一次启动 **app** 时,冷启动会白屏很久,这并不是因为本框架导致的,是因为 **Instant Run** 在 **Debug** 模式下会在第一次启动时部署一些资源,如果签名打 **Release** 安装包则不会出现冷启动很慢的情况,所以不用担心影响用户体验.
+4. 第一次启动 **app** 时,冷启动会白屏很久,这并不是因为本框架导致的,是因为 **Instant Run** 在 **Debug** 模式下会在第一次启动时部署一些资源,如果签名打 **Release** 安装包则不会出现冷启动很慢的情况,所以不用担心影响用户体验.
 
-4. 在启动 **app** 时报如下错误: `Unable to instantiate application com.android.tools.fd.runtime.BootstrapApplication`,请将 **Instant Run** 关闭即可.
+5. 在启动 **app** 时报如下错误: `Unable to instantiate application com.android.tools.fd.runtime.BootstrapApplication`,请将 **Instant Run** 关闭即可.
 
-5. 当依赖 **Espresso** 遭遇 `Conflict with dependency 'com.google.code.findbugs:jsr305'` 错误时,请将以下代码加入到当前 **Module** 的 **build.gradle** 中:
+6. 当依赖 **Espresso** 遭遇 `Conflict with dependency 'com.google.code.findbugs:jsr305'` 错误时,请将以下代码加入到当前 **Module** 的 **build.gradle** 中:
 
  ```java
 dependencies {
@@ -17,7 +19,7 @@ dependencies {
 }
  ```
 
-6. **Butterknife** 找不到控件,报空指针异常,请将以下代码加入到当前 **Module** 的 **build.gradle** 中:
+7. **Butterknife** 找不到控件,报空指针异常,请将以下代码加入到当前 **Module** 的 **build.gradle** 中:
 
 ```java
 dependencies {
@@ -25,11 +27,11 @@ dependencies {
 }
 ```
 
-7. 本框架 **master** 分支使用的是 **Rxjava2** ,**rx1** 分支使用的是 **Rxjava1** , **rx1** 分支停止维护,建议使用 **master** 分支,也就是 **2.x.x** 版本
+8. 本框架 **master** 分支使用的是 **Rxjava2** ,**rx1** 分支使用的是 **Rxjava1** , **rx1** 分支停止维护,建议使用 **master** 分支,也就是 **2.x.x** 版本
 
 
-8. 对于逻辑简单的页面可以不使用 **Presenter**,直接在 **Activity** 或 **Fragment** 中处理逻辑,不给 **Activity** 或 **Fragment** 指定 **Presenter** 的范型即不使用 **Presenter**,在 **Presenter** 中如果不需要处理数据,可以不提供
+9. 对于逻辑简单的页面可以不使用 **Presenter**,直接在 **Activity** 或 **Fragment** 中处理逻辑,不给 **Activity** 或 **Fragment** 指定 **Presenter** 的范型即不使用 **Presenter**,在 **Presenter** 中如果不需要处理数据,可以不提供
  **Model**(**BasePresenter** 有一个只需要 **View** 的构造方法).
 
-9. **Presenter** 和 **Model** 都可以无限制的重用,所以 **MVP** 的划分不需要太细粒度,稍微粗粒度一点,即不需要每个 **Activity** 或
+10. **Presenter** 和 **Model** 都可以无限制的重用,所以 **MVP** 的划分不需要太细粒度,稍微粗粒度一点,即不需要每个 **Activity** 或
  **Fragment** 都给他划分一套 **MVP**,可以几个 **Activity** 或 **Fragment** 使用同一个 **Presenter**(使用同一个类不是同一个对象,这个 **Presenter** 含有可以共用的逻辑),也可一个 **Activity** 或 **Fragment** 根据不同的需求持有多个不同类型的 **Presenter** 对象,**Model** 层同理,这样灵活使用,不仅延续了 **MVP** 的优点使项目低耦合易维护,也缓解了 **MVP** 的缺点使项目减少了很多类和接口,但是怎么划分,怎么掌握这个粒度,就需要一定的经验,这才是 **MVP** 的精髓.
