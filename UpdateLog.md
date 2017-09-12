@@ -1,3 +1,9 @@
+## 「Version: 2.2.3」Tuesday, 12 September 2017:
+  * 重构 框架使用 **RxLifecycle** 的部分,使用 **CallBacks** 加 **接口** 的方式替代之前继承 **RxLifecycle** 的 **Activity/Fragment** 的方式(这里可以学习下 **CallBacks** 的用法),以后自定义 **BaseActivity** ,不再需要继承于 **RxLifecycle** 的 **Activity/Fragment** ,只需要实现 **Lifecycleable** 接口即可拥有 **RxLifecycle** 的特性,突破 **Java** 单继承的限制,当遇到需要继承多个三方库的 **Activity/Fragment** 时,不再尴尬(也许你没看懂这里什么意思,没事,当遇到了相应的问题你就知道为什么这样设计了)
+  * 增加 **ActivityLifecycleable/FragmentLifecycleable** 接口,**Activity/Fragment** 只需要实现此接口,即可拥有 **RxLifecycle** 的特性,不在像之前需要根据不同类型的 **Activity/Fragment** 继承不同类型的 **RxLifecycle** 提供的 **Activity/Fragment**
+  * 增加 **RxLifecycleUtils** 工具类,替代 **RxUtils#bindToLifecycle(IView)** ,使用此类即可使用 **RxLifecycle** 的特性,详细用法请查看 **Demo**
+  * 移除 **com.trello.rxlifecycle2:rxlifecycle-components:x.y.z** ,此 **Module** 下的所有内容,使用一个 **Lifecycleable** 接口即可代替
+
 ## 「Version: 2.2.0」Thursday, 24 August 2017:
 > 请注意!由于本次更新,更正了某些类名或者包名,导致引用的地方都会报错,这时请你就别傻乎乎的一个个去改了,使用 **Android Studio** 自带的全局替换功能,**Mac** 快捷键为 **Cmd + Shift + R** , **Windows** 为 **Ctrl + Shift + R** ,如果改了键或者使用其他系统,请自行在 **Setting -> Kepmap** 中搜索 **Replace in path**
   * [**RetrofitUrlManager**](https://github.com/JessYanCoding/RetrofitUrlManager) 以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl
