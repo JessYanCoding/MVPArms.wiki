@@ -782,7 +782,7 @@ public class GlobalConfiguration implements ConfigModule {
     }
 }
 
-方法二: 拿到AppComponent中的ImagerLoader,通过方法传入
+方法二: 拿到AppComponent中的 ImageLoader,通过方法传入
 mApplication
 	.getAppComponent()
 	.imageLoader()
