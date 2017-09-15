@@ -813,7 +813,7 @@ mApplication
 
 <a name="3.7"></a>
 ### 3.7 自定义PopupWindow
-> 框架提供一个建造者模式的自定义**PopupWindow**组件**CustomPopupWindow**,自己实现布局后就可以直接使用这个实现**PopupWindow**,使用建造者模式,随意扩展自定义参数
+> 框架提供一个使用建造者模式的自定义 **PopupWindow** 组件: **CustomPopupWindow**,自己实现布局后就可以直接使用这个类实现**PopupWindow**,使用建造者模式,随意扩展自定义参数
 
 <a name="3.8"></a>
 ### 3.8 快速实现RecycleView
