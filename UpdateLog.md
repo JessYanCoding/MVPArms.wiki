@@ -1,4 +1,4 @@
-## 「Version: 2.2.3」Tuesday, 12 September 2017:
+## 「Version: 2.2.3」Tuesday, 12 September 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.2.0...v2.2.3)
   * 提升 **Android Support Library** 到 v26.0.2
   * 重构 **AppManager** ,增加 **AppManager#getTopActivity()**, **AppManager#killAll(Class[])**, **AppManager#killAll(String...)** 等方法,使 **AppManager** 更加强大,详细用法,请查看源码注释
   * 增加 **AppManager.HandleListener** 接口,可扩展和遥控 **AppManager** 的更多功能,使用方法请参考 [Wiki](https://github.com/JessYanCoding/MVPArms/wiki#3.11) 以及 [Demo](https://github.com/JessYanCoding/MVPArms/commit/a4dedbaaef4ba147ef25fcada8e4ac13ce40ed1f)
