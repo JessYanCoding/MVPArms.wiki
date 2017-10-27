@@ -10,7 +10,7 @@
   * 优化代码风格
   * 添加开源许可
 
-## 「Version: 2.2.0」Thursday, 24 August 2017:
+## 「Version: 2.2.0」Thursday, 24 August 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.1.5...v2.2.0)
 > 请注意!由于本次更新,更正了某些类名或者包名,导致引用的地方都会报错,这时请你就别傻乎乎的一个个去改了,使用 **Android Studio** 自带的全局替换功能,**Mac** 快捷键为 **Cmd + Shift + R** , **Windows** 为 **Ctrl + Shift + R** ,如果改了键或者使用其他系统,请自行在 **Setting -> Kepmap** 中搜索 **Replace in path**
   * [**RetrofitUrlManager**](https://github.com/JessYanCoding/RetrofitUrlManager) 以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl
   * 提升 **Android SDK** 以及 **buildTools** 到最新的 26 (Oreo)
@@ -29,7 +29,7 @@
   * 优化 **Demo UserModel** 中,请求数据的逻辑
 
 
-## 「Version: 2.1.5」Sunday, 23 July 2017:
+## 「Version: 2.1.5」Sunday, 23 July 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.1.0...v2.1.5)
   * 改善 **RepositoryManager** 的使用方式,使 **Retrofit** 和 **RxCache** 以及它们生成的 **Interface** 支持懒加载,以后不用在项目初始化时,初始化它们需要的 **Service** ,所以移除 **RepositoryManager#injectRetrofitService(Class)** , **RepositoryManager#injectCacheService(Class)** 以及 **ConfigModule#registerComponents(Context,IRepositoryManager)** 方法,但使用方式不变
   * 改善 **AppDelegate** 结构,使 **AppDelegate.Lifecycle** 改名为 **AppLifecycles**
   * 增加 **AppLifecycles#attachBaseContext(Context)** 方法,可以做一些 MultiDex 的初始化和插件化框架等框架的初始化,在 **ConfigModule#injectAppLifecycle(Context, List<AppLifecycles>)** 中使用
@@ -58,7 +58,7 @@
 ```
   
 
-## 「Version: 2.1.0」Wednesday, 14 June 2017:
+## 「Version: 2.1.0」Wednesday, 14 June 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.0.3...v2.1.0)
   * [**ProgressManager**](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md) 一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度
   * **RxErrorHandler** 升级为 2.0.2 ,优化 **GlobalConfiguration** 中 **responseErrorListener** 错误处理细节
   * 优化 **ClientModule** 和 **GlobalConfigModule** 的 **Dagger** 注入方式
