@@ -99,7 +99,7 @@ buildscript {
 allprojects {
     repositories {
         jcenter()
-        maven { url "https://jitpack.io" }//rxcahche 需要 jitpack 仓库
+        maven { url "https://jitpack.io" }//RxCache 需要 jitpack 仓库
         maven { url "https://maven.google.com" }//Support-library 需要 Google 仓库
         google() //AndroidStudio v3.0 可以使用 google() 替代 maven { url "https://maven.google.com" }
     }
@@ -167,9 +167,8 @@ buildscript {
 }
 
 dependencies {
-    annotationProcessor rootProject.ext.dependencies["butterknife-compiler"] //butterknife 插件,很多人因为没加这个而报错,切记!!!
+    annotationProcessor rootProject.ext.dependencies["butterknife-compiler"] //Butterknife 插件,很多人因为没加这个而报错,切记!!!
     annotationProcessor rootProject.ext.dependencies["dagger2-compiler"]//依赖插件, annotationProcessor 是 AndroidStudio 自带并用来替换 APT 
-    provided rootProject.ext.dependencies["javax.annotation"]//dagger2必须依赖jsr250 annotation
 }
 
 ```
@@ -201,7 +200,7 @@ apply plugin: 'me.tatarka.retrolambda'
 
 android {
 
-    compileOptions {//这里就算你使用 AndroidStuido v3.0, 也需要配置以下参数
+    compileOptions {//就算你使用 AndroidStuido v3.0, 也需要配置以下参数
         targetCompatibility JavaVersion.VERSION_1_8
         sourceCompatibility JavaVersion.VERSION_1_8
     }
