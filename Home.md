@@ -91,7 +91,8 @@ buildscript {
         jcenter()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:2.3.3'
+        //classpath 'com.android.tools.build:gradle:2.3.3'//Android Studio v2.3.3
+        classpath 'com.android.tools.build:gradle:3.0.0' //Android Studio v3.0
     }
 }
 
@@ -100,6 +101,7 @@ allprojects {
         jcenter()
         maven { url "https://jitpack.io" }//rxcahche 需要 jitpack 仓库
         maven { url "https://maven.google.com" }//Support-library 需要 Google 仓库
+        google() //AndroidStudio v3.0 可以使用 google() 替代 maven { url "https://maven.google.com" }
     }
 }
 
@@ -174,7 +176,7 @@ dependencies {
 
 <a name="1.3.2"></a>
 #### 1.3.2 使用Lambda
-> 本框架的 **Demo** ,默认使用 `Lambda` ,如你不想使用 `Lambda` ,请忽略以下的配置
+> 本框架的 **Demo** , 默认使用 `Lambda`, 如你不想使用 `Lambda` 或使用 AndroidStudio v3.0 (兼容 java8), 请忽略以下的配置
 
 * 在项目根目录的 **Build.gradle** 中依赖 **Lambda插件**
 
@@ -199,7 +201,7 @@ apply plugin: 'me.tatarka.retrolambda'
 
 android {
 
-    compileOptions {
+    compileOptions {//这里就算你使用 AndroidStuido v3.0, 也需要配置以下参数
         targetCompatibility JavaVersion.VERSION_1_8
         sourceCompatibility JavaVersion.VERSION_1_8
     }
