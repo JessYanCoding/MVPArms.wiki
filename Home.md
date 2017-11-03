@@ -72,8 +72,6 @@
 ```gradle
 compile 'me.jessyan:arms:2.3.1' //使用Rxjava2, 已兼容 AndroidStudio v3.0
 
-compile 'me.jessyan:arms:2.2.3' //使用Rxjava2
-
 --------------------------------------------
 
 compile 'me.jessyan:arms:1.6.3' //使用Rxjava1 (请注意 Rxjava1 的版本以后不再维护,建议使用 Rxjava2 版本)
