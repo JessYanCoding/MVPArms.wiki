@@ -2,7 +2,7 @@
 1. **Dagger** 前缀的类为 **Dagger2** 使用 **Apt** 自动生成的,如果缺失的话,先把报错的部分注释掉,然后编译下项目,**Dagger** 前缀的类就自动生成了,这个时候打开注释就可以了,具体用法请参照 **Dagger2** 的文档.   
 
 <a name="2"></a>   
-2. **Github** 仓库的最新代码会领先于 **Jcenter** 远程库,具有下一个版本的新特性,所以会发现在 **Github** 仓库里最新的 **Demo** 上使用最新的远程库版本,会出现版本不兼容的情况,这时请进入 [这里](https://github.com/JessYanCoding/MVPArms/releases) 查看对应的版本并下载下来删除 **arms Module** 后,将 **Demo** 依赖对应版本的远程库即可使用,也可以直接使用 **git checkout (对应的版本号, 如 v2.2.0)** 切换到对应版本的代码
+2. **Github** 仓库的最新代码会领先于 **Jcenter** 远程库,具有下一个版本的新特性,所以会发现在 **Github** 仓库里最新的 **Demo** 上使用最新的远程库版本,会出现版本不兼容的情况,这时请进入 [这里](https://github.com/JessYanCoding/MVPArms/releases) 查看对应的版本并下载下来删除 **arms Module** 后,将 **Demo** 依赖对应版本的远程库即可使用,也可以直接使用 **git checkout (对应的版本号, 如 v2.2.0)** 切换到对应版本的 **Release** 代码
 
 <a name="3"></a>
 3. **MVPArms** 为什么使用 [AndroidEventBus](https://github.com/hehonghui/AndroidEventBus) 
