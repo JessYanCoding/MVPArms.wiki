@@ -1,5 +1,6 @@
 <a name="2.3.1"></a>
 ## 「Version: 2.3.1」Friday, 3 November 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.2.3...v2.3.1)
+> 之前引入旧版本的项目需要调整后才能兼容 **v2.3.1**, 请注意 _**向下兼容警告**_
   * 兼容 **Android Studio v3.0** 以及 **Android Gradle Plugin v3.0**
   * 支持 **Android Gradle Plugin v3.0** 的一些特性
   * 支持 **Lifecycles of Architecture Components**, 在 **Presenter** 和 **Model** 中可直接使用 **Architecture Components** 提供的生命周期组件, 可与 **Activity** 和 **Fragment** 的生命周期做绑定
