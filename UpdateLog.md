@@ -20,6 +20,7 @@
   * 修复 **BadParcelableException** 的问题
   * 修复 **AppManager#appExit()** 在进程未被杀死时释放资源的问题
 
+<a name="2.2.3"></a>
 ## 「Version: 2.2.3」Tuesday, 12 September 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.2.0...v2.2.3)
   * 提升 **Android Support Library** 到 v26.0.2
   * 重构 **AppManager** ,增加 **AppManager#getTopActivity()**, **AppManager#killAll(Class[])**, **AppManager#killAll(String...)** 等方法,使 **AppManager** 更加强大,详细用法,请查看源码注释
@@ -32,6 +33,7 @@
   * 优化代码风格
   * 添加开源许可
 
+<a name="2.2.0"></a>
 ## 「Version: 2.2.0」Thursday, 24 August 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.1.5...v2.2.0)
 > 请注意!由于本次更新,更正了某些类名或者包名,导致引用的地方都会报错,这时请你就别傻乎乎的一个个去改了,使用 **Android Studio** 自带的全局替换功能,**Mac** 快捷键为 **Cmd + Shift + R** , **Windows** 为 **Ctrl + Shift + R** ,如果改了键或者使用其他系统,请自行在 **Setting -> Kepmap** 中搜索 **Replace in path**
   * [**RetrofitUrlManager**](https://github.com/JessYanCoding/RetrofitUrlManager) 以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl
