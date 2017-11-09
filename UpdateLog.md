@@ -1,3 +1,24 @@
+## 「Version: 2.3.1」Thursday, 9 November 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.2.3...v2.3.1)
+  * 兼容 **Android Studio v3.0** 以及 **Android Gradle Plugin v3.0**
+  * 支持 **Android Gradle Plugin v3.0** 的一些特性
+  * 支持 **Lifecycles of Architecture Components**, 在 **Presenter** 和 **Model** 中可直接使用 **Architecture Components** 提供的生命周期组件与 **Activity** 和 **Fragment** 的生命周期做绑定
+  * 增加 **Cache** 和 **LruCache**, 以存储一些框架必需的数据
+  * 增加 **shouldShowRequestPermissionRationale** 方法到 **RequestPermission** 接口中, 当请求权限时用户选择不再询问则会回调此方法(这里需要旧版本作出调整)
+  * 优化 **RxCacheConfiguration** 配置 **RxCache** 的方式(这里需要旧版本作出调整)
+  * 提升 **RxErrorHandler** 到 v2.1.0(支持背压)
+  * 提升 **RxLifecycle** 到 v2.2.0
+  * 提升 **RxJava2** 到 v2.1.6
+  * 提升 **Gson** 到 v2.8.2
+  * 提升 **Leakcanary** 到 v1.5.4
+  * 提升 **Android Support Library** 到 v26.1.0
+  * 提升 **Okhttp** 到 v3.9.0
+  * 提升 **retrofit-url-manager** 到 v1.1.0
+  * 提升 **Progressmanager** 到 v1.5.0
+  * 提升 **Glide** 到 v4.2.0
+  * 提升 **Dagger** 到 v2.12
+  * 修复 **BadParcelableException** 的问题
+  * 修复 **AppManager#appExit()** 在进程未被杀死时释放资源的问题
+
 ## 「Version: 2.2.3」Tuesday, 12 September 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.2.0...v2.2.3)
   * 提升 **Android Support Library** 到 v26.0.2
   * 重构 **AppManager** ,增加 **AppManager#getTopActivity()**, **AppManager#killAll(Class[])**, **AppManager#killAll(String...)** 等方法,使 **AppManager** 更加强大,详细用法,请查看源码注释
