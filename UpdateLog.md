@@ -2,7 +2,7 @@
 ## 「Version: 2.3.1」Thursday, 9 November 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.2.3...v2.3.1)
   * 兼容 **Android Studio v3.0** 以及 **Android Gradle Plugin v3.0**
   * 支持 **Android Gradle Plugin v3.0** 的一些特性
-  * 支持 **Lifecycles of Architecture Components**, 在 **Presenter** 和 **Model** 中可直接使用 **Architecture Components** 提供的生命周期组件与 **Activity** 和 **Fragment** 的生命周期做绑定
+  * 支持 **Lifecycles of Architecture Components**, 在 **Presenter** 和 **Model** 中可直接使用 **Architecture Components** 提供的生命周期组件, 可与 **Activity** 和 **Fragment** 的生命周期做绑定
   * 增加 **Cache** 和 **LruCache**, 以存储一些框架必需的数据
   * 增加 **shouldShowRequestPermissionRationale** 方法到 **RequestPermission** 接口中, 当请求权限时用户选择不再询问则会回调此方法(这里需要旧版本作出调整)
   * 优化 **RxCacheConfiguration** 配置 **RxCache** 的方式(这里需要旧版本作出调整)
