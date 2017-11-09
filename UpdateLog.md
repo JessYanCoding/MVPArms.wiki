@@ -4,8 +4,8 @@
   * 支持 **Android Gradle Plugin v3.0** 的一些特性
   * 支持 **Lifecycles of Architecture Components**, 在 **Presenter** 和 **Model** 中可直接使用 **Architecture Components** 提供的生命周期组件, 可与 **Activity** 和 **Fragment** 的生命周期做绑定
   * 增加 **Cache** 和 **LruCache**, 以存储一些框架必需的数据
-  * 增加 **shouldShowRequestPermissionRationale** 方法到 **RequestPermission** 接口中, 当请求权限时用户选择不再询问则会回调此方法(**向下兼容警告: 这里需要旧版本项目作出调整**)
-  * 优化 **RxCacheConfiguration** 配置 **RxCache** 的方式(**向下兼容警告: 这里需要旧版本项目作出调整**)
+  * 增加 **shouldShowRequestPermissionRationale** 方法到 **RequestPermission** 接口中, 当请求权限时用户选择不再询问则会回调此方法(_**向下兼容警告: 这里需要旧版本项目作出调整**_)
+  * 优化 **RxCacheConfiguration** 配置 **RxCache** 的方式(_**向下兼容警告: 这里需要旧版本项目作出调整**_)
   * 提升 **RxErrorHandler** 到 v2.1.0(支持背压)
   * 提升 **RxLifecycle** 到 v2.2.0
   * 提升 **RxJava2** 到 v2.1.6
