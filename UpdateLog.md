@@ -1,3 +1,4 @@
+<a name="2.3.1"></a>
 ## 「Version: 2.3.1」Thursday, 9 November 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.2.3...v2.3.1)
   * 兼容 **Android Studio v3.0** 以及 **Android Gradle Plugin v3.0**
   * 支持 **Android Gradle Plugin v3.0** 的一些特性
