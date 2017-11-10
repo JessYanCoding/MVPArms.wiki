@@ -20,6 +20,7 @@
 * 通用框架,适合所有类型的项目,支持大型项目的开发,兼容组件化开发,可作为组件化的 **Base** 库
 
 * 框架高度可自定义化,可在不修改框架源码的情况下对 **Retoift** , **Okhttp** , **RxCache** , **Gson** 等框架的特有属性进行自定义化配置,可在不修改框架源码的情况下向 **BaseApplication** , **BaseActivity** , **BaseFragment** 的对应生命周期中插入代码
+* 独创的 **RxLifeCycle** 应用方式, 可在不继承 **RxLifeCycle** 提供的 **Activity** 和 **Fragment** 的情况下, 正常使用 **RxLifeCycle** 的所有功能, 且使用方式不变
 * 全局使用 **Dagger2** 管理,独创的建造者模式 **Module** ,可实现使用 **Dagger2** 向框架任意位置注入自定义参数(将所有模块使用
  **Dagger2** 连接起来,绝不是简单的使用)
 * 全局监听整个 **App** 所有 **Activity** 以及 **Fragment** 的生命周期(包括三方库),并可向其生命周期内插入代码
