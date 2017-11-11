@@ -341,7 +341,7 @@ public class GlobalConfiguration implements ConfigModule {
 <a name="2.2"></a>
 ### 2.2 AppComponent
 
-> **Application**生命周期是和**App**是一样的,所以适合提供一些单例对象,本框架使用`Dagger2`管理,使用**AppComponent**来提供全局所有的单例对象,所以需要自定义一个**Application**继承自**BaseApplication**,即可在**App**的任何地方,通过**BaseApplication**的**getAppComponent()**方法,拿到**AppComponent**里面声明的所有单例对象
+> **Application** 的生命周期和 **App** 是一致的, 所以适合提供一些单例对象, 本框架使用 `Dagger2` 管理, 用 **AppComponent** 来提供全局所有的单例对象, 现在在 **App** 的任何地方, 都可通过 **BaseApplication** 的 **getAppComponent()** 方法 (快捷方法 ArmsUtils.obtainAppComponentFromContext(context)), 拿到 **AppComponent** 里面声明的所有单例对象
 
 
 ```java
@@ -377,7 +377,7 @@ public interface AppComponent {
 
 <a name="2.3"></a>
 ### 2.3 RepositoryManager
-> **RepositoryManager** 用来管理网络请求层,以及数据缓存层,以后可能添加数据库请求层,专门提供给 **Model** 层做数据处理,在 `v1.5` 版本前是使用 **ServiceManager** 和 **CacheManager** 来管理,在`v1.5`版本之后使用 **RepositoryManager** 替代
+> **RepositoryManager** 用来管理网络请求层,以及数据缓存层,以后可能添加数据库请求层,专门提供给 **Model** 层做数据处理,在 `v1.5` 版本前是使用 **ServiceManager** 和 **CacheManager** 来管理,在`v1.5`版本之后统一使用 **RepositoryManager** 替代
 
  * 自行定义 **Retrofit Service** 如下,熟练 [**Retrofit**](https://github.com/square/retrofit) 请忽略
 
