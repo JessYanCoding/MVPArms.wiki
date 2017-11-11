@@ -282,7 +282,7 @@ android {
 
 > 如果你获得本框架的方式是通过**fork**到自己仓库后,**clone**或下载:  
 
-1. `git remote add arms https://github.com/JessYanCoding/MVPArms.git
+1. `git remote add arms git@github.com:JessYanCoding/MVPArms.git
 ` 添加远程仓库,**arms**是远程仓库的代号,可自定义,以后都通过这个代号对远程仓库作操作
 2. `git fetch arms`拉取远程仓库最新的版本
 3. `git merge arms/master --allow-unrelated-histories`合并远程仓库到当前分支
@@ -428,7 +428,7 @@ public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
 
 <a name="2.4"></a>
 ### 2.4 MVP实战
-> 定义业务逻辑**MVP**,继承**MVP**各自的基类即可,这里可以稍微粗力度的定义**MVP**类,即无需每个**Fragment**和**Activity**(每个页面)都定义不同的**MVP**类,可以按照相同的业务逻辑使用一组**MVP**类
+> 定义业务逻辑**MVP**,继承**MVP**各自的基类即可,这里可以稍微粗力度的定义**MVP**类,即无需每个**Fragment**和**Activity**(每个页面)都定义不同的**MVP**类,可以按照相同的业务逻辑使用一组**MVP**类 (即使你使用 [MVPArms 全家桶](https://github.com/JessYanCoding/MVPArmsTemplate) 一键生成这些文件, 也请将以下基础看完)
 
 <a name="2.4.1"></a>
 #### 2.4.1 Contract
