@@ -50,3 +50,6 @@ dependencies {
 
 <a name="12"></a>
 12. [框架中的 **Presenter** 怎么注入的? 注入对象的来源?](https://github.com/JessYanCoding/MVPArms/issues/173)
+
+<a name="13"></a>
+13. [框架中 **ButterKnife** 的绑定](https://github.com/JessYanCoding/MVPArms/issues/174)
