@@ -39,4 +39,5 @@
    - 3.11 [AppManager(管理所有的Activity)](#3.11)
    - 3.12 [AppDelegate(代理Application生命周期)](#3.12)
    - 3.13 [ActivityDelegate 和 FragmentDelegate](#3.13)
+   - 3.14 [框架中 RxLifecycle 的使用](#3.14)
 - 4 [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
