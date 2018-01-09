@@ -452,7 +452,7 @@ public interface UserContract {
 ```
 <a name="2.4.2"></a>
 #### 2.4.2 View
-> 一般让 **Activity** 或 **Fragment** 实现 **Contract** 中定义的 **View** 接口,供 **Presenter** 调用对应方法操作 **UI** , **BaseActivity** 默认注入 **Presenter** ,如想使用 **Presenter** ,必须指定 **Presenter** 的范型(虽然只可以指定一个范型,但是可以自行生成并持有多个 **Presenter** ,达到重用的目的),和实现**setupActivityComponent** 来提供 **Presenter** 需要的 [**Component**](#2.4.6) 和 [**Module**](#2.4.5)(如这个页面逻辑简单并不需要 **Presenter** ,那就不指定范型,也不实现方法)
+> 一般让 **Activity** 或 **Fragment** 实现 **Contract** 中定义的 **View** 接口,供 **Presenter** 调用对应方法操作 **UI** , **BaseActivity** 默认注入 **Presenter** ,如想使用 **Presenter** ,必须指定 **Presenter** 的范型(虽然只可以指定一个范型,但是可以自行生成并持有多个 **Presenter** ,达到复用的目的, [如何复用 **Presenter**?](https://github.com/JessYanCoding/MVPArms/issues/181)),和实现**setupActivityComponent** 来提供 **Presenter** 需要的 [**Component**](#2.4.6) 和 [**Module**](#2.4.5)(如这个页面逻辑简单并不需要 **Presenter** ,那就不指定范型,也不实现方法)
 
 ```java
 public class UserActivity extends BaseActivity<UserPresenter> implements UserContract.View {
