@@ -6,6 +6,10 @@
   * 修复 **BadParcelableException** 异常([#160](https://github.com/JessYanCoding/MVPArms/issues/160), [#180](https://github.com/JessYanCoding/MVPArms/issues/180))
   * 增加 **IActivity#provideCache()** 和 **IFragment#provideCache()** 方法, 提供在 **Activity** 和 **Fragment** 的生命周期内存取一些必要的数据, 更高级的方式可使用 [LifecycleModel](https://github.com/JessYanCoding/LifecycleModel)
   * 优化框架中和 Demo 中的注释
+  * 优化 **RepositoryManager** 高并发问题
+  * 优化 **AppManager** 高并发问题
+  * 优化 **DeviceUtils**, 避免在 **Android6.0** 版本上获取 **ConnectivityManager** 时发生内存泄露
+  * 优化 **GlobalHttpHandlerImpl**, 使用 **Gson** 替代 **JSONObject** 解析 **Json**
   * 提升 **Android Gradle Plugin** 到 v3.0.1
   * 提升 **Android SDK** 到 27
   * 提升 **BuildTools** 到 v27.0.3
@@ -16,7 +20,9 @@
   * 提升 **Okhttp** 到 v3.9.1
   * 提升 **RxJava** 到 v2.1.8
   * 提升 **RxCache** 到 v1.8.3
+  * 提升 **RxPermissions** 到 v0.9.5
   * 提升 **Timber** 到 v4.6.0
+  
 
 <a name="2.3.1"></a>
 ## 「Version: 2.3.1」Friday, 3 November 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.2.3...v2.3.1)
