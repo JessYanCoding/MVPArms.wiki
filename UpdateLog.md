@@ -2,7 +2,8 @@
 ## 「Version: 2.3.5」Monday, 15 January 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.3.1...v2.3.5)
 > 升级之前, 请一定记得同步更新 **config.gradle** !!!     
 之前引入 v2.3.5 以上的旧版本的项目, 无需任何修改即可直接升级, 如果之前自己自定义过 **BaseActivity** 或 **BaseFragment**, 升级到 v2.3.5 之后需要依照框架中的 **BaseActivity** 和 **BaseFragment**, 实现 **provideCache()** 方法即可
-  * 修复 **BadParcelableException** 异常(#160, #180)
+  * 修复 **ImageLoader** 扩展后发生 **ClassCastException** 异常 #175
+  * 修复 **BadParcelableException** 异常( #160, #180)
   * 增加 **IActivity#provideCache()** 和 **IFragment#provideCache()** 方法, 提供在 **Activity** 和 **Fragment** 的生命周期内存取一些必要的数据, 更高级的方式可使用 [LifecycleModel](https://github.com/JessYanCoding/LifecycleModel)
   * 优化框架中和 Demo 中的注释
   * 提升 **Android Gradle Plugin** 到 v3.0.1
