@@ -1,5 +1,6 @@
 <a name="2.3.5"></a>
 ## 「Version: 2.3.5」Monday, 15 January 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.3.1...v2.3.5)
+> 之前引入 v2.3.5 以上的旧版本的项目, 无需任何修改可直接升级, 如果自己自定义过 **BaseActivity**, 只需依照框架中的 **BaseActivity** 实现 **provideCache()** 方法即可
 
 <a name="2.3.1"></a>
 ## 「Version: 2.3.1」Friday, 3 November 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.2.3...v2.3.1)
