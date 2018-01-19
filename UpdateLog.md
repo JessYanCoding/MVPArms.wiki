@@ -79,7 +79,7 @@
   * 修复 **BaseHolder** 中强行使用 **AutoLayout** 的 **Bug**
   * 优化 **Demo UserModel** 中,请求数据的逻辑
 
-
+<a name="2.1.5"></a>
 ## 「Version: 2.1.5」Sunday, 23 July 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.1.0...v2.1.5)
   * 改善 **RepositoryManager** 的使用方式,使 **Retrofit** 和 **RxCache** 以及它们生成的 **Interface** 支持懒加载,以后不用在项目初始化时,初始化它们需要的 **Service** ,所以移除 **RepositoryManager#injectRetrofitService(Class)** , **RepositoryManager#injectCacheService(Class)** 以及 **ConfigModule#registerComponents(Context,IRepositoryManager)** 方法,但使用方式不变
   * 改善 **AppDelegate** 结构,使 **AppDelegate.Lifecycle** 改名为 **AppLifecycles**
@@ -108,7 +108,7 @@
  }
 ```
   
-
+<a name="2.1.0"></a>
 ## 「Version: 2.1.0」Wednesday, 14 June 2017: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.0.3...v2.1.0)
   * [**ProgressManager**](https://github.com/JessYanCoding/ProgressManager/blob/master/README-zh.md) 一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度
   * **RxErrorHandler** 升级为 2.0.2 ,优化 **GlobalConfiguration** 中 **responseErrorListener** 错误处理细节
