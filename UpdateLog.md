@@ -1,4 +1,4 @@
-> 升级之前, 请一定记得同步更新 **config.gradle** !!!
+## 升级之前, 请一定记得同步更新 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) !!!
 
 <a name="2.3.5"></a>
 ## 「Version: 2.3.5」Monday, 15 January 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.3.1...v2.3.5)
