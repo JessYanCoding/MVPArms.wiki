@@ -81,7 +81,7 @@ compile 'me.jessyan:arms:1.6.3' //使用Rxjava1 (请注意 Rxjava1 的版本以�
 
 <a name="1.2"></a>
 ### 1.2 引用config.build
-> 本框架提供一个含有大量第三方库的 **config.gradle** 文件 (里面的所有第三方库并不会全部被引入到项目中, 只是作为一个变量方便项目中多个地方的引用, 特别适用于多 Module 的项目), 用于第三方库的版本管理, 将 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) 复制进根目录, 并在项目的顶级 **build.gradle** 中引用它
+> 本框架提供一个含有大量第三方库的 **config.gradle** 文件 (里面的所有第三方库并不会全部被引入到项目中, 只是作为变量方便项目中多个位置进行引用, 特别适用于多 Module 的项目), 用于第三方库的版本管理, 将 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) 复制进根目录, 并在项目的顶级 **build.gradle** 中引用它
 
 
 
