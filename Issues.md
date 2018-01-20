@@ -49,10 +49,10 @@ dependencies {
  **Fragment** 都给他划分一套 **MVP**, 可以几个 **Activity** 或 **Fragment** 使用同一个 **Presenter**(使用同一个类不是同一个对象, 这个 **Presenter** 含有可以共用的逻辑), 也可一个 **Activity** 或 **Fragment** 根据不同的需求持有多个不同类型的 **Presenter** 对象, **Model** 层同理, 这样灵活使用, 不仅延续了 **MVP** 的优点使项目低耦合易维护, 也缓解了 **MVP** 的缺点使项目减少了很多类和接口,但是怎么划分, 怎么掌握这个粒度, 就需要一定的经验, 这才是 **MVP** 的精髓.
 
 <a name="12"></a>
-12. [框架中的 **Presenter** 怎么注入的? 注入对象的来源?](https://github.com/JessYanCoding/MVPArms/issues/173).
+12. [框架中的 **Presenter** 怎么注入的? 注入对象的来源?](https://github.com/JessYanCoding/MVPArms/issues/173)
 
 <a name="13"></a>
-13. [框架中 **ButterKnife** 的绑定](https://github.com/JessYanCoding/MVPArms/issues/174).
+13. [框架中 **ButterKnife** 的绑定.](https://github.com/JessYanCoding/MVPArms/issues/174)
 
 <a name="14"></a>
-14. [如何复用 Presenter?](https://github.com/JessYanCoding/MVPArms/issues/181).
+14. [如何复用 Presenter?](https://github.com/JessYanCoding/MVPArms/issues/181)
