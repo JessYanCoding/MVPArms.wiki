@@ -55,4 +55,4 @@ dependencies {
 13. [框架中 **ButterKnife** 的绑定.](https://github.com/JessYanCoding/MVPArms/issues/174)
 
 <a name="14"></a>
-14. [如何复用 Presenter?(一个 View 对应多个 Presenter)](https://github.com/JessYanCoding/MVPArms/issues/181)
+14. [如何复用 Presenter? (一个 View 对应多个 Presenter)](https://github.com/JessYanCoding/MVPArms/issues/181)
