@@ -342,7 +342,7 @@ public class GlobalConfiguration implements ConfigModule {
 <a name="2.2"></a>
 ### 2.2 AppComponent
 
-> **Application** 的生命周期和 **App** 是一致的, 所以适合提供一些单例对象, 本框架使用 `Dagger2` 管理, 用 **AppComponent** 来提供全局所有的单例对象, 现在在 **App** 的任何地方, 都可通过 **BaseApplication** (可自定义 **BaseApplication**, 实现 **App** 接口即可) 的 **getAppComponent()** (非静态方法) 方法 (快捷方法 ArmsUtils.obtainAppComponentFromContext(context)), 拿到 **AppComponent** 里面声明的所有单例对象
+> **Application** 的生命周期和 **App** 是一致的, 所以适合提供一些单例对象, 本框架使用 `Dagger2` 管理, 用 **AppComponent** 来提供全局所有的单例对象, 现在在 **App** 的任何地方, 都可通过 **BaseApplication** (可自定义 **BaseApplication**, 实现 **App** 接口即可) 的 **getAppComponent()** (非静态) 方法 (快捷方法 ArmsUtils.obtainAppComponentFromContext(context)), 拿到 **AppComponent** 里面声明的所有单例对象
 
 
 ```java
