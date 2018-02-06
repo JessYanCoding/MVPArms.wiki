@@ -55,4 +55,10 @@ dependencies {
 13. [框架中 **ButterKnife** 的绑定.](https://github.com/JessYanCoding/MVPArms/issues/174)
 
 <a name="14"></a>
-14. [如何复用 Presenter? (一个 View 对应多个 Presenter)](https://github.com/JessYanCoding/MVPArms/issues/181)
+14. [如何复用 **Presenter**? (一个 **View** 对应多个 **Presenter**)](https://github.com/JessYanCoding/MVPArms/issues/181)
+
+<a name="15"></a>
+15. [框架中如何集成 **Tinker**?](https://github.com/JessYanCoding/MVPArms/issues/129)
+
+<a name="16"></a>
+16. [**RxCache** 出现 `java.lang.ClassCastException: com.google.gson.internal.LinkedTreeMap` 异常?](https://github.com/VictorAlbertos/RxCache/issues/73)
