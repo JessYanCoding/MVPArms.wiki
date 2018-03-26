@@ -8,13 +8,13 @@
 ## 通知
 * 沟通交流群: [ ![QQGroup](https://img.shields.io/badge/QQ群-301733278-ff69b4.svg) ](https://shang.qq.com/wpa/qunwpa?idkey=1a5dc5e9b2e40a780522f46877ba243eeb64405d42398643d544d3eec6624917)
 
-* [一键生成 MVP , Dagger2 相关类(**开发神器,不看后悔!**)](https://github.com/JessYanCoding/MVPArmsTemplate)
+* [一键生成 MVP, Dagger2 相关类(**开发神器,不看后悔!**)](https://github.com/JessYanCoding/MVPArmsTemplate)
 * [MVPArms 学习项目](https://github.com/JessYanCoding/MVPArms/blob/master/CONTRIBUTING_APP.md)
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
 * [常见 Issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
 * [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
 * [改造 Android 官方架构组件 ViewModel](https://github.com/JessYanCoding/LifecycleModel)
-* [一行代码监听 App 中所有网络链接的上传以及下载进度,以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager)
+* [一行代码监听 App 中所有网络链接的上传以及下载进度, 以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager)
 * [以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl](https://github.com/JessYanCoding/RetrofitUrlManager)
 
 ## 特性
@@ -29,7 +29,7 @@
 * 全局管理所有 **Activity** (包括三方库的 **Activity**), 可实现在整个 **App** 任意位置, 退出所有 **Activity**, 以及拿到前台 **Activity** 做相应的操作(如你可以在 **App** 任何位置做弹出 **Dialog** 的操作)
 * 全局 **Rxjava** 错误处理, 错误后自动重试, 捕捉整个应用的所有错误
 * 全局 **UI** 自适应
-* 图片加载类 **ImageLoader** 使用策略模式和建造者模式,轻松切换图片加载框架,方便功能扩展
+* 图片加载类 **ImageLoader** 使用策略模式和建造者模式, 轻松切换图片加载框架, 方便功能扩展
 * **Demo** 修改包名后就可以直接使用, 快速接入(老项目接入请按下面的步骤)
 
 
