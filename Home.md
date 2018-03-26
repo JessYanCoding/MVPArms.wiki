@@ -180,7 +180,7 @@ dependencies {
 
 <a name="1.3.2"></a>
 #### 1.3.2 使用Lambda
-> 本框架的 **Demo** , 默认使用 `Lambda`, 如您不想使用 `Lambda` 或使用 AndroidStudio v3.0 (兼容 java8), 请忽略以下的配置
+> 本框架的 **Demo** , 默认使用 `Lambda`, 如您不想使用 `Lambda` 或使用 AndroidStudio v3.0 (兼容 java8, 默认支持 `Lambda`, 但需手动指定 **targetCompatibility**), 请忽略以下的配置
 
 * 在项目根目录的 **Build.gradle** 中依赖 **Lambda插件**
 
