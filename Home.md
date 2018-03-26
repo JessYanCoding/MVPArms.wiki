@@ -1,9 +1,9 @@
 # MVPArms
 ## 概述
-**MVPArms** 是一个整合了大量主流开源项目的 **Android MVP** 快速搭建框架,其中包含 **Dagger2** , **Retrofit** , **Rxjava** 以及 **RxLifecycle** , **RxCache** 等 **Rx** 系三方库,并且提供 **UI** 自适应方案,本框架将它们结合起来,并全部使用 **Dagger2**
- 管理并提供给开发者使用,使用本框架开发你的项目就意味着你已经拥有一个 **MVP** + **Dagger2** + **Retrofit** + **Rxjava** 项目
+**MVPArms** 是一个整合了大量主流开源项目的 **Android MVP** 快速搭建框架, 其中包含 **Dagger2**, **Retrofit**, **Rxjava** 以及 **RxLifecycle**, **RxCache** 等 **Rx** 系三方库, 并且提供 **UI** 自适应方案, 本框架将它们结合起来, 并全部使用 **Dagger2**
+ 管理并提供给开发者使用, 使用本框架开发您的项目, 就意味着您已经拥有一个 **MVP** + **Dagger2** + **Retrofit** + **Rxjava** 项目
 
-[**MVPArt**](https://github.com/JessYanCoding/MVPArt) 是一个新的 **MVP** 架构,适合中小型项目,旨在解决传统 **MVP** 类和接口太多,并且 **Presenter** 和 **View** 通过接口通信过于繁琐,重用 **Presenter** 代价太大等问题
+[**MVPArt**](https://github.com/JessYanCoding/MVPArt) 是一个新的 **MVP** 架构, 适合中小型项目, 旨在解决传统 **MVP** 类和接口太多, 并且 **Presenter** 和 **View** 通过接口通信过于繁琐, 重用 **Presenter** 代价太大等问题
 
 ## 通知
 * 沟通交流群: [ ![QQGroup](https://img.shields.io/badge/QQ群-301733278-ff69b4.svg) ](https://shang.qq.com/wpa/qunwpa?idkey=1a5dc5e9b2e40a780522f46877ba243eeb64405d42398643d544d3eec6624917)
@@ -18,19 +18,19 @@
 * [以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl](https://github.com/JessYanCoding/RetrofitUrlManager)
 
 ## 特性
-* 通用框架,适合所有类型的项目,支持大型项目的开发,兼容组件化开发,可作为组件化的 **Base** 库
+* 通用框架, 适合所有类型的项目, 支持大型项目的开发, 兼容组件化开发, 可作为组件化的 **Base** 库
 
-* 框架高度可自定义化,可在不修改框架源码的情况下对 **Retoift** , **Okhttp** , **RxCache** , **Gson** 等框架的特有属性进行自定义化配置,可在不修改框架源码的情况下向 **BaseApplication** , **BaseActivity** , **BaseFragment** 的对应生命周期中插入代码
+* 框架高度可自定义化, 可在不修改框架源码的情况下对 **Retoift**, **Okhttp**, **RxCache**, **Gson** 等框架的特有属性进行自定义化配置, 可在不修改框架源码的情况下向 **BaseApplication**, **BaseActivity**, **BaseFragment** 的对应生命周期中插入代码
 * 独创的 **RxLifeCycle** 应用方式, 可在不继承 **RxLifeCycle** 提供的 **Activity** 和 **Fragment** 的情况下, 正常使用 **RxLifeCycle** 的所有功能, 且使用方式不变
-* 全局使用 **Dagger2** 管理,独创的建造者模式 **Module** ,可实现使用 **Dagger2** 向框架任意位置注入自定义参数(将所有模块使用
- **Dagger2** 连接起来,绝不是简单的使用)
-* 全局监听整个 **App** 所有 **Activity** 以及 **Fragment** 的生命周期(包括三方库),并可向其生命周期内插入代码
-* 全局监听 **Http Request**(请求参数, **Headers** ...), **Response** (服务器返回的结果, **Headers** ,耗时 ...)等信息(包括 **Glide** 的请求),可解析 json 后根据状态码做相应的全局操作以及数据加密, **Cookie** 管理等操作
-* 全局管理所有 **Activity** (包括三方库的 **Activity**),可实现在整个 **App** 任意位置,退出所有 **Activity** ,以及拿到前台 **Activity** 做相应的操作(如你可以在 **App** 任何位置做弹出 **Dialog** 的操作)
-* 全局 **Rxjava** 错误处理,错误后自动重试,捕捉整个应用的所有错误
+* 全局使用 **Dagger2** 管理, 独创的建造者模式 **Module**, 可实现使用 **Dagger2** 向框架任意位置注入自定义参数(将所有模块使用
+ **Dagger2** 连接起来, 绝不是简单的使用)
+* 全局监听整个 **App** 所有 **Activity** 以及 **Fragment** 的生命周期(包括三方库), 并可向其生命周期内插入代码
+* 全局监听 **Http Request**(请求参数, **Headers** ...), **Response** (服务器返回的结果, **Headers**, 耗时 ...)等信息(包括 **Glide** 的请求),可解析 json 后根据状态码做相应的全局操作以及数据加密, **Cookie** 管理等操作
+* 全局管理所有 **Activity** (包括三方库的 **Activity**), 可实现在整个 **App** 任意位置, 退出所有 **Activity**, 以及拿到前台 **Activity** 做相应的操作(如你可以在 **App** 任何位置做弹出 **Dialog** 的操作)
+* 全局 **Rxjava** 错误处理, 错误后自动重试, 捕捉整个应用的所有错误
 * 全局 **UI** 自适应
 * 图片加载类 **ImageLoader** 使用策略模式和建造者模式,轻松切换图片加载框架,方便功能扩展
-* 修改包名后就可以直接使用,快速接入(老项目接入请按下面的步骤)
+* **Demo** 修改包名后就可以直接使用, 快速接入(老项目接入请按下面的步骤)
 
 
 
