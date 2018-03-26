@@ -26,7 +26,7 @@
  **Dagger2** 连接起来, 绝不是简单的使用)
 * 全局监听整个 **App** 所有 **Activity** 以及 **Fragment** 的生命周期(包括三方库), 并可向其生命周期内插入代码
 * 全局监听 **Http Request**(请求参数, **Headers** ...), **Response** (服务器返回的结果, **Headers**, 耗时 ...)等信息(包括 **Glide** 的请求),可解析 json 后根据状态码做相应的全局操作以及数据加密, **Cookie** 管理等操作
-* 全局管理所有 **Activity** (包括三方库的 **Activity**), 可实现在整个 **App** 任意位置, 退出所有 **Activity**, 以及拿到前台 **Activity** 做相应的操作(如你可以在 **App** 任何位置做弹出 **Dialog** 的操作)
+* 全局管理所有 **Activity** (包括三方库的 **Activity**), 可实现在整个 **App** 任意位置, 退出所有 **Activity**, 以及拿到前台 **Activity** 做相应的操作(如您可以在 **App** 任何位置做弹出 **Dialog** 的操作)
 * 全局 **Rxjava** 错误处理, 错误后自动重试, 捕捉整个应用的所有错误
 * 全局 **UI** 自适应
 * 图片加载类 **ImageLoader** 使用策略模式和建造者模式, 轻松切换图片加载框架, 方便功能扩展
@@ -177,7 +177,7 @@ dependencies {
 
 <a name="1.3.2"></a>
 #### 1.3.2 使用Lambda
-> 本框架的 **Demo** , 默认使用 `Lambda`, 如你不想使用 `Lambda` 或使用 AndroidStudio v3.0 (兼容 java8), 请忽略以下的配置
+> 本框架的 **Demo** , 默认使用 `Lambda`, 如您不想使用 `Lambda` 或使用 AndroidStudio v3.0 (兼容 java8), 请忽略以下的配置
 
 * 在项目根目录的 **Build.gradle** 中依赖 **Lambda插件**
 
@@ -202,7 +202,7 @@ apply plugin: 'me.tatarka.retrolambda'
 
 android {
 
-    compileOptions {//就算你使用 AndroidStuido v3.0, 也需要配置以下参数
+    compileOptions {//就算您使用 AndroidStuido v3.0, 也需要配置以下参数
         targetCompatibility JavaVersion.VERSION_1_8
         sourceCompatibility JavaVersion.VERSION_1_8
     }
@@ -229,7 +229,7 @@ android {
 
 <a name="1.4.2"></a>
 #### 1.4.2 指定 Application
-> 本框架想要正常运行需要使用框架提供的 **BaseApplication** ,当然你也可以自定义一个 **Application** 继承于它,也可以不用继承,直接将 **BaseApplication** 的代码复制到你自定义的 **Application** 里(里面只有几行代码),但是我并不推荐你使用后面的两种方式,因为本框架已经向开发者提供了 [ConfigModule#injectAppLifecycle](#2.1) 方法,可以在运行时动态的向 **BaseApplication** 中插入任意代码,这样即使你不需要自定义 **Application** ,也可以做到初始化自己的业务
+> 本框架想要正常运行需要使用框架提供的 **BaseApplication** ,当然您也可以自定义一个 **Application** 继承于它,也可以不用继承,直接将 **BaseApplication** 的代码复制到您自定义的 **Application** 里(里面只有几行代码),但是我并不推荐您使用后面的两种方式,因为本框架已经向开发者提供了 [ConfigModule#injectAppLifecycle](#2.1) 方法,可以在运行时动态的向 **BaseApplication** 中插入任意代码,这样即使您不需要自定义 **Application** ,也可以做到初始化自己的业务
 
 ```xml
 <application
@@ -244,7 +244,7 @@ android {
 
 <a name="1.4.3"></a>
 #### 1.4.3 配置 Autolayout
-> 使用 Autolayout 自适应框架必须配置 **Meta** 属性,即设计图的宽高,详情参考 [Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout) ,本框架并不强制你使用 AutoLayout,如果你不想使用 AutoLayout,就不要配置下面的 meta-data
+> 使用 Autolayout 自适应框架必须配置 **Meta** 属性,即设计图的宽高,详情参考 [Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout) ,本框架并不强制您使用 AutoLayout,如果您不想使用 AutoLayout,就不要配置下面的 meta-data
 
 ```xml
 //配置设计图的宽高,配合AutoLauout控件使用,在设计图尺寸以外的其它尺寸手机上,也能达到和设计图一样的效果
@@ -276,19 +276,19 @@ android {
 ### 1.6 版本更新
 * 如通过 **Gradle** 远程依赖本框架请忽略  
 
-> 如果你获得本框架的方式是通过**clone**或者下载:  
+> 如果您获得本框架的方式是通过**clone**或者下载:  
  
 1. 直接可以通过命令行`git pull origin master`拉取最新的版本并自动合并
-2. 如果你修改了包名还得执行命令`git rm --cache -r app/src/main/java/me/jessyan/mvparms`,下次拉取时就不会拉取**Demo**的内容
+2. 如果您修改了包名还得执行命令`git rm --cache -r app/src/main/java/me/jessyan/mvparms`,下次拉取时就不会拉取**Demo**的内容
 
-> 如果你获得本框架的方式是通过**fork**到自己仓库后,**clone**或下载:  
+> 如果您获得本框架的方式是通过**fork**到自己仓库后,**clone**或下载:  
 
 1. `git remote add arms git@github.com:JessYanCoding/MVPArms.git
 ` 添加远程仓库,**arms**是远程仓库的代号,可自定义,以后都通过这个代号对远程仓库作操作
 2. `git fetch arms`拉取远程仓库最新的版本
 3. `git merge arms/master --allow-unrelated-histories`合并远程仓库到当前分支
 4. 后面如果本框架有更新就只用重复2,3步,`--allow-unrelated-histories`只用在第一次合并时添加
-5. 如果你修改了包名还得执行命令`git rm --cache -r app/src/main/java/me/jessyan/mvparms`,下次拉取时就不会拉取**Demo**的内容
+5. 如果您修改了包名还得执行命令`git rm --cache -r app/src/main/java/me/jessyan/mvparms`,下次拉取时就不会拉取**Demo**的内容
 
 
 <a name="2"></a>
@@ -429,7 +429,7 @@ public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
 
 <a name="2.4"></a>
 ### 2.4 MVP实战
-> 定义业务逻辑**MVP**,继承**MVP**各自的基类即可,这里可以稍微粗力度的定义**MVP**类,即无需每个**Fragment**和**Activity**(每个页面)都定义不同的**MVP**类,可以按照相同的业务逻辑使用一组**MVP**类 (即使你使用 [MVPArms 全家桶](https://github.com/JessYanCoding/MVPArmsTemplate) 一键生成这些文件, 也请将以下基础看完)
+> 定义业务逻辑**MVP**,继承**MVP**各自的基类即可,这里可以稍微粗力度的定义**MVP**类,即无需每个**Fragment**和**Activity**(每个页面)都定义不同的**MVP**类,可以按照相同的业务逻辑使用一组**MVP**类 (即使您使用 [MVPArms 全家桶](https://github.com/JessYanCoding/MVPArmsTemplate) 一键生成这些文件, 也请将以下基础看完)
 
 <a name="2.4.1"></a>
 #### 2.4.1 Contract
@@ -574,14 +574,14 @@ public interface UserComponent {
 
 <a name="2.4.8"></a>
 #### 2.4.8 MVP总结
-* 以后每个业务逻辑都重复构造这些类,只是换个名字而已,值得注意的是MVP刚开始用时确实会觉得平白无故多了很多类,非常繁琐麻烦,但是等页面代码逻辑越来多时,你会发现其中的好处,逻辑清晰,解耦,便于团队协作,测试容易,错误好定位,所以现在本框架提供[**Template** 自动生成代码](https://github.com/JessYanCoding/MVPArmsTemplate)解决这个痛点,让开发者更加愉快的使用本框架
+* 以后每个业务逻辑都重复构造这些类,只是换个名字而已,值得注意的是MVP刚开始用时确实会觉得平白无故多了很多类,非常繁琐麻烦,但是等页面代码逻辑越来多时,您会发现其中的好处,逻辑清晰,解耦,便于团队协作,测试容易,错误好定位,所以现在本框架提供[**Template** 自动生成代码](https://github.com/JessYanCoding/MVPArmsTemplate)解决这个痛点,让开发者更加愉快的使用本框架
 
 <a name="3"></a>
 ## 3 功能使用
 
 <a name="3.1"></a>
 ### 3.1 App全局配置信息(使用Dagger注入)
-> **GlobalConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,甚至于**Retrofit**,**Okhttp**,**RxCache**都可以自定义配置,因为使用的是建造者模式所以如你有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
+> **GlobalConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,甚至于**Retrofit**,**Okhttp**,**RxCache**都可以自定义配置,因为使用的是建造者模式所以如您有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
 
 * GlobalConfigModule 需依赖于 [ConfigModule](#2.1) 使用
 
@@ -596,7 +596,7 @@ public class GlobalConfiguration implements ConfigModule {
                             .serializeNulls()//支持序列化null的参数
                             .enableComplexMapKeySerialization();//支持将序列化key为object的map,默认只能序列化key为string的map
                 })
-                .retrofitConfiguration((context1, retrofitBuilder) -> {//这里可以自己自定义配置Retrofit的参数,甚至你可以替换系统配置好的okhttp对象
+                .retrofitConfiguration((context1, retrofitBuilder) -> {//这里可以自己自定义配置Retrofit的参数,甚至您可以替换系统配置好的okhttp对象
 //                    retrofitBuilder.addConverterFactory(FastJsonConverterFactory.create());//比如使用fastjson替代gson
                 })
                 .okhttpConfiguration((context1, okhttpBuilder) -> {//这里可以自己自定义配置Okhttp的参数
@@ -701,9 +701,9 @@ Observable
 
 <a name="3.4"></a>
 ### 3.4 ImageLoader 如何扩展以及切换图片请求框架
-> 本框架默认使用 `Glide` 实现图片加载功能,使用 **ImageLoader** 提供统一的接口, **ImageLoader** 使用策略模式和建造者模式,可以动态切换图片请求框架(比如说切换成 `Picasso` ),并且加载图片时传入的参数也可以随意扩展( loadImage 方法在需要扩展参数时,调用端也不需要改动,全部通过 Builder 扩展,比如你想让内部的图片加载框架,清除缓存你只需要定义个 boolean 字段,内部根据这个字段 if|else,其他操作同理,当需要切换图片请求框架或图片请求框架升级后变更了 **Api** 时,这里可以将影响范围降到最低,所以封装 **ImageLoader** 是为了屏蔽这个风险)
+> 本框架默认使用 `Glide` 实现图片加载功能,使用 **ImageLoader** 提供统一的接口, **ImageLoader** 使用策略模式和建造者模式,可以动态切换图片请求框架(比如说切换成 `Picasso` ),并且加载图片时传入的参数也可以随意扩展( loadImage 方法在需要扩展参数时,调用端也不需要改动,全部通过 Builder 扩展,比如您想让内部的图片加载框架,清除缓存您只需要定义个 boolean 字段,内部根据这个字段 if|else,其他操作同理,当需要切换图片请求框架或图片请求框架升级后变更了 **Api** 时,这里可以将影响范围降到最低,所以封装 **ImageLoader** 是为了屏蔽这个风险)
 
-* ! 本框架默认提供了 **GlideImageLoaderStrategy** 和 **ImageConfigImpl** 简单实现了图片加载逻辑,方便快速使用,但开发中难免会遇到复杂的使用场景,所以本框架推荐即使不切换图片请求框架继续使用 **Glide** ,也请按照下面的方法,自行实现图片加载策略,因为默认实现的 **GlideImageLoaderStrategy** 是直接打包进框架的,如果是远程依赖,当遇到满足不了需求的情况,你将不能扩展里面的逻辑
+* ! 本框架默认提供了 **GlideImageLoaderStrategy** 和 **ImageConfigImpl** 简单实现了图片加载逻辑,方便快速使用,但开发中难免会遇到复杂的使用场景,所以本框架推荐即使不切换图片请求框架继续使用 **Glide** ,也请按照下面的方法,自行实现图片加载策略,因为默认实现的 **GlideImageLoaderStrategy** 是直接打包进框架的,如果是远程依赖,当遇到满足不了需求的情况,您将不能扩展里面的逻辑
 
 * 使用 **ImageLoader** 必须传入一个实现了 **BaseImageLoaderStrategy** 接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy** ,实现时必须指定一个继承自 **ImageConfig** 的实现类,使用建造者模式,可以储存一些信息,比如 **URL** ,
  **ImageView** , **Placeholder** 等,可以不断的扩展,供图片加载框架使用
@@ -719,7 +719,7 @@ public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<Picas
 }
 ```
 
-* 实现 **ImageCofig** 使用建造者模式(创建新的 **PicassoImageConfig** 适用于新项目,如果想重构之前的项目,使用其他图片加载框架,为了避免影响之前的代码,请继续使用默认提供的 **ImageConfigImpl** 或者你之前自行实现的 **ImageConfig** ,并可继续扩展里面的属性)
+* 实现 **ImageCofig** 使用建造者模式(创建新的 **PicassoImageConfig** 适用于新项目,如果想重构之前的项目,使用其他图片加载框架,为了避免影响之前的代码,请继续使用默认提供的 **ImageConfigImpl** 或者您之前自行实现的 **ImageConfig** ,并可继续扩展里面的属性)
 
 ```java
 public class PicassoImageConfig extends ImageConfig{
