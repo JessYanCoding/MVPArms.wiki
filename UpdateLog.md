@@ -2,11 +2,12 @@ _**升级之前, 请一定记得先同步更新 [**config.gradle**](https://gith
 
 <a name="2.4.0"></a>
 ## 「Version: 2.4.0」Sunday, 8 April 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.3.5...v2.4.0)
+> 之前引入 v2.3.5 及以下的旧版本项目, 只须做一处修改即可兼容 **v2.4.0**, 请注意 _**向下兼容警告**_
 
 
 <a name="2.3.5"></a>
 ## 「Version: 2.3.5」Monday, 15 January 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.3.1...v2.3.5)
-> 之前引入 v2.3.5 以上的旧版本的项目, 无需任何修改即可直接升级, 如果之前自己自定义过 **BaseActivity** 或 **BaseFragment**, 升级到 v2.3.5 之后还需要依照框架中的 **BaseActivity** 和 **BaseFragment**, 实现 **provideCache()** 方法即可
+> 之前引入 v2.3.1 及以下的旧版本项目, 无需任何修改即可直接升级, 如果之前自己自定义过 **BaseActivity** 或 **BaseFragment**, 升级到 v2.3.5 之后还需要依照框架中的 **BaseActivity** 和 **BaseFragment**, 实现 **provideCache()** 方法即可
   * 修复 **ImageLoader** 扩展后发生 **ClassCastException** 异常 [#175](https://github.com/JessYanCoding/MVPArms/issues/175)
   * 修复 **BadParcelableException** 异常([#160](https://github.com/JessYanCoding/MVPArms/issues/160), [#180](https://github.com/JessYanCoding/MVPArms/issues/180))
   * 增加 **IActivity#provideCache()** 和 **IFragment#provideCache()** 方法, 提供在 **Activity** 和 **Fragment** 的生命周期内存取一些必要的数据, 更高级的方式可使用 [LifecycleModel](https://github.com/JessYanCoding/LifecycleModel)
