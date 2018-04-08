@@ -10,7 +10,7 @@ _**升级之前, 请一定记得先同步更新 [**config.gradle**](https://gith
 * 优化 **Demo** 图标
 * 优化 **ImageConfigImpl**, 新增几个字段 (**isCircle**, **imageRadius**, **blurValue** ...), 以添加几个 **GlideImageLoaderStrategy** 默认支持的 **BitmapTransformation**, 以后 **ImageConfigImpl** 将不能存放  **BitmapTransformation** 类型(之前的 **transformation** 字段将作废掉, 将在之后的版本被 **删除** ), **ImageConfigImpl** 以及它的子类只能存放基础类型和 **Android** 包里的类, 尽量避免存放某个图片请求框架的特有类, 这样可以隔离耦合, 降低 **ImageLoader** 切换为其他图片请求框架的风险
 * 调整 **minSdkVersion** 到 **14** (之前是 **15**)
-* 修复 **AnroidStudio v3.1.0** 及以上版本日志输出格式混乱的问题, (据 **JessYan** 猜测, 可能是因为 **AndroidStudio v3.1** 及以上版本将极短时间内以相同 **tag** 输出多次的 **log** 自动合并为一次输出, 导致本来对称的输出日志, 出现不对称的问题)
+* 修复 **AnroidStudio v3.1.0** 及以上版本日志输出格式混乱的问题, (据 **JessYan** 猜测, 可能是因为 **AndroidStudio v3.1.0** 及以上版本将极短时间内以相同 **tag** 输出多次的 **log** 自动合并为一次输出, 导致本来对称的输出日志, 出现不对称的问题)
 * 兼容 **AnroidStudio v3.1.0** ([模板](https://github.com/JessYanCoding/MVPArmsTemplate) 也已兼容)
 * 提升 **RxErrorHandler** 到 **v2.1.1**
 * 提升 **RetrofitUrlManager** 到 **v1.2.5**
