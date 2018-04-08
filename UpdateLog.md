@@ -3,7 +3,26 @@ _**升级之前, 请一定记得先同步更新 [**config.gradle**](https://gith
 <a name="2.4.0"></a>
 ## 「Version: 2.4.0」Sunday, 8 April 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.3.5...v2.4.0)
 > 之前引入 v2.3.5 及以下的旧版本项目, 只须做一处修改即可兼容 **v2.4.0**, 请注意 _**向下兼容警告**_
-
+* 增加 **FormatPrinter**, 提供更规范的网络请求以及网络响应日志打印格式, 并且可以在 **GlobalConfiguration** 中根据自己的需求自定义想要的输出格式, 详见 **Demo**
+* 增加 **BlurTransformation**, 使 **GlideImageLoaderStrategy** 默认支持高斯模糊
+* 移动 **RequestInterceptor** 到 **http.log** 包下, 引用了这个类的地方都需要重新导入正确的包名, 在 **Demo** 中  **GlobalHttpHandlerImpl** 和 **GlobalConfiguration** 这两个类有引用 **RequestInterceptor** ( _**向下兼容警告: 这里需要旧版本项目做出重新导包的调整**_ )
+* 优化 框架和 **Demo** 中的 **Dagger** 应用方式, [模板](https://github.com/JessYanCoding/MVPArmsTemplate) 也做了相应优化
+* 优化 **Demo** 图标
+* 优化 **ImageConfigImpl**, 新增几个字段 (**isCircle**, **imageRadius**, **blurValue** ...), 以添加几个 **GlideImageLoaderStrategy** 默认支持的 **BitmapTransformation**, 以后 **ImageConfigImpl** 将不能存放  **BitmapTransformation** 类型(之前的 **transformation** 字段将作废掉, 将在之后的版本被 **删除** ), **ImageConfigImpl** 以及它的子类只能存放基础类型和 **Android** 包里的类, 尽量避免存放某个图片请求框架的特有类, 这样可以隔离耦合, 降低 **ImageLoader** 切换为其他图片请求框架的风险
+* 调整 **minSdkVersion** 到 **14** (之前是 **15**)
+* 修复 **AnroidStudio v3.1.0** 及以上版本日志输出格式混乱的问题, (据 **JessYan** 猜测, 可能是因为 **AndroidStudio v3.1** 及以上版本将极短时间内以相同 **tag** 输出多次的 **log** 自动合并为一次输出, 导致本来对称的输出日志, 出现不对称的问题)
+* 兼容 **AnroidStudio v3.1.0** ([模板](https://github.com/JessYanCoding/MVPArmsTemplate) 也已兼容)
+* 提升 **RxErrorHandler** 到 **v2.1.1**
+* 提升 **RetrofitUrlManager** 到 **v1.2.5**
+* 提升 **GradlePlugins** 到 **3.1.0**
+* 提升 **SupportLibrary** 到 **v27.1.0**
+* 提升 **Retrofit** 到 **v2.4.0**
+* 提升 **Dagger** 到 **v2.15**
+* 提升 **Glide** 到 **v4.6.1**
+* 提升 **Okhttp** 到 **v3.10.0**
+* 提升 **RxAndroid** 到 **v2.0.2**
+* 提升 **Rxjava** 到 **v2.1.12**
+* 提升 **Upgrade Timber** 到 **v4.7.0**
 
 <a name="2.3.5"></a>
 ## 「Version: 2.3.5」Monday, 15 January 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.3.1...v2.3.5)
