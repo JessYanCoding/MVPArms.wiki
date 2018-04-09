@@ -75,7 +75,7 @@
 <a name="1.1"></a>
 ### 1.1 导入框架
 ```gradle
-compile 'me.jessyan:arms:2.4.0' //使用Rxjava2, 已兼容 AndroidStudio v3.0 以及 Gradle Plugin v3.0
+compile 'me.jessyan:arms:2.4.1' //使用Rxjava2, 已兼容 AndroidStudio v3.0 以及 Gradle Plugin v3.0
 
 --------------------------------------------
 
