@@ -1,8 +1,13 @@
 _**每次升级之前, 请一定记得先同步更新 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) !!!**_
 
+<a name="2.4.1"></a>
+## 「Version: 2.4.1」Monday, 9 April 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.4.0...v2.4.1)
+> **v2.4.1** 修复了 **v2.4.0** 的某些问题, 升级了 **v2.4.0** 的兄弟请尽快升级到 **v2.4.1**
+* 修复在 **DefaultFormatPrinter** 中角标越界的问题
+
 <a name="2.4.0"></a>
 ## 「Version: 2.4.0」Sunday, 8 April 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.3.5...v2.4.0)
-> 之前引入 v2.3.5 及以下的旧版本项目, 只须做一处修改即可兼容 **v2.4.0**, 请注意 _**向下兼容警告**_
+> 之前引入 **v2.3.5** 及以下的旧版本项目, 只须做一处修改即可兼容 **v2.4.0**, 请注意 _**向下兼容警告**_
 * 增加 **FormatPrinter**, 提供更规范的网络请求以及网络响应日志打印格式, 并且可以在 **GlobalConfiguration** 中根据自己的需求自定义想要的输出格式, 详见 **Demo**
 * 增加 **BlurTransformation**, 使 **GlideImageLoaderStrategy** 默认支持高斯模糊
 * 移动 **RequestInterceptor** 到 **http.log** 包下, 引用了这个类的地方都需要重新导入正确的包名, 在 **Demo** 中  **GlobalHttpHandlerImpl** 和 **GlobalConfiguration** 这两个类有引用 **RequestInterceptor** ( _**向下兼容警告: 这里需要旧版本项目做出重新导包的调整**_ )
@@ -26,7 +31,7 @@ _**每次升级之前, 请一定记得先同步更新 [**config.gradle**](https:
 
 <a name="2.3.5"></a>
 ## 「Version: 2.3.5」Monday, 15 January 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.3.1...v2.3.5)
-> 之前引入 v2.3.1 及以下的旧版本项目, 无需做任何修改即可直接升级, 如果之前自己自定义过 **BaseActivity** 或 **BaseFragment**, 升级到 v2.3.5 之后还需要依照框架中的 **BaseActivity** 和 **BaseFragment**, 实现 **provideCache()** 方法即可
+> 之前引入 **v2.3.1** 及以下的旧版本项目, 无需做任何修改即可直接升级, 如果之前自己自定义过 **BaseActivity** 或 **BaseFragment**, 升级到 **v2.3.5** 之后还需要依照框架中的 **BaseActivity** 和 **BaseFragment**, 实现 **provideCache()** 方法即可
   * 修复 **ImageLoader** 扩展后发生 **ClassCastException** 异常 [#175](https://github.com/JessYanCoding/MVPArms/issues/175)
   * 修复 **BadParcelableException** 异常([#160](https://github.com/JessYanCoding/MVPArms/issues/160), [#180](https://github.com/JessYanCoding/MVPArms/issues/180))
   * 增加 **IActivity#provideCache()** 和 **IFragment#provideCache()** 方法, 提供在 **Activity** 和 **Fragment** 的生命周期内存取一些必要的数据, 更高级的方式可使用 [LifecycleModel](https://github.com/JessYanCoding/LifecycleModel)
