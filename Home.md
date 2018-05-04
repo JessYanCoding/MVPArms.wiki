@@ -8,14 +8,16 @@
 ## 通知
 * 沟通交流群: [ ![QQ-Group](https://img.shields.io/badge/QQ群-301733278-orange.svg?style=flat-square) ](https://shang.qq.com/wpa/qunwpa?idkey=1a5dc5e9b2e40a780522f46877ba243eeb64405d42398643d544d3eec6624917)
 
-* [一键生成 MVP, Dagger2 相关类(**开发神器,不看后悔!**)](https://github.com/JessYanCoding/MVPArmsTemplate)
+* [一键生成 MVP, Dagger2 相关类 (**开发神器, 不看后悔!**)](https://github.com/JessYanCoding/MVPArmsTemplate)
 * [MVPArms 学习项目](https://github.com/JessYanCoding/MVPArms/blob/master/CONTRIBUTING_APP.md)
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
-* [常见 Issues](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
+* [常见 Issues (**开发必看, 节约您的时间!**)](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
 * [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
+
+> 扩展项目, 了解一下:
 * [改造 Android 官方架构组件 ViewModel](https://github.com/JessYanCoding/LifecycleModel)
 * [一行代码监听 App 中所有网络链接的上传以及下载进度, 以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager)
-* [以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl](https://github.com/JessYanCoding/RetrofitUrlManager)
+* [以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl](https://github.com/JessYanCoding/RetrofitUr
 
 ## 特性
 * 通用框架, 适合所有类型的项目, 支持大型项目的开发, 兼容组件化开发, 可作为组件化的 **Base** 库
