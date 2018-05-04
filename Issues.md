@@ -9,7 +9,7 @@
 
 <a name="4"></a>
 4. **MVPArms** 为什么使用 [AndroidEventBus](https://github.com/hehonghui/AndroidEventBus) 
- 而不是 **greenrobot** 的 [EventBus](https://github.com/greenrobot/EventBus) ,请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49).
+ 而不是 **greenrobot** 的 [EventBus](https://github.com/greenrobot/EventBus) ,请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49), **AndroidEventBus** 在组件化中相较于 **EventBus** 也更容定位和管理事件
 
 <a name="5"></a>
 5. 第一次启动 **app** 时,冷启动会白屏很久,这并不是因为本框架导致的,是因为 **Instant Run** 在 **Debug** 模式下会在第一次启动时部署一些资源,如果签名打 **Release** 安装包则不会出现冷启动很慢的情况,所以不用担心影响用户体验.
