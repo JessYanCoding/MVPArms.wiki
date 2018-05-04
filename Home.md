@@ -13,6 +13,8 @@
 * [更新日志](https://github.com/JessYanCoding/MVPArms/wiki/UpdateLog)
 * [常见 Issues (**开发必看, 节约您的时间!**)](https://github.com/JessYanCoding/MVPArms/wiki/Issues)
 * [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
+
+* 扩展项目了解一下:
 * [改造 Android 官方架构组件 ViewModel](https://github.com/JessYanCoding/LifecycleModel)
 * [一行代码监听 App 中所有网络链接的上传以及下载进度, 以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager)
 * [以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl](https://github.com/JessYanCoding/RetrofitUrlManager)
