@@ -38,7 +38,7 @@ dependencies {
 ```
 
 <a name="9"></a>
-9. 本框架 **master** 分支使用的是 **Rxjava2** ,**rx1** 分支使用的是 **Rxjava1** , **rx1** 分支已停止维护,建议使用 **master** 分支,也就是 **2.x.x** 版本.
+9. 本框架 **master** 分支使用的是 **Rxjava2**, **rx1** 分支使用的是 **Rxjava1**, **rx1** 分支已停止维护, 建议使用 **master** 分支, 也就是 **2.x.x** 版本.
 
 <a name="10"></a>
 10. 对于逻辑简单的页面可以不使用 **Presenter**,直接在 **Activity** 或 **Fragment** 中处理逻辑,不给 **Activity** 或 **Fragment** 指定 **Presenter** 的范型即不使用 **Presenter**,在 **Presenter** 中如果不需要处理数据,可以不提供
