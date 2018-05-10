@@ -92,7 +92,7 @@ compile 'me.jessyan:arms:1.6.3' //使用Rxjava1 (请注意 Rxjava1 的版本以�
 
 
 
-```grovry
+```gradle
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 apply from: "config.gradle" //这里表示引用config.gradle文件
 buildscript {
