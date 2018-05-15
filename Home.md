@@ -15,7 +15,7 @@
 * [意见收集](https://github.com/JessYanCoding/MVPArms/issues/40)
 
 > 扩展项目, 了解一下:
-* [MVPArms 官方组件化方案 ArmsComponent](https://github.com/JessYanCoding/ArmsComponent)
+* [**MVPArms 官方组件化方案 ArmsComponent**](https://github.com/JessYanCoding/ArmsComponent)
 
 * [改造 Android 官方架构组件 ViewModel](https://github.com/JessYanCoding/LifecycleModel)
 * [一行代码监听 App 中所有网络链接的上传以及下载进度, 以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager)
