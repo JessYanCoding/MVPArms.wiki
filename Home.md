@@ -9,7 +9,7 @@
 ## 通知
 * 沟通交流群: [ ![QQ-Group](https://img.shields.io/badge/QQ群-301733278-orange.svg?style=flat-square) ](https://shang.qq.com/wpa/qunwpa?idkey=1a5dc5e9b2e40a780522f46877ba243eeb64405d42398643d544d3eec6624917)
 
-* 一键生成模板, 开发神器, 不看后悔! (现提供两种模板, 让您无需理解 Wiki 文档便可快速开启 MVPArms 的世界)
+* 一键生成模板, 开发神器, 不看后悔! (MVPArms 的所有架构规范现已嵌入以下两种模板中, 让您无需理解 Wiki 文档便可快速开启 MVPArms 的世界)
   * [一键生成 app Module (使用此模板可直接生成 **Wiki** 文档第一章 **开发准备** 的所有内容)](https://github.com/JessYanCoding/MVPArms-Module-Template)
   * [一键生成 MVP, Dagger2 相关类 (使用此模板可直接生成 **Wiki** 文档第二章 **快速开始** 的所有内容)](https://github.com/JessYanCoding/MVPArmsTemplate)
 * [MVPArms 学习项目](https://github.com/JessYanCoding/MVPArms/blob/master/CONTRIBUTING_APP.md)
