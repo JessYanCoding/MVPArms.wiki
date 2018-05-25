@@ -112,7 +112,7 @@ allprojects {
     repositories {
         google() //AndroidStudio v3.0 可以使用 google() 替代 maven { url "https://maven.google.com" }
         jcenter()
-        maven { url "https://jitpack.io" }//RxCache 需要 jitpack 仓库 
+        maven { url "https://jitpack.io" }//注意!!! RxCache 是托管于 jitpack 仓库的, 如果没有这一段代码将永远依赖不了 RxCache
     }
 }
 
