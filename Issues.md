@@ -7,7 +7,7 @@
 <a name="3"></a>
 3. 在 **Android 4.4** 或以下版本如果突然出现 **java.lang.NoClassDefFoundError** 错误, 或者 **java.lang.ClassNotFoundException** 异常, 以及无缘无故提示 **Unable to find ConfigModule** 异常, 请根据这个 [解决方案](http://www.jianshu.com/p/48523f05c569) 处理.  
 
-如果在 **Android 5.0** 或以上版本出现以上问题, 请在接入 **com.android.support:multidex:x.y.z** 后, 在 **Module** 的 **build.gradle** 中加入以下代码:
+如果在 **Android 5.0** 或以上版本出现以上问题, 请在接入 **com.android.support:multidex:x.y.z** 后, 在当前 **Module** 的 **build.gradle** 中加入以下代码:
    ```gradle
    dexOptions {
         javaMaxHeapSize "4g"
