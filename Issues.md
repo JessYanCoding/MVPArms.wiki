@@ -5,7 +5,20 @@
 2. **Github** 仓库的最新代码会领先于 **Jcenter** 远程库,具有下一个版本的新特性,所以会发现在 **Github** 仓库里最新的 **Demo** 上使用最新的远程库版本,会出现版本不兼容的情况,这时请进入 [这里](https://github.com/JessYanCoding/MVPArms/releases) 查看对应的版本并下载下来删除 **arms Module** 后,将 **Demo** 依赖对应版本的远程库即可使用,也可以直接使用 **git checkout (对应版本号, 如 v2.2.0)** 切换到对应版本的 **Release** 代码.
 
 <a name="3"></a>
-3. 在 **Android 4.4** 或以下版本如果突然出现 **java.lang.NoClassDefFoundError** 错误, 或者 **java.lang.ClassNotFoundException** 异常, 以及无缘无故提示 **Unable to find ConfigModule** 异常, 请根据这个 [解决方案](http://www.jianshu.com/p/48523f05c569) 处理.
+3. 在 **Android 4.4** 或以下版本如果突然出现 **java.lang.NoClassDefFoundError** 错误, 或者 **java.lang.ClassNotFoundException** 异常, 以及无缘无故提示 **Unable to find ConfigModule** 异常, 请根据这个 [解决方案](http://www.jianshu.com/p/48523f05c569) 处理.  
+
+如果在 **Android 5.0** 或以上版本出现以上问题, 请在接入 **com.android.support:multidex:x.y.z** 后, 在 **Module** 的 **build.gradle** 中加入以下代码:
+   ```gradle
+   dexOptions {
+        javaMaxHeapSize "4g"
+        jumboMode = true
+        preDexLibraries = false
+        additionalParameters = [
+                '--multi-dex',//多分包
+                '--set-max-idx-number=60000'//每个包内方法数上限
+        ]
+    }
+   ```
 
 <a name="4"></a>
 4. **MVPArms** 为什么使用 [AndroidEventBus](https://github.com/hehonghui/AndroidEventBus) 
