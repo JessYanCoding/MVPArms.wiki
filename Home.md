@@ -45,13 +45,13 @@
 * **Demo** 修改包名后就可以直接使用, 快速接入(老项目接入请按下面的步骤)
 
 ## 框架结构
-<img src="https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/Architecture.png" >
+<img src="https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/Architecture.png">
 
 ## 包结构
 <img src="https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/package.png" width="50%" height="50%">
 
 ## Application 结构 (MVPArms 使用者贡献)
-<img src="https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/ApplicationArchitecture.jpg" width="250%" height="250%">
+<img src="https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/ApplicationArchitecture.jpg">
 
 ## 开发须知
 * 开发者需要具有一定的 **Android** 开发能力,以及自我解决问题的能力
