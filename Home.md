@@ -50,6 +50,9 @@
 ## 包结构
 <img src="https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/package.png" width="50%" height="50%">
 
+## Application 结构 (MVPArms 使用者贡献)
+![ApplicationArchitecture](https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/ApplicationArchitecture.jpg)
+
 ## 开发须知
 * 开发者需要具有一定的 **Android** 开发能力,以及自我解决问题的能力
 * 开发者必须有使用 **Dagger2** , **Rxjava** , **Retrofit** 的经验,没使用过也必须了解,不然很难上手
