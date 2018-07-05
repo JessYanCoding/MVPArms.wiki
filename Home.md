@@ -51,7 +51,7 @@
 <img src="https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/package.png" width="50%" height="50%">
 
 ## Application 结构 (MVPArms 使用者贡献)
-<img src="https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/ApplicationArchitecture.jpg" >
+<img src="https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/ApplicationArchitecture.jpg" width="150%" height="150%">
 
 ## 开发须知
 * 开发者需要具有一定的 **Android** 开发能力,以及自我解决问题的能力
