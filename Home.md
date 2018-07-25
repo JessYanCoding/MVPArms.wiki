@@ -169,7 +169,7 @@ android {
 
 <a name="1.3.1"></a>
 #### 1.3.1 依赖Dagger2
-> 本框架全部使用Dagger2管理,所以必须依赖Dagger2,找到app的**build.gradle**,加入如下代码
+> 本框架全部使用 **Dagger2** 管理, 所以必须依赖 **Dagger2**,找到 **app** 的 **build.gradle**, 加入如下代码
 
 ```gradle
 apply plugin: 'com.android.application'
