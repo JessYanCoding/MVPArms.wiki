@@ -169,7 +169,7 @@ android {
 
 <a name="1.3.1"></a>
 #### 1.3.1 依赖Dagger2
-> 本框架全部使用 **Dagger2** 管理, 所以必须依赖 **Dagger2**,找到 **app** 的 **build.gradle**, 加入如下代码
+> 本框架全部使用 **Dagger2** 管理, 所以必须依赖 **Dagger2**, 找到 **app** 的 **build.gradle**, 加入如下代码
 
 ```gradle
 apply plugin: 'com.android.application'
@@ -282,25 +282,25 @@ android {
 
 <a name="1.5"></a>
 ### 1.5 混淆
-由于本框架依赖大量三方库,所以已经在 `arms Module` 下的 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 中提供了本框架所依赖三方库的所有规则,如果想使用它,请复制它替换 `demo Module` 中的 **proguard-rules.pro** (**Demo** 并不能直接使用这个 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 进行混淆),混淆前务必注意将 **Java Bean** ,**自定义组件** 等必需的规则添加进 **proguard-rules.pro**
+由于本框架依赖大量三方库, 所以已经在 `arms Module` 下的 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 中提供了本框架所依赖三方库的所有规则, 如果想使用它, 请复制它替换 `demo Module` 中的 **proguard-rules.pro** (**Demo** 并不能直接使用这个 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 进行混淆), 混淆前务必注意将 **Java Bean**, **自定义组件** 等必需的规则添加进 **proguard-rules.pro**
 
 <a name="1.6"></a>
 ### 1.6 版本更新
 * 如通过 **Gradle** 远程依赖本框架请忽略  
 
-> 如果您获得本框架的方式是通过**clone**或者下载:  
+> 如果您获得本框架的方式是通过 **clone** 或者下载:  
  
-1. 直接可以通过命令行`git pull origin master`拉取最新的版本并自动合并
-2. 如果您修改了包名还得执行命令`git rm --cache -r app/src/main/java/me/jessyan/mvparms`,下次拉取时就不会拉取**Demo**的内容
+1. 可直接通过命令行 `git pull origin master` 拉取最新的版本并自动合并
+2. 如果您修改了包名还得执行命令 `git rm --cache -r demo/src/main/java/me/jessyan/mvparms`, 下次拉取时就不会拉取 **Demo** 的内容
 
-> 如果您获得本框架的方式是通过**fork**到自己仓库后,**clone**或下载:  
+> 如果您获得本框架的方式是通过 **fork** 到自己仓库后, **clone**或下载:  
 
 1. `git remote add arms git@github.com:JessYanCoding/MVPArms.git
-` 添加远程仓库,**arms**是远程仓库的代号,可自定义,以后都通过这个代号对远程仓库作操作
-2. `git fetch arms`拉取远程仓库最新的版本
-3. `git merge arms/master --allow-unrelated-histories`合并远程仓库到当前分支
-4. 后面如果本框架有更新就只用重复2,3步,`--allow-unrelated-histories`只用在第一次合并时添加
-5. 如果您修改了包名还得执行命令`git rm --cache -r app/src/main/java/me/jessyan/mvparms`,下次拉取时就不会拉取**Demo**的内容
+` 添加远程仓库, **arms** 是远程仓库的代号, 可自定义, 以后都通过这个代号对远程仓库作操作
+2. `git fetch arms` 拉取远程仓库最新的版本
+3. `git merge arms/master --allow-unrelated-histories` 合并远程仓库到当前分支
+4. 后面如果本框架有更新就只用重复2, 3步, `--allow-unrelated-histories` 只用在第一次合并时添加
+5. 如果您修改了包名还得执行命令 `git rm --cache -r demo/src/main/java/me/jessyan/mvparms`, 下次拉取时就不会拉取 **Demo** 的内容
 
 
 <a name="2"></a>
@@ -317,24 +317,24 @@ android {
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
-     //使用builder可以为框架配置一些配置信息
+     //使用 builder 可以为框架配置一些配置信息
      builder.baseurl(Api.APP_DOMAIN)
             .cacheFile(New File("cache"));
     }
 
     @Override
     public void injectAppLifecycle(Context context, List<AppLifecycles> lifecycles) {
-     //向Application的生命周期中注入一些自定义逻辑
+     //向 Application的 生命周期中注入一些自定义逻辑
     }
 
     @Override
     public void injectActivityLifecycle(Context context, List<Application.ActivityLifecycleCallbacks> lifecycles) {
-    //向Activity的生命周期中注入一些自定义逻辑
+    //向 Activity 的生命周期中注入一些自定义逻辑
     }
 
     @Override
     public void injectFragmentLifecycle(Context context, List<FragmentManager.FragmentLifecycleCallbacks> lifecycles) {
-    //向Fragment的生命周期中注入一些自定义逻辑
+    //向 Fragment 的生命周期中注入一些自定义逻辑
 }
 }
 ```
@@ -593,7 +593,7 @@ public interface UserComponent {
 
 <a name="3.1"></a>
 ### 3.1 App全局配置信息(使用Dagger注入)
-> **GlobalConfigModule**使用建造者模式将**App**的全局配置信息封装进**Module**(使用Dagger注入到需要配置信息的地方),可以配置**CacheFile**,**Interceptor**等,甚至于**Retrofit**,**Okhttp**,**RxCache**都可以自定义配置,因为使用的是建造者模式所以如您有其他配置信息需要使用`Dagger`注入,直接就可以添加进**Builder**并且不会影响到其他地方
+> **GlobalConfigModule** 使用建造者模式将 **App** 的全局配置信息封装进 **Module** (使用Dagger注入到需要配置信息的地方), 可以配置 **CacheFile**, **Interceptor** 等, 甚至于**Retrofit**, **Okhttp**, **RxCache** 都可以自定义配置, 因为使用的是建造者模式所以如您有其他配置信息需要使用 `Dagger`注入, 直接就可以添加进 **Builder** 并且不会影响到其他地方
 
 * GlobalConfigModule 需依赖于 [ConfigModule](#2.1) 使用
 
@@ -601,7 +601,7 @@ public interface UserComponent {
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
-     //使用builder可以为框架配置一些配置信息
+     //使用 builder 可以为框架配置一些配置信息
        builder.baseurl(Api.APP_DOMAIN)
               .gsonConfiguration((context12, gsonBuilder) -> {//这里可以自己自定义配置Gson的参数
                     gsonBuilder
@@ -731,7 +731,7 @@ public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<Picas
 }
 ```
 
-* 实现 **ImageCofig** 使用建造者模式(创建新的 **PicassoImageConfig** 适用于新项目,如果想重构之前的项目,使用其他图片加载框架,为了避免影响之前的代码,请继续使用默认提供的 **ImageConfigImpl** 或者您之前自行实现的 **ImageConfig** ,并可继续扩展里面的属性)
+* 实现 **ImageConfig** 使用建造者模式(创建新的 **PicassoImageConfig** 适用于新项目,如果想重构之前的项目,使用其他图片加载框架,为了避免影响之前的代码,请继续使用默认提供的 **ImageConfigImpl** 或者您之前自行实现的 **ImageConfig** ,并可继续扩展里面的属性)
 
 ```java
 public class PicassoImageConfig extends ImageConfig{
@@ -797,7 +797,7 @@ public class GlobalConfiguration implements ConfigModule {
     }
 }
 
-方法二: 拿到AppComponent中的 ImageLoader,通过方法传入
+方法二: 拿到 AppComponent 中的 ImageLoader, 通过方法传入
 mApplication
 	.getAppComponent()
 	.imageLoader()
@@ -858,7 +858,7 @@ PermissionUtil.launchCamera(new PermissionUtil.RequestPermission() {
 
 <a name="3.10"></a>
 ### 3.10 Gradle配置启动DeBug模式
-> 在主项目(app)的build.gradle中配置是否开启打印**Log**或则是否使用`LeakCanary`,等调试工具
+> 在主 Module (app) 的 build.gradle 中配置是否开启打印 **Log** 或者是否使用 `LeakCanary` 等调试工具
 
 * 在build.gradle中配置
 
@@ -869,7 +869,7 @@ android {
     buildTypes {
 
         debug {
-        //这两个变量是自定义的,自己也可以自定义字段,他会默认配置到BuildConfig中,app中可以根据这些字段执行一些操作
+        //这两个变量是自定义的, 自己也可以自定义字段, 他会默认配置到 BuildConfig 中, 在 App 中可以根据这些字段执行一些操作
             buildConfigField "boolean", "LOG_DEBUG", "true"
             buildConfigField "boolean", "USE_CANARY", "true"
             minifyEnabled false
@@ -886,7 +886,7 @@ android {
     
 ```
 
-*  在代码中使用(比如在 **App** 初始化时做一些初始化的设置)
+*  在代码中使用 (比如在 **App** 初始化时做一些初始化的设置)
 
 ```java
 @Override
@@ -907,12 +907,12 @@ android {
 ```
 <a name="3.11"></a>
 ### 3.11 AppManager(管理所有的Activity)
-> **AppManager**用于管理所有的Activity,内部持有一个含有所有存活的Activity(未调用onDestroy)的List,和一个当前在最前端的Activity(未调用onPause),**AppManager**封装有多种方法,可以很方便的对它们进行操作,也可以在未持有**AppManager**的情况下,通过`EventBus`远程遥控它的所有方法,这样我们可以在整个**app**的任何地方对任何Activity进行全局操作,比如在**app**请求网络超时时让最前端的Activity显示连接超时的交互页面(这个逻辑不用写到当前请求的Activity里,可以在一个单例类里做全局的统一操作,因为可以随时通过**AppManager**拿到当前的Activity)
+> **AppManager** 用于管理所有的 Activity, 内部持有一个含有所有存活的 Activity (未调用onDestroy) 的 List, 和一个当前在最前端的 Activity (未调用onPause), **AppManager** 封装有多种方法, 可以很方便的对它们进行操作, 也可以在未持有 **AppManager** 的情况下, 通过 `EventBus` 远程遥控它的所有方法, 这样我们可以在整个 **App** 的任何地方对任何 Activity 进行全局操作, 比如在 **App** 请求网络超时时让最前端的 Activity 显示连接超时的交互页面 (这个逻辑不用写到当前请求的 Activity 里, 可以在一个单例类里做全局的统一操作, 因为可以随时通过 **AppManager** 拿到当前的 Activity)
 
 
-* 远程遥控通过 **AppManager.post(Message)** 实现,通过 **Message** 对象中不同的 **what** 区分不同的方法和 **Handler** 同理,并且可以根据自己的需求不断扩展
+* 远程遥控通过 **AppManager.post(Message)** 实现, 通过 **Message** 对象中不同的 **what** 区分不同的方法和 **Handler** 同理, 并且可以根据自己的需求不断扩展
 
-* 如何扩展自己的需求? 在 **ConfigModule#injectAppLifecycle(Context, List)** 中通过 **AppLifecycles#onCreate(Application)**,在 **App** 初始化时,配置满足自己需求的 **HandleListener**
+* 如何扩展自己的需求? 在 **ConfigModule#injectAppLifecycle(Context, List)** 中通过 **AppLifecycles#onCreate(Application)**, 在 **App** 初始化时, 配置满足自己需求的 **HandleListener**
 ```java
    @Override
     public void injectAppLifecycle(Context context, List<AppLifecycles> lifecycles) {
@@ -944,7 +944,7 @@ android {
 
 <a name="3.12"></a>
 ### 3.12 AppDelegate(代理 Application 生命周期)
-> **AppDelegate** 可以代理 **Application**的生命周期,在对应的生命周期,执行对应的逻辑,因为 **Java** 只能单继承,所以当遇到某些三方库需要继承于它的 **Application** 的时候,就只有自定义 **Application** 并继承于三方库的 **Application**,这时就不用再继承 **BaseApplication**,只用在自定义 **Application** 中对应的生命周期调用 **AppDelegate** 对应的方法(**Application** 一定要实现 **APP** 接口),框架就能照常运行,并且 **Application** 中对应的生命周期可使用以下方式扩展
+> **AppDelegate** 可以代理 **Application** 的生命周期, 在对应的生命周期, 执行对应的逻辑, 因为 **Java** 只能单继承, 所以当遇到某些三方库需要继承于它的 **Application** 的时候, 就只有自定义 **Application** 并继承于三方库的 **Application**, 这时就不用再继承 **BaseApplication**, 只用在自定义 **Application** 中对应的生命周期调用 **AppDelegate** 的对应方法 (**Application** 一定要实现 **APP** 接口), 框架就能照常运行, 并且 **Application** 中对应的生命周期可使用以下方式扩展
 
 
 ```java
@@ -952,7 +952,7 @@ public class GlobalConfiguration implements ConfigModule {
 
 @Override
     public void injectAppLifecycle(Context context, List<AppLifecycles> lifecycles) {
-        // AppLifecycles 的所有方法都会在基类Application对应的生命周期中被调用,所以在对应的方法中可以扩展一些自己需要的逻辑
+        // AppLifecycles 的所有方法都会在基类 Application 对应的生命周期中被调用, 所以可以在对应的方法中可以扩展一些自己需要的逻辑
         lifecycles.add(new AppLifecycles() {
             private RefWatcher mRefWatcher;//leakCanary观察器
 
