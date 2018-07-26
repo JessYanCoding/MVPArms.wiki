@@ -1,8 +1,8 @@
 ![Logo](https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/arms_banner_v1.0.jpg)
 
 ## 概述
-**MVPArms** 是一个整合了大量主流开源项目的 **Android MVP** 快速搭建框架, 其中包含 **Dagger2**、**Retrofit**、**Rxjava** 以及 **RxLifecycle**、**RxCache** 等 **Rx** 系三方库, 并且提供 **UI** 自适应方案, 本框架将它们结合起来, 并全部使用 **Dagger2**
- 管理并提供给开发者使用, 使用本框架开发您的项目, 就意味着您已经拥有一个 **MVP** + **Dagger2** + **Retrofit** + **Rxjava** 项目
+**MVPArms** 是一个整合了大量主流开源项目的 **Android MVP** 快速搭建框架, 其中包含 **Dagger2**、**Retrofit**、**RxJava** 以及 **RxLifecycle**、**RxCache** 等 **Rx** 系三方库, 并且提供 **UI** 自适应方案, 本框架将它们结合起来, 并全部使用 **Dagger2**
+ 管理并提供给开发者使用, 使用本框架开发您的项目, 就意味着您已经拥有一个 **MVP** + **Dagger2** + **Retrofit** + **RxJava** 项目
 
 [**MVPArt**](https://github.com/JessYanCoding/MVPArt) 是一个新的 **MVP** 架构, 适合中小型项目, 旨在解决传统 **MVP** 类和接口太多, 并且 **Presenter** 和 **View** 通过接口通信过于繁琐, 重用 **Presenter** 代价太大等问题
 
