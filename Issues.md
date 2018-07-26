@@ -1,4 +1,4 @@
-#### 这里陈列的是 **Arms** 框架的常见 **Issues** 以及解决方案，如果在这里没找到您需要的答案，不妨前往 [历史 Issues ](https://github.com/JessYanCoding/MVPArms/issues?q=is%3Aissue+is%3Aclosed) 碰碰运气
+#### 在这里陈列的内容是 **Arms** 框架的常见 **Issues** 以及解决方案，如果在这里没找到您需要的答案，不妨前往 [历史 Issues ](https://github.com/JessYanCoding/MVPArms/issues?q=is%3Aissue+is%3Aclosed) 碰碰运气
 
 <a name="1"></a>        
 1.**Dagger** 前缀的类为 **Dagger2** 使用 **Apt** 自动生成的,如果缺失的话,先把报错的部分注释掉,然后编译下项目,**Dagger** 前缀的类就自动生成了,这个时候打开注释就可以了, [更多 Dagger 注入的常见问题](https://github.com/JessYanCoding/MVPArms/issues/189), 具体用法请参照 **Dagger2** 的 [官方文档](https://google.github.io/dagger/).
