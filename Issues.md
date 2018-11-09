@@ -79,4 +79,7 @@ dependencies {
 16. [**RxCache** 出现 `java.lang.ClassCastException: com.google.gson.internal.LinkedTreeMap` 异常?](https://github.com/VictorAlbertos/RxCache/issues/73)
 
 <a name="17"></a>
-17. [在 **Fragment** 中, **RxLifecycle** 因未正常工作, 导致 **mRootView** 在 **doFinally** 时为 **null** 抛出空指针](https://blog.csdn.net/castledrv/article/details/79796808)
+17. [框架是怎么在不继承 **RxAppCompatActivity** 的情况下完成 **RxLifecycle** 的绑定的?](https://github.com/JessYanCoding/MVPArms/issues/177)
+
+<a name="18"></a>
+18. [在 **Fragment** 中, **RxLifecycle** 因未正常工作, 导致 **mRootView** 在 **doFinally** 时为 **null** 抛出空指针](https://blog.csdn.net/castledrv/article/details/79796808)
