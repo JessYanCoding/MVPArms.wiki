@@ -2,7 +2,7 @@
 
 <a name="2.5.0"></a>
 ## 「Version: 2.5.0」Wednesday, 7 November 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.4.1...v2.5.0)
-> **v2.5.0** 将一些 **Arms** 核心库的代码抽取到了扩展库中，以便于使用者可以灵活的选择不同的三方库，并且还可以减轻 **Arms** 的体积，后续还会继续分拆更多的扩展库出来，让 **Arms** 扩展性更强，体积更轻，想让旧项目从 **v2.4.1** 升级到 **v2.5.0** 请看 [这里](https://github.com/JessYanCoding/MVPArms/commit/1ba6ae7b6d049a0a1bef349fb0b9109bf604e046)!!!
+> **v2.5.0** 将一些 **Arms** 核心库的代码抽取到了扩展库中，以便于使用者可以灵活的选择不同的三方库，并且还可以减轻 **Arms** 的体积，后续还会继续分拆更多的扩展库出来，让 **Arms** 扩展性更强，体积更轻，想让旧项目从 **v2.4.1** 升级到 **v2.5.0** 根据 [这里](https://github.com/JessYanCoding/MVPArms/commit/1ba6ae7b6d049a0a1bef349fb0b9109bf604e046) 修改即可!!!
 
 <a name="2.4.1"></a>
 ## 「Version: 2.4.1」Monday, 9 April 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.4.0...v2.4.1)
