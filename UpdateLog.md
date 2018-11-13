@@ -1,5 +1,8 @@
 ## _每次升级之前, 请一定记得先同步更新 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) !!!_
 
+<a name="2.5.0"></a>
+## 「Version: 2.5.0」Wednesday, 7 November 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.4.1...v2.5.0)
+
 <a name="2.4.1"></a>
 ## 「Version: 2.4.1」Monday, 9 April 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.4.0...v2.4.1)
 > **v2.4.1** 修复了 **v2.4.0** 的某些问题, 已经升级了 **v2.4.0** 的兄弟请尽快升级到 **v2.4.1**
