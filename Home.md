@@ -81,7 +81,7 @@
 
 <a name="1"></a>
 ## 1 开发准备
-> 本框架建议直接使用 **Gradle** 远程依赖,框架已经提供了很多用于扩展的接口,足以满足日常需求,如非必须,请不要使用依赖 **Module** 的方式以及修改框架源码
+> 本框架建议直接使用 **Gradle** 远程依赖, 框架已经提供了很多用于扩展的接口, 足以满足日常需求, 如非必须, 请不要使用依赖 **Module** 的方式以及修改框架源码
 
 <a name="1.1"></a>
 ### 1.1 导入框架
@@ -97,8 +97,6 @@ implementation 'me.jessyan:arms:1.6.3' //使用Rxjava1 (请注意 Rxjava1 的版
 ### 1.2 引用config.build
 > 本框架提供一个含有大量第三方库的 **config.gradle** 文件 (里面的所有第三方库并不会全部被引入到项目中, 只是作为变量方便项目中多个位置进行引用, 特别适用于多 Module 的项目), 用于第三方库的版本管理, 将 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) 复制进根目录, 并在项目的顶级 [**build.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/build.gradle#L2) 中引用它
 
-
-
 ```gradle
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 apply from: "config.gradle" //这里表示引用config.gradle文件
@@ -108,7 +106,7 @@ buildscript {
         jcenter()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.1.2'
+        classpath 'com.android.tools.build:gradle:x.y.z'
     }
 }
 
