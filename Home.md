@@ -98,7 +98,6 @@ implementation 'me.jessyan:arms:1.6.3' //使用Rxjava1 (请注意 Rxjava1 的版
 > 本框架提供一个含有大量第三方库的 **config.gradle** 文件 (里面的所有第三方库并不会全部被引入到项目中, 只是作为变量方便项目中多个位置进行引用, 特别适用于多 Module 的项目), 用于第三方库的版本管理, 将 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) 复制进根目录, 并在项目的顶级 [**build.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/build.gradle#L2) 中引用它
 
 ```gradle
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
 apply from: "config.gradle" //这里表示引用config.gradle文件
 buildscript {
     repositories {
@@ -124,23 +123,22 @@ task clean(type: Delete) {
 ```
 <a name="1.2.1"></a>
 #### 1.2.1 使用config.build
-> 因为在顶级 **build.gradle** 中引用了它,所以在整个项目的所有 **build.gradle** 中都可以使用 **rootProject.xxx** 来使用它里面的内容
+> 因为在顶级 **build.gradle** 中引用了 **config.gradle**, 所以在整个项目的所有 **build.gradle** 中都可以使用 **rootProject.xxx** 来引用 **config.gradle** 中声明的内容
 
 ```gradle
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
-    testCompile rootProject.ext.dependencies["junit"]
-    compile rootProject.ext.dependencies["support-v4"]
-    compile rootProject.ext.dependencies["gson"]
-    compile rootProject.ext.dependencies["appcompat-v7"]
-    compile rootProject.ext.dependencies["cardview-v7"]
-    compile rootProject.ext.dependencies["autolayout"]
-    compile rootProject.ext.dependencies["butterknife"]
-    compile rootProject.ext.dependencies["androideventbus"]
+    testImplementation rootProject.ext.dependencies["junit"]
+    implementation rootProject.ext.dependencies["support-v4"]
+    implementation rootProject.ext.dependencies["gson"]
+    implementation rootProject.ext.dependencies["appcompat-v7"]
+    implementation rootProject.ext.dependencies["cardview-v7"]
+    implementation rootProject.ext.dependencies["autolayout"]
+    implementation rootProject.ext.dependencies["butterknife"]
+    implementation rootProject.ext.dependencies["androideventbus"]
     }
 
 ```
-> 也可以使用它来管理一些项目的信息, 这样有多个 **module** 也可以直接使用同一个信息
+> 也可以使用 **config.gradle** 来管理一些项目的基本信息, 这样有多个 **module** 也可以直接使用同一个值
 
 ```gradle
 android {
@@ -153,12 +151,6 @@ android {
         targetSdkVersion rootProject.ext.android["targetSdkVersion"]
         versionCode rootProject.ext.android["versionCode"]
         versionName rootProject.ext.android["versionName"]
-    }
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-        }
     }
 }
 ```
