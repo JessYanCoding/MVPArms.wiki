@@ -156,62 +156,47 @@ android {
 ```
 
 <a name="1.3"></a>
-### 1.3 配置Build.gradle
+### 1.3 配置 build.gradle
 
 <a name="1.3.1"></a>
-#### 1.3.1 依赖Dagger2
+#### 1.3.1 依赖 Dagger2
 > 本框架全部使用 **Dagger2** 管理, 所以必须依赖 **Dagger2**, 找到 **app** 的 **build.gradle**, 加入如下代码
 
 ```gradle
-apply plugin: 'com.android.application'
-
-buildscript {
-    repositories {
-        jcenter()
-    }
-}
-
 dependencies {
-    annotationProcessor rootProject.ext.dependencies["butterknife-compiler"] //Butterknife 插件,很多人因为没加这个而报错,切记!!!
-    annotationProcessor rootProject.ext.dependencies["dagger2-compiler"]//依赖插件, annotationProcessor 是 AndroidStudio 自带并用来替换 APT 
+    annotationProcessor rootProject.ext.dependencies["butterknife-compiler"] //Butterknife 插件, 很多人因为没加这个而报错, 切记!!!
+    annotationProcessor rootProject.ext.dependencies["dagger2-compiler"]//依赖插件
 }
-
 ```
 
 <a name="1.3.2"></a>
-#### 1.3.2 使用Lambda
-> 本框架的 **Demo** , 默认使用 `Lambda`, 如您不想使用 `Lambda` 或使用 AndroidStudio v3.0 (兼容 java8, 默认支持 `Lambda`, 但需手动指定 **targetCompatibility**), 请忽略以下的配置
+#### 1.3.2 使用 Lambda
+> 本框架的 **Demo**, 默认使用 **Lambda**, 如您不想使用 **Lambda** 或使用 AndroidStudio v3.0 (兼容 Java8, 默认支持 **Lambda**, 但需手动指定 **targetCompatibility**), 请忽略以下的配置
 
-* 在项目根目录的 **Build.gradle** 中依赖 **Lambda插件**
+* 在项目根目录的顶级 **build.gradle** 中依赖 **Lambda** 插件
 
 ```gradle
 buildscript {
-    repositories {
-        jcenter()
-    }
     dependencies {
-        classpath 'com.android.tools.build:gradle:2.3.3'
+        classpath 'com.android.tools.build:gradle:x.y.z'
         //lambda
         classpath 'me.tatarka:gradle-retrolambda:3.6.0'
     }
 }
-
 ```
 
-* 在 **app** 的 **Build.gradle** 中引入 **Lambda** 插件
+* 在 **app** 的 **build.gradle** 中引入 **Lambda** 插件
 
 ```gradle
 apply plugin: 'me.tatarka.retrolambda'
 
 android {
-
-    compileOptions {//就算您使用 AndroidStuido v3.0, 也需要配置以下参数
+    compileOptions {
+        //就算您使用 AndroidStuido v3.0, 也需要配置以下参数
         targetCompatibility JavaVersion.VERSION_1_8
         sourceCompatibility JavaVersion.VERSION_1_8
     }
-    
 }
-
 ```
 
 <a name="1.4"></a>
@@ -227,37 +212,39 @@ android {
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
     <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-    
 ```
 
 <a name="1.4.2"></a>
 #### 1.4.2 指定 Application
-> 本框架想要正常运行需要使用框架提供的 **BaseApplication** ,当然您也可以自定义一个 **Application** 继承于它,也可以不用继承,直接将 **BaseApplication** 的代码复制到您自定义的 **Application** 里(里面只有几行代码),但是我并不推荐您使用后面的两种方式,因为本框架已经向开发者提供了 [ConfigModule#injectAppLifecycle](#2.1) 方法,可以在运行时动态的向 **BaseApplication** 中插入任意代码,这样即使您不需要自定义 **Application** ,也可以做到初始化自己的业务
+> 本框架想要正常运行需要使用框架提供的 **BaseApplication**, 当然您也可以自定义一个 **Application** 继承于它, 也可以不用继承, 直接将 **BaseApplication** 的代码复制到您自定义的 **Application** 中 (里面只有几行代码), 但是我并不推荐您使用后面的两种方式, 因为本框架已经向开发者提供了 [ConfigModule#injectAppLifecycle](#2.1) 方法, 可以在运行时动态的向 **BaseApplication** 的任意生命周期中插入任意代码, 这样即使您不需要自定义 **Application**, 也可以做到初始化自己的业务
 
 ```xml
 <application
-        android:name="com.jess.arms.base.BaseApplication"
-        android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
-        android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:name="com.jess.arms.base.BaseApplication">
 </application>
 ```
 
 <a name="1.4.3"></a>
-#### 1.4.3 配置 Autolayout
-> 使用 Autolayout 自适应框架必须配置 **Meta** 属性,即设计图的宽高,详情参考 [Autolayout](https://github.com/hongyangAndroid/AndroidAutoLayout) ,本框架并不强制您使用 AutoLayout,如果您不想使用 AutoLayout,就不要配置下面的 meta-data
+#### 1.4.3 配置 AndroidAutoSize
+> 依赖 **AndroidAutoSize** 即可自动运行
+```gradle
+dependencies {
+    implementation 'me.jessyan:autosize:x.y.z'
+}
+```
+
+> 使用 **AndroidAutoSize** 屏幕适配框架必须配置 **meta-data** 属性, 即设计图的宽高, 详情请参考 [**AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md), 本框架并不强制您使用 **AndroidAutoSize**, 如果您不想使用 **AndroidAutoSize**, 就不要依赖 **AndroidAutoSize** 也不要配置下面的 **meta-data** 属性
 
 ```xml
-//配置设计图的宽高,配合AutoLauout控件使用,在设计图尺寸以外的其它尺寸手机上,也能达到和设计图一样的效果
+ <!-- 只要依赖 AutoSize 就必须填写设计图尺寸, 否则报错, 不想使用 AutoSize 就不要依赖 AutoSize 只要填写完设计图的尺寸, AutoSize 就会自动启动, 以下 dp 尺寸是根据公式 px / (dpi / 160) 求出, 运算时使用测试机的 dpi 即可, AndroidAutoSize 的详细介绍请看这里 https://juejin.im/post/5bce688e6fb9a05cf715d1c2 -->
         <meta-data
-            android:name="design_width"
-            android:value="1080"/>
+            android:name="design_width_in_dp"
+            android:value="360"/>
         <meta-data
-            android:name="design_height"
-            android:value="1920"/>
+            android:name="design_height_in_dp"
+            android:value="640"/>
 ```
+> 如果您想使用 **鸿神** 的 **AndroidAutoLayout**, 请看 []()
 
 <a name="1.4.4"></a>
 #### 1.4.4 配置框架自定义属性
