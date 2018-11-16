@@ -226,7 +226,7 @@ android {
 
 <a name="1.4.3"></a>
 #### 1.4.3 配置 AndroidAutoSize
-> 依赖 **AndroidAutoSize** 即可自动运行
+> 使用前请依赖 **AndroidAutoSize**
 ```gradle
 dependencies {
     implementation 'me.jessyan:autosize:x.y.z'
@@ -248,19 +248,18 @@ dependencies {
 
 <a name="1.4.4"></a>
 #### 1.4.4 配置框架自定义属性
-> 本框架使用和`Glide`相同的方式来配置自定义属性,需要在`AndroidManifest`中声明它,[**详情**](#2.1)
+> 本框架使用和 `Glide v3.0` 相同的方式来配置自定义属性, 需要在 **AndroidManifest** 中声明它, [**详情**](#2.1)
 
 ```xml
-<!--arms配置-->
+        <!--arms配置-->
         <meta-data
             android:name="me.jessyan.mvparms.demo.app.GlobalConfiguration"
             android:value="ConfigModule"/>
-
 ```
 
 <a name="1.5"></a>
 ### 1.5 混淆
-由于本框架依赖大量三方库, 所以已经在 `arms Module` 下的 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 中提供了本框架所依赖三方库的所有规则, 如果想使用它, 请复制它替换 `demo Module` 中的 **proguard-rules.pro** (**Demo** 并不能直接使用这个 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 进行混淆), 混淆前务必注意将 **Java Bean**, **自定义组件** 等必需的规则添加进 **proguard-rules.pro**
+由于本框架依赖大量三方库, 所以已经在 **arms Module** 下的 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 中提供了本框架所依赖三方库的所有规则, 如果想使用它, 请复制它替换 **demo Module** 中的 **proguard-rules.pro** (**Demo** 并不能直接使用这个 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 进行混淆), 混淆前务必注意将 **Java Bean**, **自定义组件** 等必需的规则添加进 **proguard-rules.pro**
 
 <a name="1.6"></a>
 ### 1.6 版本更新
