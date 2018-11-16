@@ -267,27 +267,26 @@ dependencies {
 
 > 如果您获得本框架的方式是通过 **clone** 或者下载:  
  
-1. 可直接通过命令行 `git pull origin master` 拉取最新的版本并自动合并
+1. 可直接通过命令行输入 `git pull origin master` 拉取最新的版本并自动合并
 2. 如果您修改了包名还得执行命令 `git rm --cache -r demo/src/main/java/me/jessyan/mvparms`, 下次拉取时就不会拉取 **Demo** 的内容
 
-> 如果您获得本框架的方式是通过 **fork** 到自己仓库后, **clone**或下载:  
+> 如果您获得本框架的方式是通过 **fork** 到自己账号后, **clone** 或下载:  
 
-1. `git remote add arms git@github.com:JessYanCoding/MVPArms.git
-` 添加远程仓库, **arms** 是远程仓库的代号, 可自定义, 以后都通过这个代号对远程仓库作操作
-2. `git fetch arms` 拉取远程仓库最新的版本
-3. `git merge arms/master --allow-unrelated-histories` 合并远程仓库到当前分支
-4. 后面如果本框架有更新就只用重复2, 3步, `--allow-unrelated-histories` 只用在第一次合并时添加
+1. 输入命令 `git remote add arms git@github.com:JessYanCoding/MVPArms.git
+` 添加远程仓库, **arms** 是远程仓库的代号, 可自定义, 以后都可以通过这个代号对远程仓库进行操作
+2. `git fetch arms` 拉取远程仓库最新的代码
+3. `git merge arms/master --allow-unrelated-histories` 合并远程仓库的代码到当前分支
+4. 后面如果本框架有更新就只用重复 2、3步, `--allow-unrelated-histories` 只用在第一次合并时添加
 5. 如果您修改了包名还得执行命令 `git rm --cache -r demo/src/main/java/me/jessyan/mvparms`, 下次拉取时就不会拉取 **Demo** 的内容
-
 
 <a name="2"></a>
 ## 2 快速开始
 
 <a name="2.1"></a>
 ### 2.1 ConfigModule
-> **ConfigModule** 用来给框架配置各种自定义属性和功能,配合 [GlobalConfigModule](#3.1) 使用非常强大
+> **ConfigModule** 用来给框架配置各种自定义属性和功能, 配合 [GlobalConfigModule](#3.1) 使用, 功能非常强大
 
-* 新建一个类继承自 `ConfigModule` ,并在 **AndroidManifest** 中声明
+* 新建一个类实现 `ConfigModule` 接口, 并在 **AndroidManifest** 中声明
 
 
 ```java
@@ -312,14 +311,14 @@ public class GlobalConfiguration implements ConfigModule {
     @Override
     public void injectFragmentLifecycle(Context context, List<FragmentManager.FragmentLifecycleCallbacks> lifecycles) {
     //向 Fragment 的生命周期中注入一些自定义逻辑
-}
+    }
 }
 ```
 
 
 ```xml
 <application>
-     <!--arms配置-->
+     <!--arms 配置-->
      <meta-data
          android:name="me.jessyan.mvparms.demo.app.GlobalConfiguration"
          android:value="ConfigModule"/>
@@ -331,8 +330,7 @@ public class GlobalConfiguration implements ConfigModule {
 <a name="2.2"></a>
 ### 2.2 AppComponent
 
-> **Application** 的生命周期和 **App** 是一致的, 所以适合提供一些单例对象, 本框架使用 `Dagger2` 管理, 用 **AppComponent** 来提供全局所有的单例对象, 现在在 **App** 的任何地方, 都可通过 **BaseApplication** (可自定义 **BaseApplication**, 实现 **App** 接口即可) 的 **getAppComponent()** (非静态) 方法 (快捷方法 ArmsUtils.obtainAppComponentFromContext(context)), 拿到 **AppComponent** 里面声明的所有单例对象
-
+> **Application** 的生命周期和 **App** 是一致的, 所以适合提供一些单例对象, 本框架使用 `Dagger2` 管理, 使用 **AppComponent** 来提供全局所有的单例对象, 现在在 **App** 的任何地方, 都可通过 **BaseApplication** (可自定义 **Application**, 实现 **App** 接口即可) 的 **getAppComponent()** (非静态) 方法 (快捷方法 ArmsUtils.obtainAppComponentFromContext(context)), 拿到 **AppComponent** 里面声明的所有单例对象
 
 ```java
 @Singleton
@@ -345,7 +343,6 @@ public interface AppComponent {
 
     //Rxjava错误处理管理类
     RxErrorHandler rxErrorHandler();
-
 
     OkHttpClient okHttpClient();
 
@@ -367,9 +364,9 @@ public interface AppComponent {
 
 <a name="2.3"></a>
 ### 2.3 RepositoryManager
-> **RepositoryManager** 用来管理网络请求层,以及数据缓存层,以后可能添加数据库请求层,专门提供给 **Model** 层做数据处理,在 `v1.5` 版本前是使用 **ServiceManager** 和 **CacheManager** 来管理,在`v1.5`版本之后统一使用 **RepositoryManager** 替代
+> **RepositoryManager** 用来管理网络请求层以及数据缓存层, 以后可能添加数据库储存层, 专门提供给 **Model** 层做数据处理, 在 `v1.5` 版本前是使用 **ServiceManager** 和 **CacheManager** 来管理, 在 `v1.5` 版本之后统一使用 **RepositoryManager** 来管理
 
- * 自行定义 **Retrofit Service** 如下,熟练 [**Retrofit**](https://github.com/square/retrofit) 请忽略
+ * 自行定义 **Retrofit Service**, 如下, 熟练 [**Retrofit**](https://github.com/square/retrofit) 请忽略
 
 ```java
 public interface CommonService {
@@ -382,8 +379,7 @@ public interface CommonService {
 }
 ```
 
-
-* 自行定义 **RxCache Provider** 如下,熟练 [**RxCache**](http://www.jianshu.com/p/b58ef6b0624b) 请忽略
+* 自行定义 **RxCache Provider**, 如下, 熟练 [**RxCache**](http://www.jianshu.com/p/b58ef6b0624b) 请忽略
 
 ```java
 public interface CommonCache {
@@ -392,56 +388,55 @@ public interface CommonCache {
     Observable<Reply<List<User>>> getUsers(Observable<List<User>> oUsers, DynamicKey idLastUserQueried, EvictProvider evictProvider);
 
 }
-
 ```
 
 * 在 **Model** 中通过 **RepositoryManager#obtainRetrofitService()** 或 **RepositoryManager#obtainCacheService()** 使用这些服务
 
 ```java
 public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
-        Observable<List<User>> users = mRepositoryManager.obtainRetrofitService(UserService.class)
-                .getUsers(lastIdQueried, USERS_PER_PAGE);
-        //使用rxcache缓存,上拉刷新则不读取缓存,加载更多读取缓存
-        return mRepositoryManager.obtainCacheService(CommonCache.class)
-                .getUsers(users
-                        , new DynamicKey(lastIdQueried)
-                        , new EvictDynamicKey(update))
-                .flatMap(new Func1<Reply<List<User>>, Observable<List<User>>>() {
-                    @Override
-                    public Observable<List<User>> call(Reply<List<User>> listReply) {
-                        return Observable.just(listReply.getData());
-                    }
-                });
-    }
+    //使用rxcache缓存,上拉刷新则不读取缓存,加载更多读取缓存
+    return Observable.just(mRepositoryManager
+            .obtainRetrofitService(UserService.class)
+            .getUsers(lastIdQueried, USERS_PER_PAGE))
+            .flatMap(new Function<Observable<List<User>>, ObservableSource<List<User>>>() {
+                @Override
+                public ObservableSource<List<User>> apply(@NonNull Observable<List<User>> listObservable) throws Exception {
+                    return mRepositoryManager.obtainCacheService(CommonCache.class)
+                            .getUsers(listObservable
+                                    , new DynamicKey(lastIdQueried)
+                                    , new EvictDynamicKey(update))
+                            .map(listReply -> listReply.getData());
+                }
+            });
+}
 ```
 
-
 <a name="2.4"></a>
-### 2.4 MVP实战
-> 定义业务逻辑**MVP**,继承**MVP**各自的基类即可,这里可以稍微粗力度的定义**MVP**类,即无需每个**Fragment**和**Activity**(每个页面)都定义不同的**MVP**类,可以按照相同的业务逻辑使用一组**MVP**类 (即使您使用 [MVPArms 全家桶](https://github.com/JessYanCoding/MVPArmsTemplate) 一键生成这些文件, 也请将以下基础看完)
+### 2.4 MVP 实战
+> 定义业务逻辑 **MVP**, 继承 **MVP** 中各自的基类即可, 这里可以稍微粗力度的定义 **MVP** 类, 即无需每个页面 (**Activity** 和 **Fragment**) 都定义不同的 **MVP** 类, 可以按照相同的业务逻辑使用一组 **MVP** 类 (即使您使用 [MVPArms 全家桶](https://github.com/JessYanCoding/MVPArmsTemplate) 一键生成这些文件, 也建议将以下基础看完)
 
 <a name="2.4.1"></a>
 #### 2.4.1 Contract
-> 这里根据`Google`官方的**MVP**项目,可以在**Contract**中定义**MVP**的接口,便于管理,此框架无需定义**Presenter**接口,所以**Contract**只定义**Model**和**View**的接口
+> 这里根据 `Google` 官方的 **MVP** 架构,可以在 **Contract** 中定义 **MVP** 类的接口, 便于管理, 本框架无需定义 **Presenter** 接口, 所以在 **Contract** 中只定义 **View** 和 **Model** 的接口
 
 ```java
 public interface UserContract {
-	//对于经常使用的关于UI的方法可以定义到IView中,如显示隐藏进度条,和显示文字消息
+	//对于经常在日常开发中使用到的关于 UI 的方法可以定义到 IView 中, 如显示隐藏进度条, 和显示文字消息
     interface View extends IView {
         void setAdapter(DefaultAdapter adapter);
         void startLoadMore();
         void endLoadMore();
     }
-	//Model层定义接口,外部只需关心Model返回的数据,无需关心内部细节,即是否使用缓存
+	//Model 层定义接口, 外部只需关心 Model 返回的数据, 无需关心内部细节, 即是否使用缓存
     interface Model extends IModel{
         Observable<List<User>> getUsers(int lastIdQueried, boolean update);
     }
 }
-
 ```
+
 <a name="2.4.2"></a>
 #### 2.4.2 View
-> 一般让 **Activity** 或 **Fragment** 实现 **Contract** 中定义的 **View** 接口,供 **Presenter** 调用对应方法操作 **UI** , **BaseActivity** 默认注入 **Presenter** ,如想使用 **Presenter** ,必须指定 **Presenter** 的范型(虽然只可以指定一个范型,但是可以自行生成并持有多个 **Presenter** ,达到复用的目的, [如何复用 **Presenter**?](https://github.com/JessYanCoding/MVPArms/issues/181)),和实现**setupActivityComponent** 来提供 **Presenter** 需要的 [**Component**](#2.4.6) 和 [**Module**](#2.4.5)(如这个页面逻辑简单并不需要 **Presenter** ,那就不指定范型,也不实现方法)
+> 一般让 **Activity** 或 **Fragment** 实现 **Contract** 中定义的 **View** 接口, 供 **Presenter** 调用对应方法响应 **UI**, **BaseActivity** 默认注入 **Presenter**, 如想使用 **Presenter**, 必须将范型指定为 **Presenter** 的实现类 (虽然框架只可以指定一个范型, 但是可以自行生成并持有多个 **Presenter**, 达到复用的目的, [如何复用 **Presenter**?](https://github.com/JessYanCoding/MVPArms/issues/181)), 还需要实现 **setupActivityComponent** 来提供 **Presenter** 需要的 [**Component**](#2.4.6) 和 [**Module**](#2.4.5) (如这个页面逻辑简单, 并不需要 **Presenter**, 那就不要指定范型, 也不要实现 **setupActivityComponent** 方法)
 
 ```java
 public class UserActivity extends BaseActivity<UserPresenter> implements UserContract.View {
@@ -471,13 +466,12 @@ public class UserActivity extends BaseActivity<UserPresenter> implements UserCon
 
 <a name="2.4.3"></a>
 #### 2.4.3 Model
-> **Model** 实现 **Contract** 的 **Model** 接口,并且继承 **BaseModel** ,然后通过 [**IRepositoryManager**](#2.3) 拿到需要的 **Service** 和 **Cache** 为 **Presenter** 提供需要的数据(是否使用缓存请自行选择)
+> **Model** 必须实现 **Contract** 的 **Model** 接口, 并且继承 **BaseModel**, 然后通过 [**IRepositoryManager**](#2.3) 拿到需要的 **Service** 和 **Cache**, 为 **Presenter** 提供需要的数据 (是否使用缓存请自行选择)
 
 ```java
 @ActivityScope
 public class UserModel extends BaseModel implements UserContract.Model{
     
-
      @Inject
     public UserModel(IRepositoryManager repositoryManager) {
         super(repositoryManager);
@@ -485,17 +479,15 @@ public class UserModel extends BaseModel implements UserContract.Model{
     
     @Override
     public Observable<List<User>> getUsers(int lastIdQueried, boolean update) {
-    	mRepositoryManager.obtainRetrofitService(UserService.class)
+    	return mRepositoryManager.obtainRetrofitService(UserService.class)
     						 .getUsers();
     }
-  
 }
-
 ```
 
 <a name="2.4.4"></a>
 #### 2.4.4 Presenter
-> **Presenter**在**MVP**中的大部分的作用为通过从**Model**层接口获取数据,在调用**View**层接口显示数据,首先实现**BasePresenter**,指定**Model**和**View**的范型,注意一定要指定**Contract**中定义的接口,**Presenter**需要的**Model**和**View**,都使用**Dagger2**注入,这样即解藕又方便测试,[怎么注入?](#2.4.2)
+> **Presenter** 在 **MVP** 中的大部分作用是实现业务逻辑代码, 从 **Model** 层获取数据, 在调用 **View** 层显示数据, 首先必须实现 **BasePresenter**, 并指定 **View** 和 **Model** 的范型, 注意一定要指定 **Contract** 中定义的接口, **Presenter** 需要的 **View** 和 **Model**, 都使用 **Dagger2** 来注入, 这样即解藕又方便测试, [怎么注入?](#2.4.2)
 
 ```java
 @ActivityScope
@@ -505,7 +497,7 @@ public class UserPresenter extends BasePresenter<UserContract.Model, UserContrac
     public UserPresenter(UserContract.Model model, UserContract.View rootView) {
         super(model, rootView);
     }
-    //这里定义业务方法,相应用户的交互
+    //这里定义业务方法, 响应用户的交互
     public void requestUsers(final boolean pullToRefresh) {
     ｝
 }
@@ -513,18 +505,17 @@ public class UserPresenter extends BasePresenter<UserContract.Model, UserContrac
 
 <a name="2.4.5"></a>
 #### 2.4.5 MVP Module
-> 这里的**Module**提供当前业务逻辑对应的**View**和**Model**接口([**Contract**](#2.4.1)中定义的接口)的实现类,**Model**需要[**AppComponent**](#2.2)中提供的[**RepositoryManager**](#2.3)来实现网络请求和缓存,所以需要通过[**Component**](#2.4.6)依赖**AppComponent**来拿到这个对象
+> 这里的 **Module** 可以提供当前业务逻辑所对应的 **View** 和 **Model** 接口 ([**Contract**](#2.4.1) 中定义的接口) 的实现类, **Model** 需要 [**AppComponent**](#2.2) 中提供的 [**RepositoryManager**](#2.3) 来实现网络请求和数据缓存, 所以需要通过 [**Component**](#2.4.6) 依赖 **AppComponent** 来拿到这个对象
 
 ```java
 @Module
 public class UserModule {
     private UserContract.View view;
 
-	//构建UserModule时,将View的实现类传进来,这样就可以提供View的实现类给presenter
+    //构建UserModule时,将View的实现类传进来,这样就可以提供View的实现类给presenter
     public UserModule(UserContract.View view) {
         this.view = view;
     }
-
    
     @ActivityScope
     @Provides
@@ -538,32 +529,27 @@ public class UserModule {
         return model;
     }
 }
-
 ```
-
-
 
 <a name="2.4.6"></a>
 #### 2.4.6 MVP Component
-> 这里需要注意的是此**Component**必须依赖[**AppComponent**](#2.2),这样才能提供**Model**需要的[**RepositoryManager**](#2.3),提供inject()方法就能将[**Module**](#2.4.5)及[**AppComponent**](#2.2)中提供的对象注入到对应的类中,inject()中的参数不能是接口,[怎么注入?](#2.4.2)
+> 这里需要注意的是此 **Component** 必须依赖 [**AppComponent**](#2.2), 这样才能提供 **Model** 需要的 [**RepositoryManager**](#2.3), 提供 **inject()** 方法就能将 [**Module**](#2.4.5) 及 [**AppComponent**](#2.2) 中提供的对象注入到对应的类中, **inject()** 方法中的参数不能是接口, [怎么注入?](#2.4.2)
 
 ```java
 @ActivityScope
-@Component(modules = UserModule.class,dependencies = AppComponent.class)
+@Component(modules = UserModule.class, dependencies = AppComponent.class)
 public interface UserComponent {
     void inject(UserActivity activity);
 }
-
 ```
 
 <a name="2.4.7"></a>
 #### 2.4.7 Dagger Scope
->在上面的代码中 **ActivityScope** 大量出现在 **Module** 和 **Component** 中,**Dagger2** 使用 **Scope** 限制每个 **Module** 中提供的对象的生命周期, **Dagger2** 默认只提供一个 `@Singleton` **Scope** 即单例,本框架提供 **@ActvityScope** 和 **@FragmentScope** ,如有其他需求请自行实现, **Module** 和 **Component** 定义相同的 **Scope** 后 **Module** 中提供的对象的生命周期会和 **Component** 的生命周期相绑定(即在 **Component** 生命周期内,如需多次使用到 **Moudle** 中提供的对象,但只会调用一次@Provide 注解的方法得到此对象)
-
+> 在上面的代码中 **ActivityScope** 大量的出现在 **Module** 和 **Component** 中, **Dagger2** 使用 **Scope** 限制每个 **Module** 中提供的对象的生命周期, **Dagger2** 默认只提供一个 `@Singleton` **Scope** 即单例, 本框架默认只提供 **@ActvityScope** 和 **@FragmentScope**, 如有其他需求请自行实现, 在 **Module** 和 **Component** 中定义相同的 **Scope** 后, **Module** 中提供的对象的生命周期会和 **Component** 的生命周期进行绑定 (即在 **Component** 的生命周期内, 如需多次使用到 **Moudle** 中提供的对象, **Dagger** 只会调用一次带有 @Provide 注解的方法, 得到此对象)
 
 <a name="2.4.8"></a>
-#### 2.4.8 MVP总结
-* 以后每个业务逻辑都重复构造这些类,只是换个名字而已,值得注意的是MVP刚开始用时确实会觉得平白无故多了很多类,非常繁琐麻烦,但是等页面代码逻辑越来多时,您会发现其中的好处,逻辑清晰,解耦,便于团队协作,测试容易,错误好定位,所以现在本框架提供[**Template** 自动生成代码](https://github.com/JessYanCoding/MVPArmsTemplate)解决这个痛点,让开发者更加愉快的使用本框架
+#### 2.4.8 MVP 总结
+* 以后每个业务逻辑都需要重复构造这些类, 只是换个名字而已, 值得注意的是 **MVP** 刚开始使用时, 确实会觉得平白无故多了很多类, 非常的繁琐麻烦, 但是等业务逻辑代码越来越多时, 您会发现其中的好处, 逻辑清晰、解耦、便于团队协作、易测试、易定位错误, 并且现在本框架也提供了 [**Template** 自动生成代码](https://github.com/JessYanCoding/MVPArmsTemplate) 解决这个痛点, 让开发者更加愉快的使用本框架
 
 <a name="3"></a>
 ## 3 功能使用
