@@ -549,13 +549,13 @@ public interface UserComponent {
 
 <a name="2.4.8"></a>
 #### 2.4.8 MVP 总结
-* 以后每个业务逻辑都需要重复构造这些类, 只是换个名字而已, 值得注意的是 **MVP** 刚开始使用时, 确实会觉得平白无故多了很多类, 非常的繁琐麻烦, 但是等业务逻辑代码越来越多时, 您会发现其中的好处, 逻辑清晰、解耦、便于团队协作、易测试、易定位错误, 并且现在本框架也提供了 [**Template** 自动生成代码](https://github.com/JessYanCoding/MVPArmsTemplate) 解决这个痛点, 让开发者更加愉快的使用本框架
+* 以后每个业务逻辑都需要重复构造这些类, 只是换个名字而已, 值得注意的是 **MVP** 刚开始使用时, 确实会觉得平白无故多了很多类, 非常的繁琐麻烦, 但是等业务逻辑代码越来越多时, 您会发现其中的好处, 逻辑清晰、解耦、便于团队协作、易测试、易定位错误, 并且现在本框架也提供了 [**Template** 自动生成代码](https://github.com/JessYanCoding/MVPArmsTemplate) 来解决这个痛点, 让开发者更加愉快的使用本框架
 
 <a name="3"></a>
 ## 3 功能使用
 
 <a name="3.1"></a>
-### 3.1 App全局配置信息(使用Dagger注入)
+### 3.1 App 全局配置信息(使用 Dagger 注入)
 > **GlobalConfigModule** 使用建造者模式将 **App** 的全局配置信息封装进 **Module** (使用Dagger注入到需要配置信息的地方), 可以配置 **CacheFile**, **Interceptor** 等, 甚至于**Retrofit**, **Okhttp**, **RxCache** 都可以自定义配置, 因为使用的是建造者模式所以如您有其他配置信息需要使用 `Dagger`注入, 直接就可以添加进 **Builder** 并且不会影响到其他地方
 
 * GlobalConfigModule 需依赖于 [ConfigModule](#2.1) 使用
