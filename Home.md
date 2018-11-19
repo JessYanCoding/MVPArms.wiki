@@ -858,7 +858,7 @@ android {
 *  在代码中使用 (比如在 **App** 初始化时做一些初始化的设置)
 
 ```java
-@Override
+    @Override
     public void injectAppLifecycle(Context context, List<AppLifecycles> lifecycles) {
         lifecycles.add(new AppLifecycles() {
       
@@ -879,43 +879,10 @@ android {
 
 <a name="3.11"></a>
 ### 3.11 AppManager (管理所有的 Activity)
-> **AppManager** 用于管理所有的 **Activity**, 内部持有一个含有所有存活的 **Activity** (未调用 **onDestroy**) 的 List, 和一个当前在最前端的 Activity (未调用 **onPause**), **AppManager** 封装有多种方法, 可以很方便的对它们进行操作, 也可以在未持有 **AppManager** 的情况下, 通过 `EventBus` 远程遥控它的所有方法, 这样我们可以在整个 **App** 的任何地方对任何 Activity 进行全局操作, 比如在 **App** 请求网络超时时让最前端的 Activity 显示连接超时的交互页面 (这个逻辑不用写到当前请求的 Activity 里, 可以在一个单例类里做全局的统一操作, 因为可以随时通过 **AppManager** 拿到当前的 Activity)
-
-
-* 远程遥控通过 **AppManager.post(Message)** 实现, 通过 **Message** 对象中不同的 **what** 区分不同的方法和 **Handler** 同理, 并且可以根据自己的需求不断扩展
-
-* 如何扩展自己的需求? 在 **ConfigModule#injectAppLifecycle(Context, List)** 中通过 **AppLifecycles#onCreate(Application)**, 在 **App** 初始化时, 配置满足自己需求的 **HandleListener**
-```java
-   @Override
-    public void injectAppLifecycle(Context context, List<AppLifecycles> lifecycles) {
-        lifecycles.add(new AppLifecycles() {
-      
-            @Override
-            public void onCreate(Application application) {
-                ArmsUtils.obtainAppComponentFromContext(application).appManager().setHandleListener(new AppManager.HandleListener() {
-                    @Override
-                    public void handleMessage(AppManager appManager, Message message) {
-                        switch (message.what) {
-                            //case 0:
-                            //do something ...
-                            //   break;
-                        }
-                    }
-                });
-            }
-        });
-    }
-```
-
-* 如何使用? 通过 AppManager.post(Message) 发送不同 **what** 的 **Message** 对象即可
-```java
-   Message msg = new Message();
-   msg.what = 0;
-   AppManager.post(msg); //like EventBus
-```
+> **AppManager** 用于管理所有的 **Activity**, **AppManager** 内部持有一个含有所有存活的 **Activity** (未调用 **onDestroy**) 的 **List** 集合, 和一个当前在最前端的 **Activity** (未调用 **onStop**), **AppManager** 封装有多种方法, 可以很方便的对它们进行任何操作, **AppManager** 是单例的, 可以通过静态方法 **AppManager.getAppManager()** 直接拿到 **AppManager** 实例, 这样我们可以在整个 **App** 的任何地方对任何 **Activity** 进行全局操作, 比如在 **App** 请求网络超时时让最前端的 **Activity** 显示连接超时的交互页面 (这个逻辑不用写到当前请求的 **Activity** 里, 可以在一个单例类里做全局的统一操作, 因为可以随时随地通过 **AppManager** 拿到当前的任何 **Activity**)
 
 <a name="3.12"></a>
-### 3.12 AppDelegate(代理 Application 生命周期)
+### 3.12 AppDelegate(代理 Application 的生命周期)
 > **AppDelegate** 可以代理 **Application** 的生命周期, 在对应的生命周期, 执行对应的逻辑, 因为 **Java** 只能单继承, 所以当遇到某些三方库需要继承于它的 **Application** 的时候, 就只有自定义 **Application** 并继承于三方库的 **Application**, 这时就不用再继承 **BaseApplication**, 只用在自定义 **Application** 中对应的生命周期调用 **AppDelegate** 的对应方法 (**Application** 一定要实现 **APP** 接口), 框架就能照常运行, 并且 **Application** 中对应的生命周期可使用以下方式扩展
 
 
@@ -924,13 +891,14 @@ public class GlobalConfiguration implements ConfigModule {
 
 @Override
     public void injectAppLifecycle(Context context, List<AppLifecycles> lifecycles) {
-        // AppLifecycles 的所有方法都会在基类 Application 对应的生命周期中被调用, 所以可以在对应的方法中可以扩展一些自己需要的逻辑
+        //AppLifecycles 的所有方法都会在基类 Application 对应的生命周期中被调用, 所以可以在对应的方法中扩展一些自己需要的逻辑
         lifecycles.add(new AppLifecycles() {
             private RefWatcher mRefWatcher;//leakCanary观察器
 
             @Override
             public void onCreate(Application application) {
-                if (BuildConfig.LOG_DEBUG) {//Timber日志打印
+                if (BuildConfig.LOG_DEBUG) {
+                    //Timber日志打印
                     Timber.plant(new Timber.DebugTree());
                 }
                 //leakCanary内存泄露检查
@@ -943,14 +911,12 @@ public class GlobalConfiguration implements ConfigModule {
             }
         });
     }
-
 }
-
 ```
 
 <a name="3.13"></a>
 ### 3.13 ActivityDelegate 和 FragmentDelegate
-> 这里实现的思想太牛逼,所以请看我写的 [文章](http://www.jianshu.com/p/75a5c24174b2)
+> 这里实现的思想太牛逼, 所以请看我写的 [科普文章](http://www.jianshu.com/p/75a5c24174b2)
 
 <a name="3.14"></a>
 ### 3.14 框架中 RxLifecycle 的使用
