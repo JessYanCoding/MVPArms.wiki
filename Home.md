@@ -88,7 +88,7 @@
 ```gradle
 implementation 'me.jessyan:arms:2.5.0'
 
--------------------- 以下是扩展库 ------------------------
+---------------------- 以下是扩展库 ----------------------
 
 //想使用 Glide 请依赖 arms-imageloader-glide 扩展库, 使用方式请看 #4.1
 implementation 'me.jessyan:arms-imageloader-glide:2.5.0' 
@@ -769,16 +769,13 @@ public class GlobalConfiguration implements ConfigModule {
 }
 
 方法二: 拿到 AppComponent 中的 ImageLoader, 通过方法传入
-mApplication
-	.getAppComponent()
+ArmsUtils.obtainAppComponentFromContext(context)
 	.imageLoader()
 	.setLoadImgStrategy(new PicassoImageLoaderStrategy());
 
 
 使用方法:
-
-mApplication
-	.getAppComponent()
+ArmsUtils.obtainAppComponentFromContext(context)
 	.imageLoader()
 	.loadImage(mApplication, PicassoImageConfig
                 .builder()
@@ -932,6 +929,36 @@ public class GlobalConfiguration implements ConfigModule {
 
 <a name="4.1"></a>
 ### 4.1 arms-imageloader-glide
+> **v2.5.0** 之后 **Arms** 核心库不再包含 **Glide**, 如果想使用 **Glide**, 请自行依赖 **arms-imageloader-glide** 扩展库, **arms-imageloader-glide** 扩展库中实现了基于 **Glide** 的 **ImageLoaderStrategy**, 如果想使用其他图片加载框架, 请自行实现 **ImageLoaderStrategy**, 关于 **ImageLoaderStrategy** 的介绍, 请看 [这里](#3.4)
+
+* 依赖 **arms-imageloader-glide**
+
+```gradle
+implementation 'me.jessyan:arms-imageloader-glide:x.y.z'
+```
+
+* 注册 **GlideImageLoaderStrategy**
+
+```java
+public class GlobalConfiguration implements ConfigModule {
+    @Override
+    public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
+        builder.imageLoaderStrategy(new GlideImageLoaderStrategy());
+    }
+}
+```
+
+* 使用方式
+
+```java
+ArmsUtils.obtainAppComponentFromContext(context)
+	.imageLoader()
+	.loadImage(mApplication, ImageConfigImpl
+                .builder()
+                .url(data.getAvatarUrl())
+                .imagerView(mAvater)
+                .build());
+```
 
 <a name="4.2"></a>
 ### 4.2 arms-autolayout
