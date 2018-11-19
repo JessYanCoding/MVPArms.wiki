@@ -261,6 +261,8 @@ dependencies {
             android:value="ConfigModule"/>
 ```
 
+> 您想使用 **Glide**, 请看 [arms-imageloader-glide](#4.1)
+
 <a name="1.5"></a>
 ### 1.5 混淆
 由于本框架依赖大量三方库, 所以已经在 **arms Module** 下的 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 中提供了本框架所依赖三方库的所有规则, 如果想使用它, 请复制它替换 **demo Module** 中的 **proguard-rules.pro** (**Demo** 并不能直接使用这个 [**proguard-rules.pro**](https://github.com/JessYanCoding/MVPArms/blob/master/arms/proguard-rules.pro) 进行混淆), 混淆前务必注意将 **Java Bean**, **自定义组件** 等必需的规则添加进 **proguard-rules.pro**
