@@ -88,7 +88,7 @@
 ```gradle
 implementation 'me.jessyan:arms:2.5.0'
 
-//以下是扩展库
+-------------------- 以下是扩展库 ------------------------
 
 //想使用 Glide 请依赖 arms-imageloader-glide 扩展库, 使用方式请看 #4.1
 implementation 'me.jessyan:arms-imageloader-glide:2.5.0' 
@@ -937,7 +937,7 @@ public class GlobalConfiguration implements ConfigModule {
 ### 4.2 arms-autolayout
 > **v2.5.0** 之后 **Arms** 核心库不再包含 **AndroidAutoLayout**, 现在可以自行选择屏幕适配方案, 建议使用 [**AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md), 如果还想继续使用 **AndroidAutoLayout**, 就请依赖 **arms-autolayout** 扩展库, **AndroidAutoLayout** 和 **AndroidAutoSize** 可以在项目中共存, 所以旧项目可以在新页面使用 **AndroidAutoSize**, 旧页面继续使用 **AndroidAutoLayout**, 等有时间了再将旧页面慢慢替换为 **AndroidAutoSize**
 
-* 依赖 arms-autolayout
+* 依赖 **arms-autolayout**
 
 ```gradle
 implementation 'me.jessyan:arms-autolayout:x.y.z'
