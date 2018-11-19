@@ -556,7 +556,7 @@ public interface UserComponent {
 
 <a name="3.1"></a>
 ### 3.1 App 全局配置信息(使用 Dagger 注入)
-> **GlobalConfigModule** 使用建造者模式将 **App** 的全局配置信息封装进 **Module** (使用Dagger注入到需要配置信息的地方), 可以配置 **CacheFile**, **Interceptor** 等, 甚至于**Retrofit**, **Okhttp**, **RxCache** 都可以自定义配置, 因为使用的是建造者模式所以如您有其他配置信息需要使用 `Dagger`注入, 直接就可以添加进 **Builder** 并且不会影响到其他地方
+> **GlobalConfigModule** 使用建造者模式将 **App** 的全局配置信息封装进 **Module** (使用 `Dagger` 注入到需要配置信息的地方), 可以配置 **CacheFile**、**Interceptor** 等, 甚至于 **Retrofit**、**Okhttp**、**RxCache** 都可以自定义配置, 因为使用的是建造者模式, 所以如您有其他配置信息需要使用 `Dagger` 注入, 直接就可以添加进 **Builder**, 并且不会影响到其他地方
 
 * GlobalConfigModule 需依赖于 [ConfigModule](#2.1) 使用
 
@@ -564,7 +564,7 @@ public interface UserComponent {
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
-     //使用 builder 可以为框架配置一些配置信息
+       //使用 builder 可以为框架配置一些配置信息
        builder.baseurl(Api.APP_DOMAIN)
               .gsonConfiguration((context12, gsonBuilder) -> {//这里可以自己自定义配置Gson的参数
                     gsonBuilder
@@ -579,13 +579,12 @@ public class GlobalConfiguration implements ConfigModule {
                 }).rxCacheConfiguration((context1, rxCacheBuilder) -> {//这里可以自己自定义配置RxCache的参数
             rxCacheBuilder.useExpiredDataIfLoaderNotAvailable(true);
     }
-
 }
 ```
 
 <a name="3.2"></a>
-### 3.2 全局捕捉Http请求和响应
-> 在[**全局配置类**](#3.1)中通过GlobalConfigModule.Builder.globalHttpHandler()方法传入**GlobalHttpHandler**
+### 3.2 全局捕捉 Http 请求和响应
+> 在 [**全局配置类**](#3.1) 中通过 **GlobalConfigModule.Builder.globalHttpHandler()** 方法传入 **GlobalHttpHandler**
 
 ```java
 public class GlobalConfiguration implements ConfigModule {
@@ -647,20 +646,18 @@ public class GlobalConfiguration implements ConfigModule {
                 });
     }
 }
-
 ```
 
 <a name="3.3"></a>
 ### 3.3 全局错误处理及发生错误时重新执行
-> 如果需要使用**Rxjava**的全局错误处理,需在[**全局配置类**](#3.1)中通过GlobalConfigModule.Builder.responseErroListener()方法传入**ResponseErroListener**,并在每次使用**Rxjava**调用**subscribe**时,使用**ErrorHandleSubscriber**,并传入[**AppComponent**](#2.1.1)中提供的**RxErrorHandler**,此**Subscribe**,默认已经实现**OnError**方法,如想自定义可以重写**OnError**方法
+> 如果需要使用 **Rxjava** 的全局错误处理, 需要在 [**全局配置类**](#3.1) 中通过 **GlobalConfigModule.Builder.responseErroListener()** 方法传入 **ResponseErroListener**, 并在 **Rxjava** 每次订阅调用 **subscribe()** 方法时, 传入 **ErrorHandleSubscriber** 实例, **ErrorHandleSubscriber** 实例的创建需要传入 [**AppComponent**](#2.1.1) 中提供的 **RxErrorHandler**, **ErrorHandleSubscriber** 已经默认实现了 **OnError** 方法, 如想自定义可以重写 **OnError** 方法
 
 ```java
 public class GlobalConfiguration implements ConfigModule {
     @Override
     public void applyOptions(Context context, GlobalConfigModule.Builder builder) {
         builder.responseErrorListener((context1, e) -> {
-                    /* 用来提供处理所有错误的监听
-                       rxjava必要要使用ErrorHandleSubscriber(默认实现Subscriber的onError方法),此监听才生效 */
+                    /* 用来提供处理所有错误的监听, RxJava 订阅时必须传入 ErrorHandleSubscriber 实例, 此监听才生效 */
                     Timber.w("------------>" + e.getMessage());
                     ArmsUtils.SnackbarText("net error");
                 });
@@ -673,7 +670,7 @@ public class GlobalConfiguration implements ConfigModule {
 ```java			
 Observable
 .just(1)
-.retryWhen(new RetryWithDelay(3,2))//遇到错误时重试,第一个参数为重试几次,第二个参数为重试的间隔
+.retryWhen(new RetryWithDelay(3,2))//遇到错误时重试, 第一个参数为重试几次, 第二个参数为重试的间隔, 单位为秒
 .subscribe(new ErrorHandleSubscriber<Integer>(mErrorHandler) {
      @Override
      public void onNext(Integer Integer) {
@@ -682,15 +679,13 @@ Observable
 });
 ```
 
-
 <a name="3.4"></a>
 ### 3.4 ImageLoader 如何扩展以及切换图片请求框架
-> 本框架默认使用 `Glide` 实现图片加载功能,使用 **ImageLoader** 提供统一的接口, **ImageLoader** 使用策略模式和建造者模式,可以动态切换图片请求框架(比如说切换成 `Picasso` ),并且加载图片时传入的参数也可以随意扩展( loadImage 方法在需要扩展参数时,调用端也不需要改动,全部通过 Builder 扩展,比如您想让内部的图片加载框架,清除缓存您只需要定义个 boolean 字段,内部根据这个字段 if|else,其他操作同理,当需要切换图片请求框架或图片请求框架升级后变更了 **Api** 时,这里可以将影响范围降到最低,所以封装 **ImageLoader** 是为了屏蔽这个风险)
+> 本框架默认使用 `Glide` 实现图片加载功能, 使用 **ImageLoader** 为业务层提供统一的图片请求接口, **ImageLoader** 使用策略模式和建造者模式, 可以动态切换图片请求框架 (比如说切换成 `Picasso`), 并且加载图片时传入的参数也可以随意扩展 ( **loadImage()** 方法在需要扩展参数时, 调用端也不需要改动, 全部通过 **Builder** 扩展, 比如您想让内部的图片加载框架, 清除缓存您只需要定义个 **boolean** 字段, 内部的图片加载框架根据这个字段 **if|else** 做不同的操作, 其他操作同理, 当需要切换图片请求框架或图片请求框架升级后变更了 **Api** 时, 这里可以将影响范围降到最低, 所以封装 **ImageLoader** 是为了屏蔽这个风险)
 
-* ! 本框架默认提供了 **GlideImageLoaderStrategy** 和 **ImageConfigImpl** 简单实现了图片加载逻辑,方便快速使用,但开发中难免会遇到复杂的使用场景,所以本框架推荐即使不切换图片请求框架继续使用 **Glide** ,也请按照下面的方法,自行实现图片加载策略,因为默认实现的 **GlideImageLoaderStrategy** 是直接打包进框架的,如果是远程依赖,当遇到满足不了需求的情况,您将不能扩展里面的逻辑
+* 本框架默认提供了 **GlideImageLoaderStrategy** 和 **ImageConfigImpl** 简单实现了图片加载逻辑 (v2.5.0 版本后, 需要依赖 **arms-imageloader-glide** 扩展库, 并自行通过 GlobalConfigModule.Builder#imageLoaderStrategy(new GlideImageLoaderStrategy); 完成注册), 方便快速使用, 但开发中难免会遇到复杂的使用场景, 所以本框架推荐即使不切换图片请求框架继续使用 **Glide**, 也请按照下面的方法, 自行实现图片加载策略, 因为默认实现的 **GlideImageLoaderStrategy** 是直接打包进框架的, 如果是远程依赖, 当遇到满足不了需求的情况, 您将不能扩展里面的逻辑
 
-* 使用 **ImageLoader** 必须传入一个实现了 **BaseImageLoaderStrategy** 接口的图片加载实现类从而实现动态切换,所以首先要实现**BaseImageLoaderStrategy** ,实现时必须指定一个继承自 **ImageConfig** 的实现类,使用建造者模式,可以储存一些信息,比如 **URL** ,
- **ImageView** , **Placeholder** 等,可以不断的扩展,供图片加载框架使用
+* 使用 **ImageLoader** 必须传入一个实现了 **BaseImageLoaderStrategy** 接口的图片加载实现类从而实现动态切换, 所以首先要实现**BaseImageLoaderStrategy**, 实现时必须指定一个继承自 **ImageConfig** 的实现类, 使用建造者模式, 可以储存一些信息, 比如 **URL**、**ImageView**、**Placeholder** 等, 可以不断的扩展, 供图片加载框架使用
 
 ```java
 public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<PicassoImageConfig> {
@@ -703,10 +698,10 @@ public class PicassoImageLoaderStrategy implements BaseImageLoaderStrategy<Picas
 }
 ```
 
-* 实现 **ImageConfig** 使用建造者模式(创建新的 **PicassoImageConfig** 适用于新项目,如果想重构之前的项目,使用其他图片加载框架,为了避免影响之前的代码,请继续使用默认提供的 **ImageConfigImpl** 或者您之前自行实现的 **ImageConfig** ,并可继续扩展里面的属性)
+* 实现 **ImageConfig**, 使用建造者模式 (创建新的 **PicassoImageConfig** 适用于新项目, 如果想重构之前的项目, 使用其他图片加载框架, 为了避免影响之前的代码, 请继续使用默认提供的 **ImageConfigImpl** 或者您之前自行实现的 **ImageConfig**, 继续扩展里面的属性)
 
 ```java
-public class PicassoImageConfig extends ImageConfig{
+public class PicassoImageConfig extends ImageConfig {
 
     private PicassoImageConfig(Buidler builder) {
         this.url = builder.url;
@@ -758,7 +753,7 @@ public class PicassoImageConfig extends ImageConfig{
 }
 ```
 
-* 在 **App** 刚刚启动初始化时通过 [**GlobalConfigModule**](#3.1) 传入上面扩展的 **PicassoImageLoaderStrategy** ,也可以在 **App** 运行期间通过 **AppComponent** 拿到 **ImageLoader** 对象后, **setLoadImgStrategy(new PicassoImageLoaderStrategy)** 替换之前的实现(默认使用 `Glide`)
+* 在 **App** 刚刚启动初始化时, 通过 [**GlobalConfigModule**](#3.1) 传入上面扩展的 **PicassoImageLoaderStrategy**, 也可以在 **App** 运行期间通过 **AppComponent** 拿到 **ImageLoader** 对象后, 调用 **setLoadImgStrategy(new PicassoImageLoaderStrategy)** 替换之前的实现 (默认使用 `Glide`)
 
 ```java
 方法一: 通过GlobalConfigModule传入
@@ -776,7 +771,7 @@ mApplication
 	.setLoadImgStrategy(new PicassoImageLoaderStrategy());
 
 
-使用方法
+使用方法:
 
 mApplication
 	.getAppComponent()
@@ -786,32 +781,31 @@ mApplication
                 .url(data.getAvatarUrl())
                 .imagerView(mAvater)
                 .build());
-
 ```
 
 <a name="3.5"></a>
 ### 3.5 AndroidEventBus Tag
->本框架使用 **AndroidEventBus** 实现事件总线,此框架使用注解标记目标方法,统一将 **Tag** 的常量写到 **EventBusTag** 接口中,便于管理,如果要在当前对象中使用 **AndroidEventBus** 请在需要使用的 **Activity** , **Fragment** , **Presenter** 中重写  **useEventBus()** ,返回 **true** 代表使用,默认返回 **true** ,为什么 **MVPArms** 使用 **AndroidEventBus** 而不是  **greenrobot** 的 **EventBus** ,请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49)
+> 本框架使用 **AndroidEventBus** 实现事件总线 (v2.5.0 版本后, 框架内不再包含 AndroidEventBus, 项目使用者可自行在 **AndroidEventBus** 和 **EventBus** 两个库中选择, 想选择哪个 **EventBus** 就依赖哪个 **EventBus**, 依赖后框架会自动检测您依赖的 **EventBus** 并自动完成注册), 此框架使用注解标记接受消息的方法, 注解可以指定 **Tag**, 便于索引, 统一将 **Tag** 的常量写到 **EventBusTag** 接口中, 便于管理, 如果想在 **Activity**、**Fragment**、**Service**、**Presenter** 中使用 **AndroidEventBus** 请重写 **useEventBus()** 方法, 返回 **true** 代表使用, 但框架已经默认返回 **true**, 为什么 **MVPArms** 使用的是 **AndroidEventBus** 而不是  **greenrobot** 的 **EventBus**, 请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49)
 
 <a name="3.6"></a>
-### 3.6 AutoLayout组件
->本框架使用**AutoLayout**框架,实现控件自适应,此框架要让组件自适应,必须让它的父控件,重新测量,和重写**LayoutParams**,而官方只默认提供了三个**ViewGroup**,**AutoRelativeLayout**,**AutoLinearLayout**,**AutoFrameLayout**实现了这些操作,为了方便开发者使用,本框架提供了一些常用的**AutoLayout**组件,在框架的**widget**包下的**autolayout**包中,在`xml`中引用即可使子控件自适应,并且还提供一个
-[Template(在最后面)](https://github.com/JessYanCoding/MVPArms/blob/master/MVP_generator_solution)用于生成自适应所需要的的Auto系列View,如需要使ScrollView的子控件自适应,使用此Template输入ScrollView,即可生成AutoScrollView,在`xml`中引用即可
+### 3.6 AutoLayout 组件
+> 本框架使用 **AndroidAutoLayout** 框架 (v2.5.0 版本后, 框架不再包含 **AndroidAutoLayout**, 项目使用者可自行选择屏幕适配方案, 推荐使用 [**AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md), 如想继续使用 **AndroidAutoLayout**, 需要自行依赖 **arms-autolayout** 扩展库, **autolayout** 子包中的 *AutoLayout** 组件已移至此扩展库中), 实现控件自适应, 此框架要让组件自适应, 必须让它的父控件, 重新测量, 和重写 **LayoutParams**, 而 **AndroidAutoLayout** 官方只默认提供了三个 **ViewGroup**, **AutoRelativeLayout**、**AutoLinearLayout**、**AutoFrameLayout** 实现了这些操作, 为了方便开发者使用, 本框架提供了一些常用的 **AutoLayout** 组件, 在框架的 **widget** 包下的 **autolayout** 子包中, 在 `xml` 中引用这些组件即可使子控件自适应, 并且还提供了一个
+[Template (在文件的最后部分)](https://github.com/JessYanCoding/MVPArms/blob/master/MVP_generator_solution) 用于生成自适应所需要的的 **Auto** 系列 **View**, 假如需要使 **ScrollView** 的子控件自适应, 使用此 **Template** 输入 **ScrollView**, 即可自动生成 **AutoScrollView**, 在 `xml` 中引用即可
 
 <a name="3.7"></a>
-### 3.7 自定义PopupWindow
-> 框架提供一个使用建造者模式的自定义 **PopupWindow** 组件: **CustomPopupWindow**,自己实现布局后就可以直接使用这个类实现 **PopupWindow** ,使用建造者模式,随意扩展自定义参数
+### 3.7 自定义 PopupWindow
+> 框架提供一个使用建造者模式的自定义 **PopupWindow** 组件 **CustomPopupWindow**, 自己实现布局后就可以直接使用这个类实现 **PopupWindow**, 因为使用建造者模式, 所以可以随意扩展自定义参数
 
 <a name="3.8"></a>
-### 3.8 快速实现RecycleView
-> 本框架提供**DefaultAdapter**和**BaseHolder**基类快速实现**Recycleview**.
+### 3.8 快速实现 RecyclerView
+> 本框架提供了 **DefaultAdapter** 和 **BaseHolder** 基类快速实现 **RecyclerView**, 如不能实现您复杂的业务需求, 请自行引用其他三方库实现
 
-* **BaseHolder**默认初始化了**ButterKnife**和**AutoLayout**,继承后不仅可以直接注入**View**,布局还可以自适应屏幕
-* **RecycleView**默认是不提供**Item**的点击事件的,使用**DefaultAdapter**调用**setOnItemClickListener**可以实现**Item**的点击事件
+* **BaseHolder** 默认初始化了 **ButterKnife** 和 **AndroidAutoLayout**, 继承后不仅可以直接注入 **View**, 布局还可以自适应屏幕
+* **RecyclerView** 默认是不提供 **Item** 的点击事件的, 使用 **DefaultAdapter** 调用 **setOnItemClickListener** 方法即可实现 **Item** 的点击事件
 
 <a name="3.9"></a>
-### 3.9 权限管理(适配Android6.0权限管理)
-> 本框架使用[RxPermissions](https://github.com/tbruyelle/RxPermissions)用于权限管理(适配android6.0),并提供PermissionUtil工具类一行代码实现权限请求.[适配Android6.0权限管理详解](http://www.jianshu.com/p/a51593817825)
+### 3.9 权限管理(适配 Android 6.0 权限管理)
+> 本框架使用 [RxPermissions](https://github.com/tbruyelle/RxPermissions), 用于权限管理 (适配 Android 6.0), 并提供 **PermissionUtil** 工具类, 一行代码即可实现权限请求, [适配 Android 6.0 权限管理详解](http://www.jianshu.com/p/a51593817825)
 
 ```java
 PermissionUtil.launchCamera(new PermissionUtil.RequestPermission() {
