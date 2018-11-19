@@ -261,7 +261,7 @@ dependencies {
             android:value="ConfigModule"/>
 ```
 
-> 您想使用 **Glide**, 请看 [arms-imageloader-glide](#4.1)
+> 如果您想使用 **Glide**, 请看 [arms-imageloader-glide](#4.1)
 
 <a name="1.5"></a>
 ### 1.5 混淆
