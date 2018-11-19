@@ -86,7 +86,12 @@
 <a name="1.1"></a>
 ### 1.1 导入框架
 ```gradle
-implementation 'me.jessyan:arms:2.5.0' //使用Rxjava2, 已兼容 AndroidStudio v3.0 以及 Gradle Plugin v3.0
+implementation 'me.jessyan:arms:2.5.0' //使用Rxjava2
+
+//以下是扩展库
+implementation 'me.jessyan:arms-imageloader-glide:2.5.0' //想使用 Glide 请依赖此扩展库, 使用方式请看 #4.1
+
+implementation 'me.jessyan:arms-autolayout:2.5.0' //想使用 AndroidAutoLayout 请依赖此扩展库, 使用方式请查看 #4.2
 
 --------------------------------------------
 
@@ -244,7 +249,7 @@ dependencies {
             android:name="design_height_in_dp"
             android:value="640"/>
 ```
-> 如果您想使用 **鸿神** 的 **AndroidAutoLayout**, 请看 []()
+> 如果您想使用 **鸿神** 的 **AndroidAutoLayout**, 请看 [arms-autolayout](#4.2)
 
 <a name="1.4.4"></a>
 #### 1.4.4 配置框架自定义属性
@@ -785,11 +790,11 @@ mApplication
 
 <a name="3.5"></a>
 ### 3.5 AndroidEventBus Tag
-> 本框架使用 **AndroidEventBus** 实现事件总线 (v2.5.0 版本后, 框架内不再包含 **AndroidEventBus**, 项目使用者可自行在 **AndroidEventBus** 和 **EventBus** 两个库中选择, 想选择哪个 **EventBus** 就依赖哪个 **EventBus**, 依赖后框架会自动检测您依赖的 **EventBus** 并自动完成注册), 此框架使用注解标记接受消息的方法, 注解可以指定 **Tag**, 便于索引, 统一将 **Tag** 的常量写到 **EventBusTag** 接口中, 便于管理, 如果想在 **Activity**、**Fragment**、**Service**、**Presenter** 中使用 **AndroidEventBus** 请重写 **useEventBus()** 方法, 返回 **true** 代表使用, 但框架已经默认返回 **true**, 为什么 **MVPArms** 使用的是 **AndroidEventBus** 而不是  **greenrobot** 的 **EventBus**, 请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49)
+> 本框架使用 **AndroidEventBus** 实现事件总线 (v2.5.0 版本后, 框架内不再包含 **AndroidEventBus**, 框架使用者可自行在 **AndroidEventBus** 和 **EventBus** 两个库中选择, 想选择哪个 **EventBus** 就依赖哪个 **EventBus**, 依赖后框架会自动检测您依赖的 **EventBus** 并自动完成注册), 此框架使用注解标记接受消息的方法, 注解可以指定 **Tag**, 便于索引, 统一将 **Tag** 的常量写到 **EventBusTag** 接口中, 便于管理, 如果想在 **Activity**、**Fragment**、**Service**、**Presenter** 中使用 **AndroidEventBus** 请重写 **useEventBus()** 方法, 返回 **true** 代表使用, 但框架已经默认返回 **true**, 为什么 **MVPArms** 使用的是 **AndroidEventBus** 而不是  **greenrobot** 的 **EventBus**, 请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49)
 
 <a name="3.6"></a>
 ### 3.6 AutoLayout 组件
-> 本框架使用 **AndroidAutoLayout** 框架 (v2.5.0 版本后, 框架不再包含 **AndroidAutoLayout**, 项目使用者可自行选择屏幕适配方案, 推荐使用 [**AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md), 如想继续使用 **AndroidAutoLayout**, 需要自行依赖 **arms-autolayout** 扩展库, **autolayout** 子包中的 **AutoLayout** 组件已移至此扩展库中), 实现控件自适应, 此框架要让组件自适应, 必须让它的父控件, 重新测量, 和重写 **LayoutParams**, 而 **AndroidAutoLayout** 官方只默认提供了三个 **ViewGroup**, **AutoRelativeLayout**、**AutoLinearLayout**、**AutoFrameLayout** 实现了这些操作, 为了方便开发者使用, 本框架提供了一些常用的 **AutoLayout** 组件, 在框架的 **widget** 包下的 **autolayout** 子包中, 在 `xml` 中引用这些组件即可使子控件自适应, 并且还提供了一个
+> 本框架使用 **AndroidAutoLayout** 框架 (v2.5.0 版本后, 框架不再包含 **AndroidAutoLayout**, 框架使用者可自行选择屏幕适配方案, 推荐使用 [**AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md), 如想继续使用 **AndroidAutoLayout**, 需要自行依赖 **arms-autolayout** 扩展库, **autolayout** 子包中的 **AutoLayout** 组件已移至此扩展库中), 实现控件自适应, 此框架要让组件自适应, 必须让它的父控件, 重新测量, 和重写 **LayoutParams**, 而 **AndroidAutoLayout** 官方只默认提供了三个 **ViewGroup**, **AutoRelativeLayout**、**AutoLinearLayout**、**AutoFrameLayout** 实现了这些操作, 为了方便开发者使用, 本框架提供了一些常用的 **AutoLayout** 组件, 在框架的 **widget** 包下的 **autolayout** 子包中, 在 `xml` 中引用这些组件即可使子控件自适应, 并且还提供了一个
 [Template (在文件的最后部分)](https://github.com/JessYanCoding/MVPArms/blob/master/MVP_generator_solution) 用于生成自适应所需要的的 **Auto** 系列 **View**, 假如需要使 **ScrollView** 的子控件自适应, 使用此 **Template** 输入 **ScrollView**, 即可自动生成 **AutoScrollView**, 在 `xml` 中引用即可
 
 <a name="3.7"></a>
@@ -921,3 +926,33 @@ public class GlobalConfiguration implements ConfigModule {
 <a name="3.14"></a>
 ### 3.14 框架中 RxLifecycle 的使用
 > [参考这里](https://github.com/JessYanCoding/MVPArms/issues/177)
+
+<a name="4"></a>
+## 4 Arms 扩展库
+从 **v2.5.0** 开始, 将一些 **Arms** 核心库的代码抽取到了扩展库中, 以便于框架使用者可以更灵活的选择不同的三方库，并且还可以减轻 **Arms** 的体积，后续还会继续分拆更多的扩展库出来，让 **Arms** 的扩展性更强，体积更轻!
+
+<a name="4.1"></a>
+### 4.1 arms-imageloader-glide
+
+<a name="4.2"></a>
+### 4.2 arms-autolayout
+> **v2.5.0** 之后 **Arms** 核心库不再包含 **AndroidAutoLayout**, 现在可以自行选择屏幕适配方案, 建议使用 [**AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md), 如果还想继续使用 **AndroidAutoLayout**, 就请依赖 **arms-autolayout** 扩展库, **AndroidAutoLayout** 和 **AndroidAutoSize** 可以在项目中共存, 所以旧项目可以在新页面使用 **AndroidAutoSize**, 旧页面继续使用 **AndroidAutoLayout**, 等有时间了再将旧页面慢慢替换为 **AndroidAutoSize**
+
+* 依赖 arms-autolayout
+
+```gradle
+implementation 'me.jessyan:arms-autolayout:x.y.z'
+```
+
+* 配置设计图尺寸
+
+```xml
+        <meta-data
+            android:name="design_width"
+            android:value="1080"/>
+        <meta-data
+            android:name="design_height"
+            android:value="1920"/>
+```
+
+* 详细使用方法请看 [AndroidAutoLayout 官方文档](https://github.com/hongyangAndroid/AndroidAutoLayout)
