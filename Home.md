@@ -785,11 +785,11 @@ mApplication
 
 <a name="3.5"></a>
 ### 3.5 AndroidEventBus Tag
-> 本框架使用 **AndroidEventBus** 实现事件总线 (v2.5.0 版本后, 框架内不再包含 AndroidEventBus, 项目使用者可自行在 **AndroidEventBus** 和 **EventBus** 两个库中选择, 想选择哪个 **EventBus** 就依赖哪个 **EventBus**, 依赖后框架会自动检测您依赖的 **EventBus** 并自动完成注册), 此框架使用注解标记接受消息的方法, 注解可以指定 **Tag**, 便于索引, 统一将 **Tag** 的常量写到 **EventBusTag** 接口中, 便于管理, 如果想在 **Activity**、**Fragment**、**Service**、**Presenter** 中使用 **AndroidEventBus** 请重写 **useEventBus()** 方法, 返回 **true** 代表使用, 但框架已经默认返回 **true**, 为什么 **MVPArms** 使用的是 **AndroidEventBus** 而不是  **greenrobot** 的 **EventBus**, 请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49)
+> 本框架使用 **AndroidEventBus** 实现事件总线 (v2.5.0 版本后, 框架内不再包含 **AndroidEventBus**, 项目使用者可自行在 **AndroidEventBus** 和 **EventBus** 两个库中选择, 想选择哪个 **EventBus** 就依赖哪个 **EventBus**, 依赖后框架会自动检测您依赖的 **EventBus** 并自动完成注册), 此框架使用注解标记接受消息的方法, 注解可以指定 **Tag**, 便于索引, 统一将 **Tag** 的常量写到 **EventBusTag** 接口中, 便于管理, 如果想在 **Activity**、**Fragment**、**Service**、**Presenter** 中使用 **AndroidEventBus** 请重写 **useEventBus()** 方法, 返回 **true** 代表使用, 但框架已经默认返回 **true**, 为什么 **MVPArms** 使用的是 **AndroidEventBus** 而不是  **greenrobot** 的 **EventBus**, 请看这里 [我的回答](https://github.com/hehonghui/AndroidEventBus/issues/49)
 
 <a name="3.6"></a>
 ### 3.6 AutoLayout 组件
-> 本框架使用 **AndroidAutoLayout** 框架 (v2.5.0 版本后, 框架不再包含 **AndroidAutoLayout**, 项目使用者可自行选择屏幕适配方案, 推荐使用 [**AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md), 如想继续使用 **AndroidAutoLayout**, 需要自行依赖 **arms-autolayout** 扩展库, **autolayout** 子包中的 *AutoLayout** 组件已移至此扩展库中), 实现控件自适应, 此框架要让组件自适应, 必须让它的父控件, 重新测量, 和重写 **LayoutParams**, 而 **AndroidAutoLayout** 官方只默认提供了三个 **ViewGroup**, **AutoRelativeLayout**、**AutoLinearLayout**、**AutoFrameLayout** 实现了这些操作, 为了方便开发者使用, 本框架提供了一些常用的 **AutoLayout** 组件, 在框架的 **widget** 包下的 **autolayout** 子包中, 在 `xml` 中引用这些组件即可使子控件自适应, 并且还提供了一个
+> 本框架使用 **AndroidAutoLayout** 框架 (v2.5.0 版本后, 框架不再包含 **AndroidAutoLayout**, 项目使用者可自行选择屏幕适配方案, 推荐使用 [**AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md), 如想继续使用 **AndroidAutoLayout**, 需要自行依赖 **arms-autolayout** 扩展库, **autolayout** 子包中的 **AutoLayout** 组件已移至此扩展库中), 实现控件自适应, 此框架要让组件自适应, 必须让它的父控件, 重新测量, 和重写 **LayoutParams**, 而 **AndroidAutoLayout** 官方只默认提供了三个 **ViewGroup**, **AutoRelativeLayout**、**AutoLinearLayout**、**AutoFrameLayout** 实现了这些操作, 为了方便开发者使用, 本框架提供了一些常用的 **AutoLayout** 组件, 在框架的 **widget** 包下的 **autolayout** 子包中, 在 `xml` 中引用这些组件即可使子控件自适应, 并且还提供了一个
 [Template (在文件的最后部分)](https://github.com/JessYanCoding/MVPArms/blob/master/MVP_generator_solution) 用于生成自适应所需要的的 **Auto** 系列 **View**, 假如需要使 **ScrollView** 的子控件自适应, 使用此 **Template** 输入 **ScrollView**, 即可自动生成 **AutoScrollView**, 在 `xml` 中引用即可
 
 <a name="3.7"></a>
@@ -805,37 +805,41 @@ mApplication
 
 <a name="3.9"></a>
 ### 3.9 权限管理(适配 Android 6.0 权限管理)
-> 本框架使用 [RxPermissions](https://github.com/tbruyelle/RxPermissions), 用于权限管理 (适配 Android 6.0), 并提供 **PermissionUtil** 工具类, 一行代码即可实现权限请求, [适配 Android 6.0 权限管理详解](http://www.jianshu.com/p/a51593817825)
+> 本框架使用 [RxPermissions](https://github.com/tbruyelle/RxPermissions), 用于权限管理 (适配 **Android 6.0**), 并提供 **PermissionUtil** 工具类, 一行代码即可实现权限请求, [适配 Android 6.0 权限管理详解](http://www.jianshu.com/p/a51593817825)
 
 ```java
 PermissionUtil.launchCamera(new PermissionUtil.RequestPermission() {
+
             @Override
             public void onRequestPermissionSuccess() {
                 launchCapture();//请求权限成功后做一些操作
             }
-            
+
             @Override
-            public void onRequestPermissionFailure() {
-                mRootView.showMessage("Request permissons failure");
+            public void onRequestPermissionFailure(List<String> permissions) {
+                mRootView.showMessage("Request permissions failure");
+            }
+
+            @Override
+            public void onRequestPermissionFailureWithAskNeverAgain(List<String> permissions) {
+                mRootView.showMessage("Need to go to the settings");
             }
 
         }, mRxPermissions, mErrorHandler);
 ```
 
 <a name="3.10"></a>
-### 3.10 Gradle配置启动DeBug模式
-> 在主 Module (app) 的 build.gradle 中配置是否开启打印 **Log** 或者是否使用 `LeakCanary` 等调试工具
+### 3.10 Gradle 配置启动 Debug 模式
+> 在主 **Module (app)** 的 **build.gradle** 中配置是否开启打印 **Log** 或者是否使用 **LeakCanary** 等调试工具
 
-* 在build.gradle中配置
-
+* 在 **build.gradle** 中配置
 
 ```gradle
 android {
 
     buildTypes {
-
         debug {
-        //这两个变量是自定义的, 自己也可以自定义字段, 他会默认配置到 BuildConfig 中, 在 App 中可以根据这些字段执行一些操作
+            //这两个变量是自定义的, 自己也可以自定义其他字段, 这些字段会默认生成到 **BuildConfig** 类中, 在 **App** 中可以根据这些字段执行一些操作
             buildConfigField "boolean", "LOG_DEBUG", "true"
             buildConfigField "boolean", "USE_CANARY", "true"
             minifyEnabled false
@@ -848,8 +852,7 @@ android {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
-    }
-    
+    }  
 ```
 
 *  在代码中使用 (比如在 **App** 初始化时做一些初始化的设置)
@@ -861,19 +864,22 @@ android {
       
             @Override
             public void onCreate(Application application) {
-                if (BuildConfig.LOG_DEBUG) {//Timber日志打印
-		            Timber.plant(new Timber.DebugTree());
-		        }
-		if (BuildConfig.USE_CANARY) {//leakCanary内存泄露检查
-		            LeakCanary.install(this);
-		        }
+                if (BuildConfig.LOG_DEBUG) {
+                    //Timber 日志打印
+		    Timber.plant(new Timber.DebugTree());
+		}
+		if (BuildConfig.USE_CANARY) {
+                    //leakCanary 内存泄露检查
+		    LeakCanary.install(this);
+		}
             }
         });
     }
 ```
+
 <a name="3.11"></a>
-### 3.11 AppManager(管理所有的Activity)
-> **AppManager** 用于管理所有的 Activity, 内部持有一个含有所有存活的 Activity (未调用onDestroy) 的 List, 和一个当前在最前端的 Activity (未调用onPause), **AppManager** 封装有多种方法, 可以很方便的对它们进行操作, 也可以在未持有 **AppManager** 的情况下, 通过 `EventBus` 远程遥控它的所有方法, 这样我们可以在整个 **App** 的任何地方对任何 Activity 进行全局操作, 比如在 **App** 请求网络超时时让最前端的 Activity 显示连接超时的交互页面 (这个逻辑不用写到当前请求的 Activity 里, 可以在一个单例类里做全局的统一操作, 因为可以随时通过 **AppManager** 拿到当前的 Activity)
+### 3.11 AppManager (管理所有的 Activity)
+> **AppManager** 用于管理所有的 **Activity**, 内部持有一个含有所有存活的 **Activity** (未调用 **onDestroy**) 的 List, 和一个当前在最前端的 Activity (未调用 **onPause**), **AppManager** 封装有多种方法, 可以很方便的对它们进行操作, 也可以在未持有 **AppManager** 的情况下, 通过 `EventBus` 远程遥控它的所有方法, 这样我们可以在整个 **App** 的任何地方对任何 Activity 进行全局操作, 比如在 **App** 请求网络超时时让最前端的 Activity 显示连接超时的交互页面 (这个逻辑不用写到当前请求的 Activity 里, 可以在一个单例类里做全局的统一操作, 因为可以随时通过 **AppManager** 拿到当前的 Activity)
 
 
 * 远程遥控通过 **AppManager.post(Message)** 实现, 通过 **Message** 对象中不同的 **what** 区分不同的方法和 **Handler** 同理, 并且可以根据自己的需求不断扩展
