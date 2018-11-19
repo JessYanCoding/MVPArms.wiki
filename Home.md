@@ -549,7 +549,7 @@ public interface UserComponent {
 
 <a name="2.4.8"></a>
 #### 2.4.8 MVP 总结
-* 以后每个业务逻辑都需要重复构造这些类, 只是换个名字而已, 值得注意的是 **MVP** 刚开始使用时, 确实会觉得平白无故多了很多类, 非常的繁琐麻烦, 但是等业务逻辑代码越来越多时, 您会发现其中的好处, 逻辑清晰、解耦、便于团队协作、易测试、易定位错误, 并且现在本框架也提供了 [**Template** 自动生成代码](https://github.com/JessYanCoding/MVPArmsTemplate) 来解决这个痛点, 让开发者更加愉快的使用本框架
+* 以后每个业务逻辑都需要重复构造这些类 ([如何复用 Presenter?](https://github.com/JessYanCoding/MVPArms/issues/181)), 只是换个名字而已, 值得注意的是 **MVP** 刚开始使用时, 确实会觉得平白无故多了很多类, 非常的繁琐麻烦, 但是等业务逻辑代码越来越多时, 您会发现其中的好处, 逻辑清晰、解耦、便于团队协作、易测试、易定位错误, 并且现在本框架也提供了 [**Template** 自动生成代码](https://github.com/JessYanCoding/MVPArmsTemplate) 来解决这个痛点, 让开发者更加愉快的使用本框架
 
 <a name="3"></a>
 ## 3 功能使用
