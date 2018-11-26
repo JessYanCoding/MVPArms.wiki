@@ -83,3 +83,6 @@ dependencies {
 
 <a name="18"></a>
 18. [在 **Fragment** 中, **RxLifecycle** 因未正常工作, 导致 **mRootView** 在 **doFinally** 时为 **null** 抛出空指针](https://blog.csdn.net/castledrv/article/details/79796808)
+
+<a name="19"></a>
+19. [如何将旧项目从 **AndroidAutoLayout** 迁移至 **AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/issues/90)
