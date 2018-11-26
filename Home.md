@@ -20,7 +20,7 @@
 > 扩展项目, 了解一下:
 * [**MVPArms 官方组件化方案 ArmsComponent**](https://github.com/JessYanCoding/ArmsComponent/wiki)
 
-* [今日头条屏幕适配方案终极版，一个极低成本的 Android 屏幕适配方案](https://github.com/JessYanCoding/AndroidAutoSize)、[如何将旧项目从 AndroidAutoLayout 迁移至 AndroidAutoSize](https://github.com/JessYanCoding/AndroidAutoSize/issues/90)
+* [今日头条屏幕适配方案终极版，一个极低成本的 Android 屏幕适配方案](https://github.com/JessYanCoding/AndroidAutoSize)、[**如何将旧项目从 AndroidAutoLayout 迁移至 AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/issues/90)
 * [改造 Android 官方架构组件 ViewModel](https://github.com/JessYanCoding/LifecycleModel)
 * [一行代码监听 App 中所有网络链接的上传以及下载进度, 以及 Glide 加载进度](https://github.com/JessYanCoding/ProgressManager)
 * [以最简洁的 Api 让 Retrofit 同时支持多个 BaseUrl 以及动态改变 BaseUrl](https://github.com/JessYanCoding/RetrofitUrlManager)
