@@ -196,7 +196,7 @@ apply plugin: 'me.tatarka.retrolambda'
 
 android {
     compileOptions {
-        //就算您使用 AndroidStuido v3.0, 也需要配置以下参数
+        //就算您使用 AndroidStudio v3.0, 也需要配置以下参数
         targetCompatibility JavaVersion.VERSION_1_8
         sourceCompatibility JavaVersion.VERSION_1_8
     }
