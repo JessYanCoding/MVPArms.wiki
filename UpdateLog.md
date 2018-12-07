@@ -4,6 +4,8 @@
 ## 「Version: 2.5.0」Wednesday, 7 November 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.4.1...v2.5.0)
 > **v2.5.0** 将一些 **Arms** 核心库的代码抽取到了扩展库中，以便于框架使用者可以更灵活的选择不同的三方库，并且还可以减轻 **Arms** 的体积，后续还会继续分拆更多的扩展库出来，让 **Arms** 的扩展性更强，体积更轻，想让旧项目从 **v2.4.1** 升级到 **v2.5.0** 根据 [**这里**](https://github.com/JessYanCoding/MVPArms/commit/1ba6ae7b6d049a0a1bef349fb0b9109bf604e046) 修改即可!!!
 
+> [AndroidAutoLayout 迁移指南](https://github.com/JessYanCoding/AndroidAutoSize/issues/90)
+
 > **注意!!! 由于 **v2.5.0** 在 **IView** 中使用到了接口的默认方法，所以在升级 **v2.5.0** 之前必须保证项目使用了 **Java 8** 及以上**
 * 提升 **Gradle** 到 **v4.6**
 * 提升 **Glide** 到 **v4.8.0**
