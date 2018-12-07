@@ -6,7 +6,7 @@
 
 > 附赠 [**AndroidAutoLayout 迁移指南**](https://github.com/JessYanCoding/AndroidAutoSize/issues/90)
 
-> **注意!!! 由于 **v2.5.0** 在 **IView** 中使用到了接口的默认方法，所以在升级 **v2.5.0** 之前必须保证项目使用了 **Java 8** 及以上**
+> 注意!!! 由于 **v2.5.0** 在 **IView** 中使用到了接口的默认方法，所以在升级 **v2.5.0** 之前必须保证项目使用了 **Java 8** 及以上
 * 提升 **Gradle** 到 **v4.6**
 * 提升 **Glide** 到 **v4.8.0**
 * 提升 **Gson** 到 **v2.8.5**
