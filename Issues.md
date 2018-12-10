@@ -86,3 +86,6 @@ dependencies {
 
 <a name="19"></a>
 19. [如何将旧项目从 **AndroidAutoLayout** 迁移至 **AndroidAutoSize**](https://github.com/JessYanCoding/AndroidAutoSize/issues/90)
+
+<a name="20"></a>
+20. 框架不提供静态的全局 **Context**, 如果有这个需求, 请自行在 **AppLifecyclesImpl** 或 **GlobalConfiguration** 中新建静态方法, 两个类里面的大部分方法都能拿到 **Context**, 使用静态方法将 **Context return** 出去即可, 也可以自定义 **Application**
