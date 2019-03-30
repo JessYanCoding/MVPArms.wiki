@@ -1,4 +1,5 @@
 ![Logo](https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/arms_banner_v1.0.jpg)
+![Official](https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/official.jpeg)
 
 ## 概述
 **MVPArms** 是一个整合了大量主流开源项目的 **Android MVP** 快速搭建框架, 其中包含 **Dagger2**、**Retrofit**、**RxJava** 以及 **RxLifecycle**、**RxCache** 等 **Rx** 系三方库, 并且提供 **UI** 自适应方案, 本框架将它们结合起来, 并全部使用 **Dagger2**
