@@ -1,5 +1,25 @@
 ## _每次升级之前, 请一定记得先同步更新 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) !!!_
 
+<a name="2.5.1"></a>
+## 「Version: 2.5.1」Thursday, 11 July 2019: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.5.0...v2.5.1)
+* 提升 **com.android.tools.build:gradle** 到 **v3.4.2**
+* 提升 **Dagger** 到 **v2.23.2**
+* 提升 **ButterKnife** 到 **v9.0.0**
+* 提升 **Okhttp** 到 **v4.0.0**
+* 提升 **Retrofit** 到 **v2.6.0**
+* 提升 **RxJava** 到 **v2.2.10**
+* 提升 **RxAndroid** 到 **v2.1.1**
+* 提升 **LeakCanary** 到 **v1.6.3**
+* 提升 **Glide** 到 **v4.9.0**
+* 提升 **AndroidAutoSize** 到 **v1.1.2**
+* 提升 **Multidex** 到 **v1.0.3**
+* 重构 **Demo** 中依赖注入的部分代码，使用 **@BindsInstance** 和 **@Binds** 注解替代之前的方式
+* 优化框架和 **Demo** 中的注释
+* 增强代码可读性
+* 新增 **BaseLazyLoadFragment** 类，实现 **Fragment** 的懒加载
+* 新增 **EventBus** 的混淆配置
+* 新增 **CacheStrategy** 类，提升 **GlideImageLoaderStrategy** 配置缓存策略时的健壮性
+
 <a name="2.5.0"></a>
 ## 「Version: 2.5.0」Wednesday, 7 November 2018: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.4.1...v2.5.0)
 > **v2.5.0** 将一些 **Arms** 核心库的代码抽取到了扩展库中，以便于框架使用者可以更灵活的选择不同的三方库，并且还可以减轻 **Arms** 的体积，后续还会继续分拆更多的扩展库出来，让 **Arms** 的扩展性更强，体积更轻，想让旧项目从 **v2.4.1** 升级到 **v2.5.0** 根据 [**这里**](https://github.com/JessYanCoding/MVPArms/commit/1ba6ae7b6d049a0a1bef349fb0b9109bf604e046) 修改即可!!!
