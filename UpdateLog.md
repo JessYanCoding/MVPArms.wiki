@@ -2,6 +2,7 @@
 
 <a name="2.5.1"></a>
 ## 「Version: 2.5.1」Thursday, 11 July 2019: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.5.0...v2.5.1)
+> 关于 **v2.5.1** 更新的部分说明可以看 [这里](https://mp.weixin.qq.com/s/NcLynfH6Cel-TIJ-lfiHIA)
 * 提升 **com.android.tools.build:gradle** 到 **v3.4.2**
 * 提升 **Dagger** 到 **v2.23.2**
 * 提升 **ButterKnife** 到 **v9.0.0**
