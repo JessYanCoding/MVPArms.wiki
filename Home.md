@@ -86,15 +86,15 @@
 <a name="1.1"></a>
 ### 1.1 导入框架
 ```gradle
-implementation 'me.jessyan:arms:2.5.0'
+implementation 'me.jessyan:arms:2.5.1'
 
 ---------------------- 以下是扩展库 ----------------------
 
 //想使用 Glide 请依赖 arms-imageloader-glide 扩展库, 使用方式请看 #4.1
-implementation 'me.jessyan:arms-imageloader-glide:2.5.0' 
+implementation 'me.jessyan:arms-imageloader-glide:2.5.1' 
 
 //想使用 AndroidAutoLayout 请依赖 arms-autolayout 扩展库, 使用方式请查看 #4.2
-implementation 'me.jessyan:arms-autolayout:2.5.0' 
+implementation 'me.jessyan:arms-autolayout:2.5.1' 
 ```
 
 <a name="1.2"></a>
