@@ -1,5 +1,17 @@
 ## _每次升级之前, 请一定记得先同步更新 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) !!!_
 
+<a name="2.5.2"></a>
+## 「Version: 2.5.2」Sunday, 14 July 2019: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.5.1...v2.5.2)
+> **v2.5.2** 相对于 **v2.5.1**，只是将 **Okhttp4** 降低到 **Okhttp3**，详细原因请看这篇 [文章](https://mp.weixin.qq.com/s/skyQ4XwLXXTV-G_4aR5Y5Q)
+
+```gradle
+  implementation 'me.jessyan:arms:2.5.2'
+  implementation 'me.jessyan:arms-imageloader-glide:2.5.2' 
+  implementation 'me.jessyan:arms-autolayout:2.5.2' 
+```
+
+* 降低 **Okhttp** 到 **v3.12.3**
+
 <a name="2.5.1"></a>
 ## 「Version: 2.5.1」Thursday, 11 July 2019: [Show Diff](https://github.com/JessYanCoding/MVPArms/compare/v2.5.0...v2.5.1)
 > 关于 **v2.5.1** 更新的部分说明可以看 [这里](https://mp.weixin.qq.com/s/NcLynfH6Cel-TIJ-lfiHIA)
