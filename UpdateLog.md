@@ -1,3 +1,5 @@
+![Official](https://raw.githubusercontent.com/JessYanCoding/MVPArms/master/image/official.jpeg)
+
 ## _每次升级之前, 请一定记得先同步更新 [**config.gradle**](https://github.com/JessYanCoding/MVPArms/blob/master/config.gradle) !!!_
 
 <a name="2.5.2"></a>
