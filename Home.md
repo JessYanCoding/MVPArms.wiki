@@ -271,19 +271,26 @@ dependencies {
 ### 1.6 版本更新
 * 如通过 **Gradle** 远程依赖本框架请忽略  
 
-> 如果您获得本框架的方式是通过 **clone** 或者下载:  
- 
-1. 可直接通过命令行输入 `git pull origin master` 拉取最新的版本并自动合并
-2. 如果您修改了包名还得执行命令 `git rm --cache -r demo/src/main/java/me/jessyan/mvparms`, 下次拉取时就不会拉取 **Demo** 的内容
+如果你想自定义修改本框架，并且保持远程仓库代码的同步更新，建议使用 **submodule** 的方式引入本框架，关于 **submodule** 的具体使用方法请查看 [官方文档](https://git-scm.com/book/zh/v2/Git-%E5%B7%A5%E5%85%B7-%E5%AD%90%E6%A8%A1%E5%9D%97)
 
-> 如果您获得本框架的方式是通过 **fork** 到自己账号后, **clone** 或下载:  
+```
+$ git submodule add git@github.com:JessYanCoding/MVPArms.git
+```
 
-1. 输入命令 `git remote add arms git@github.com:JessYanCoding/MVPArms.git
+~~> 如果您获得本框架的方式是通过 **clone** 或者下载:~~
+
+~~1. 可直接通过命令行输入 `git pull origin master` 拉取最新的版本并自动合并
+2. 如果您修改了包名还得执行命令 `git rm --cache -r demo/src/main/java/me/jessyan/mvparms`, 下次拉取时就不会拉取 **Demo** 的内容~~
+
+~~> 如果您获得本框架的方式是通过 **fork** 到自己账号后, **clone** 或下载:~~ 
+
+~~1. 输入命令 `git remote add arms git@github.com:JessYanCoding/MVPArms.git
 ` 添加远程仓库, **arms** 是远程仓库的代号, 可自定义, 以后都可以通过这个代号对远程仓库进行操作
 2. `git fetch arms` 拉取远程仓库最新的代码
 3. `git merge arms/master --allow-unrelated-histories` 合并远程仓库的代码到当前分支
 4. 后面如果本框架有更新就只用重复 2、3步, `--allow-unrelated-histories` 只用在第一次合并时添加
-5. 如果您修改了包名还得执行命令 `git rm --cache -r demo/src/main/java/me/jessyan/mvparms`, 下次拉取时就不会拉取 **Demo** 的内容
+5. 如果您修改了包名还得执行命令 `git rm --cache -r demo/src/main/java/me/jessyan/mvparms`, 下次拉取时就不会拉取 **Demo** 的内容~~
+
 
 <a name="2"></a>
 ## 2 快速开始
