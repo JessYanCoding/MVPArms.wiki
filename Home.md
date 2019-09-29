@@ -269,7 +269,7 @@ dependencies {
 
 <a name="1.6"></a>
 ### 1.6 版本更新
-* 如通过 **Gradle** 远程依赖本框架请忽略  
+* 如通过 **Gradle** 远程依赖本框架请跳过  
 
 如果你想自定义修改本框架，并且保持远程仓库代码的同步更新，建议使用 **submodule** 的方式引入本框架，关于 **submodule** 的具体使用方法请查看 [官方文档](https://git-scm.com/book/zh/v2/Git-%E5%B7%A5%E5%85%B7-%E5%AD%90%E6%A8%A1%E5%9D%97)
 
